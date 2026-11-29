@@ -1,0 +1,9 @@
+User-agent: *
+Disallow: /o/
+Disallow: /join/
+Disallow: /invite/
+Disallow: /g/
+Disallow: /demo/
+Disallow: /app/
+
+Sitemap: https://daylicalendar.co.uk/sitemap.xml

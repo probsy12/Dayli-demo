@@ -1,0 +1,41 @@
+name: Event pages
+
+# Lives in probsy12/Dayli-demo (the site GitHub Pages serves at
+# daylicalendar.co.uk), copied here by scripts/site/publish.sh from the dayli
+# repository. Every 30 minutes it rebuilds /e/<slug>.html for every public
+# event (scripts/site/event-pages.mjs, copied to .github/event-pages.mjs), so
+# link previews and Google show new and changed events within half an hour.
+# Needs no secrets: it reads events with the site's public key.
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: event-pages
+  cancel-in-progress: false
+
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build the event pages
+        run: node .github/event-pages.mjs .
+      - name: Publish
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A e sitemap.xml
+          if git diff --cached --quiet; then echo "No changes."; exit 0; fi
+          git commit -q -m "Event pages $(date -u +%Y-%m-%dT%H:%MZ)"
+          # A site publish may have landed meanwhile; it carries fresh event
+          # pages of its own, and the next run catches up either way.
+          git push || echo "The site moved on meanwhile; the next run catches up."

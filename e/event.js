@@ -6,7 +6,7 @@
   var params = new URLSearchParams(location.search);
   var slug = params.get('s') || location.pathname.split('/').filter(Boolean).pop() || '';
   if (slug === 'e' || slug === 'index.html') slug = '';
-  slug = slug.toLowerCase().trim();
+  slug = slug.replace(/\.html$/, '').toLowerCase().trim();
 
   function el(id) {
     return document.getElementById(id);
