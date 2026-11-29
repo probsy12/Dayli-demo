@@ -221,6 +221,9 @@
 
     show('event', true);
     recordView(ev.id);
+    // Dayli tickets: buy here without the app (buy.js).
+    if (window.dayliBuy && ev.status === 'published') window.dayliBuy(ev, rpc, toast);
+    if (params.get('cancelled')) toast('Payment cancelled: no tickets were bought');
   }
 
   function rpc(name, body) {

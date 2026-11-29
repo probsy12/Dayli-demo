@@ -222,6 +222,149 @@
       [hidden] {
         display: none !important;
       }
+      /* Buying tickets without the app (buy.js). */
+      .buy h2 {
+        font-size: 19px;
+        margin: 0 0 4px;
+      }
+      .tt {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .tt:last-of-type {
+        border-bottom: 0;
+      }
+      .tt b {
+        display: block;
+        font-size: 16px;
+      }
+      .tt small {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .qty {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 800;
+        font-size: 17px;
+      }
+      .qty button {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 1.5px solid var(--border);
+        background: var(--surface);
+        color: var(--accent);
+        font-size: 20px;
+        line-height: 1;
+        cursor: pointer;
+      }
+      .qty button.plus {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--accent-ink);
+      }
+      .qty button:disabled {
+        opacity: 0.35;
+        cursor: default;
+      }
+      .note {
+        background: var(--alt);
+        border-radius: 12px;
+        padding: 10px 12px;
+        font-size: 14px;
+        margin-top: 10px;
+      }
+      .note.good {
+        color: var(--accent);
+        font-weight: 600;
+      }
+      .sum {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-top: 14px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .sum b {
+        font-size: 20px;
+        color: var(--ink);
+      }
+      .buy .btn.primary {
+        display: block;
+        width: 100%;
+        margin-top: 10px;
+        text-align: center;
+        font-size: 16px;
+        padding: 14px;
+        box-sizing: border-box;
+        cursor: pointer;
+      }
+      .buy .small {
+        text-align: center;
+        color: var(--muted);
+        font-size: 13px;
+        margin-top: 8px;
+      }
+      .field {
+        margin-top: 12px;
+      }
+      .field label {
+        display: block;
+        font-size: 14px;
+        font-weight: 700;
+        margin-bottom: 5px;
+      }
+      .field input[type='text'],
+      .field input[type='email'] {
+        width: 100%;
+        box-sizing: border-box;
+        font-size: 16px;
+        padding: 12px;
+        border-radius: 12px;
+        border: 1.5px solid var(--border);
+        background: var(--surface);
+        color: var(--ink);
+      }
+      .check {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        margin-top: 14px;
+        font-size: 14px;
+      }
+      .lines {
+        margin-top: 14px;
+        font-size: 15px;
+      }
+      .lines div {
+        display: flex;
+        justify-content: space-between;
+        padding: 3px 0;
+      }
+      .lines .muted {
+        font-size: 14px;
+      }
+      .err {
+        color: var(--danger);
+        font-size: 14px;
+        margin-top: 10px;
+      }
+      .linkish {
+        background: none;
+        border: 0;
+        color: var(--accent);
+        font-weight: 700;
+        font-size: 15px;
+        padding: 0;
+        cursor: pointer;
+      }
     </style>
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-v2-32.png" /><link rel="icon" type="image/png" sizes="192x192" href="/favicon-v2-192.png" /><link rel="apple-touch-icon" href="/apple-touch-icon-v2.png" /></head>
   <body>
@@ -248,6 +391,7 @@
           <a class="btn" id="add" href="#">Add to Dayli</a>
           <button class="btn" id="share" type="button">Share</button>
         </div>
+        <section class="card buy" id="buy" hidden aria-live="polite"></section>
         <div class="card">
           <div class="row">
             <span class="ic">🗓</span>
@@ -290,7 +434,8 @@
       </article>
     </main>
     <div class="toast" id="toast" aria-live="polite"></div>
-    <script src="../config.js?v=dedaf28"></script>
-    <script src="event.js?v=dedaf28"></script>
+    <script src="../config.js?v=6aa3aca"></script>
+    <script src="buy.js?v=6aa3aca"></script>
+    <script src="event.js?v=6aa3aca"></script>
   </body>
 </html>
