@@ -199,8 +199,29 @@
       }, 1500);
     });
 
+    // Share with friends: WhatsApp, in Dayli (the app opens the event with
+    // the friend picker), or the phone's own share sheet / a copied link.
+    var url = location.origin + '/e/' + ev.slug + '?via=share';
+    var shareText = ev.title + ' — ' + fmtWhen(ev, false) + (ev.venue_name ? ' at ' + ev.venue_name : '');
+    var shareWith = el('share-with');
     el('share').addEventListener('click', function () {
-      var url = location.origin + '/e/' + ev.slug + '?via=share';
+      shareWith.hidden = !shareWith.hidden;
+      el('share').setAttribute('aria-expanded', String(!shareWith.hidden));
+    });
+    el('share-wa').href = 'https://wa.me/?text=' + encodeURIComponent(shareText + '\n' + url);
+    var inDayli = el('share-dayli');
+    inDayli.href = 'dayli://public-events/' + encodeURIComponent(ev.id) + '?share=friends';
+    inDayli.addEventListener('click', function () {
+      // If the app isn't installed nothing happens, so offer it.
+      setTimeout(function () {
+        if (!document.hidden) {
+          toast('Get the Dayli app to send it to your friends there.');
+          inDayli.textContent = 'Get the app';
+          inDayli.href = cfg.appStoreUrl || '../';
+        }
+      }, 1500);
+    });
+    el('share-more').addEventListener('click', function () {
       if (navigator.share) {
         navigator
           .share({ title: ev.title, text: fmtWhen(ev, false), url: url })

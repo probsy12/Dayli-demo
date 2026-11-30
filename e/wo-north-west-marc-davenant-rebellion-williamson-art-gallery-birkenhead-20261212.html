@@ -145,6 +145,14 @@
         cursor: pointer;
         flex: 1 1 auto;
       }
+      .btn.wa {
+        background: #25d366;
+        border-color: #25d366;
+        color: #0b2e17;
+      }
+      .share-with {
+        margin-top: -6px;
+      }
       .btn.primary {
         background: var(--accent);
         border-color: var(--accent);
@@ -393,7 +401,14 @@
             >Get tickets</a
           >
           <a class="btn" id="add" href="#">Add to Dayli</a>
-          <button class="btn" id="share" type="button">Share</button>
+          <button class="btn" id="share" type="button" aria-expanded="false" aria-controls="share-with">
+            Share with friends
+          </button>
+        </div>
+        <div class="actions share-with" id="share-with" hidden>
+          <a class="btn wa" id="share-wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+          <a class="btn" id="share-dayli" href="#">Send in Dayli</a>
+          <button class="btn" id="share-more" type="button">More ways</button>
         </div>
         <section class="card buy" id="buy" hidden aria-live="polite"></section>
         <div class="card">
@@ -438,8 +453,8 @@
       </article>
     </main>
     <div class="toast" id="toast" aria-live="polite"></div>
-    <script src="../config.js?v=e03eb0c"></script>
-    <script src="buy.js?v=e03eb0c"></script>
-    <script src="event.js?v=e03eb0c"></script>
+    <script src="../config.js?v=d6ac00a"></script>
+    <script src="buy.js?v=d6ac00a"></script>
+    <script src="event.js?v=d6ac00a"></script>
   </body>
 </html>
