@@ -29,17 +29,18 @@
   <div id="actions" class="hidden">
     <a id="open" class="btn primary" href="#">Join Dayli</a>
     <a id="get" class="btn" href="../download/">Get the app</a>
+    <a id="app" class="btn hidden" href="#">I already have Dayli</a>
     <p id="copied" class="fine hidden">Invite copied. When you sign up, tap <em>Paste it</em>.</p>
     <a class="btn" href="../">What is Dayli?</a>
-    <p class="fine">Sign up with the mobile number this was sent to and you'll be friends straight away. The link works with any number too.</p>
+    <p class="fine" id="fine">Sign up with the mobile number this was sent to and you'll be friends straight away. The link works with any number too.</p>
   </div>
   <div id="bad" class="hidden">
     <p>This invitation link doesn't match anything. Ask for a fresh one.</p>
     <a class="btn" href="../">Go to Dayli</a>
   </div>
 </main>
-<script src="../wechat.js?v=67e6fbe"></script>
-<script src="../config.js?v=67e6fbe"></script>
+<script src="../wechat.js?v=bc5759c"></script>
+<script src="../config.js?v=bc5759c"></script>
 <script>
   (function () {
     var params = new URLSearchParams(location.search);
@@ -73,6 +74,22 @@
           : 'https://play.google.com/store/apps/details?id=uk.co.dayli.app';
       }
     }
+    // Already have the app: open it there (dayli://invite/<code>). Phones
+    // only; if nothing opens, say so.
+    var app = document.getElementById('app');
+    if (ios || android) {
+      app.href = 'dayli://invite/' + code;
+      app.classList.remove('hidden');
+      open.parentNode.insertBefore(app, open);
+      app.addEventListener('click', function () {
+        var t0 = Date.now();
+        setTimeout(function () {
+          if (document.visibilityState === 'visible' && Date.now() - t0 < 2500) {
+            app.textContent = 'Dayli didn\u2019t open. Get the app above';
+          }
+        }, 1500);
+      });
+    }
     get.addEventListener('click', function (e) {
       if (!navigator.clipboard || !navigator.clipboard.writeText) return;
       e.preventDefault();
@@ -94,6 +111,21 @@
       title.textContent = row.name + ' invited you to Dayli';
       sub.textContent = 'A shared calendar for family and friends: see when each other is free, plan things in one tap.';
       actions.classList.remove('hidden');
+      // Someone's own friend link (sent to anyone): word it as being friends.
+      var asFriend = fetch(cfg.supabaseUrl + '/rest/v1/rpc/friend_link_preview', {
+        method: 'POST',
+        headers: { apikey: cfg.supabaseAnonKey, Authorization: 'Bearer ' + cfg.supabaseAnonKey, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_code: code })
+      }).then(function (r) { return r.ok ? r.json() : []; }).then(function (rows) {
+        if (!rows || !rows[0]) return false;
+        title.textContent = row.name + ' wants to be friends on Dayli';
+        sub.textContent = 'Friends can invite each other to plans, see when each other is free, and add each other\u2019s plans to their calendar in one tap.';
+        document.getElementById('fine').textContent = 'Sign up and you\u2019re friends with ' + row.name + ' straight away. Friends see when you\u2019re busy, never what you\u2019re doing, and only the plans you invite them to.';
+        document.title = row.name + ' wants to be friends on Dayli';
+        return true;
+      }, function () { return false; });
+      return asFriend.then(function (friend) {
+        if (friend) return;
       // Invited to an entry: say which, and that signing up is how to answer.
       return fetch(cfg.supabaseUrl + '/rest/v1/rpc/phone_invite_event_preview', {
         method: 'POST',
@@ -111,6 +143,7 @@
         sub.textContent = when + '. Sign up to Dayli to accept or decline, and it\u2019ll be on your calendar with any changes.';
         document.getElementById('open').textContent = 'Sign up to reply';
         document.title = 'You\u2019re invited to ' + ev.title;
+      });
       });
     }).catch(function () {
       sub.textContent = 'A shared calendar for family and friends. Open Dayli to accept.';
