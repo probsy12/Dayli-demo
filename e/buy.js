@@ -160,6 +160,26 @@
           }),
         );
       }
+      // On a phone, people with Dayli can buy there instead (a lower booking fee).
+      var phone = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+      if (phone && !absorbed && (Number(info.fee_percent) < Number(info.web_fee_percent) || Number(info.fee_fixed_pence) < Number(info.web_fee_fixed_pence))) {
+        var inApp = h('a', {
+          class: 'btn app-buy',
+          href: 'dayli://public-events/' + encodeURIComponent(ev.id),
+          text: sub > 0 && web > app ? 'Got Dayli? Buy in the app and save ' + money(web - app, currency) : 'Got Dayli? Buy in the app for a lower booking fee',
+        });
+        inApp.addEventListener('click', function () {
+          // Without the app nothing opens: say so, and offer it.
+          setTimeout(function () {
+            if (!document.hidden) {
+              toast('Don’t have Dayli yet? Get the app, or carry on here.');
+              inApp.textContent = 'Get the Dayli app';
+              inApp.href = cfg.appStoreUrl || '../';
+            }
+          }, 1500);
+        });
+        kids.push(inApp);
+      }
       var n = count();
       kids.push(
         h('div', { class: 'sum' }, [
