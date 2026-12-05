@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Bath Christmas Market at Bath city centre (Stall Street &amp; Abbey area), Sat 5 Dec · Dayli</title>
     <meta name="description" content="Sat 5 Dec · 10:00–20:00 · Bath city centre (Stall Street &amp; Abbey area) · Free. Over 250 traders across Bath city centre, from Abbeygate Street to Milsom Street, selling crafts, gifts and festive food and drink. Open daily until 13…" />
+    <meta name="robots" content="noindex, follow" />
     <link rel="canonical" href="https://daylicalendar.co.uk/e/wo-south-west-bath-christmas-market-city-centre-20261205" />
     <meta property="og:title" content="Bath Christmas Market" />
     <meta property="og:description" content="Sat 5 Dec · 10:00–20:00 · Bath city centre (Stall Street &amp; Abbey area) · Free" />
@@ -356,6 +357,138 @@
       [hidden] {
         display: none !important;
       }
+      /* Get tickets: the bar pinned at the bottom and the sheet it opens. */
+      .getbar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 20;
+        background: var(--bg);
+        border-top: 1px solid var(--border);
+        padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      }
+      .getbar-in {
+        max-width: 600px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .getbar-text {
+        flex: 1;
+        min-width: 0;
+      }
+      .getbar-text b {
+        display: block;
+        font-size: 18px;
+      }
+      .getbar-text span {
+        display: block;
+        color: var(--muted);
+        font-size: 14px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .getbar .btn.primary {
+        flex: none;
+        border-radius: 999px;
+        padding: 14px 26px;
+        font-size: 16px;
+      }
+      body.has-bar main {
+        padding-bottom: 120px;
+      }
+      body.sheet-open {
+        overflow: hidden;
+      }
+      .sheet-wrap {
+        position: fixed;
+        inset: 0;
+        z-index: 30;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+      }
+      .sheet-dim {
+        position: absolute;
+        inset: 0;
+        background: rgba(20, 18, 15, 0.45);
+        opacity: 0;
+        transition: opacity 0.25s;
+      }
+      .sheet {
+        position: relative;
+        width: 100%;
+        max-width: 600px;
+        max-height: 92vh;
+        max-height: 92dvh;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        background: var(--bg);
+        border-radius: 22px 22px 0 0;
+        transform: translateY(100%);
+        transition: transform 0.28s ease;
+        outline: none;
+      }
+      .sheet-wrap.open .sheet {
+        transform: none;
+      }
+      .sheet-wrap.open .sheet-dim {
+        opacity: 1;
+      }
+      .sheet-head {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        background: var(--bg);
+        padding: 18px 12px 12px 52px;
+      }
+      .sheet-head div {
+        flex: 1;
+        min-width: 0;
+        text-align: center;
+      }
+      .sheet-head b {
+        display: block;
+        font-size: 17px;
+      }
+      .sheet-head span {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .sheet-x {
+        width: 40px;
+        height: 40px;
+        border: 0;
+        background: none;
+        color: var(--ink);
+        font-size: 32px;
+        line-height: 1;
+        cursor: pointer;
+      }
+      .buy {
+        padding: 0 16px calc(16px + env(safe-area-inset-bottom));
+      }
+      .buy.picking {
+        padding-bottom: 0;
+      }
+      .buy .types {
+        border: 1.5px solid var(--ink);
+        border-radius: 16px;
+        padding: 0 14px;
+      }
+      .buy .pay-foot {
+        position: sticky;
+        bottom: 0;
+        background: var(--bg);
+        border-top: 1px solid var(--border);
+        margin: 14px -16px 0;
+        padding: 4px 16px calc(12px + env(safe-area-inset-bottom));
+      }
       /* Buying tickets without the app (buy.js). */
       .buy h2 {
         font-size: 19px;
@@ -447,6 +580,7 @@
         text-align: center;
         font-size: 16px;
         padding: 14px;
+        border-radius: 999px;
         box-sizing: border-box;
         cursor: pointer;
       }
@@ -526,14 +660,11 @@
         <nav class="crumbs" id="crumbs" aria-label="Breadcrumb"><a href="/whats-on/">What’s on</a><span aria-hidden="true">›</span><a href="/whats-on/south-west/">South West</a><span aria-hidden="true">›</span><a href="/whats-on/south-west/bath/">Bath</a><span aria-hidden="true">›</span><a href="/v/bath-city-centre-stall-street-and-abbey-area">Bath city centre (Stall Street &amp; Abbey area)</a></nav>
         <div class="hero" id="hero"><img src="https://huucwvcprojciwcniafz.supabase.co/storage/v1/object/public/hero/bf0e8542-d5be-4c28-8450-12c4a2d00993/public-events/guide-christmas.jpg" alt="Bath Christmas Market" fetchpriority="high" decoding="async" onerror="this.remove()" /></div>
         <div class="banner" id="cancelled" hidden>This event has been cancelled.</div>
-        <div class="banner over" id="ended" hidden>This event has finished.</div>
+        <div class="banner over" id="ended">This event has finished. <a href="/v/bath-city-centre-stall-street-and-abbey-area">See what’s next from Bath city centre (Stall Street &amp; Abbey area)</a></div>
         <div class="when" id="when">Sat 5 Dec · 10:00–20:00</div>
         <h1 id="title">Bath Christmas Market</h1>
         <p class="by" id="by" data-listed="1">At <a href="/v/bath-city-centre-stall-street-and-abbey-area">Bath city centre (Stall Street &amp; Abbey area)</a>, Bath and North East Somerset</p>
         <div class="actions">
-          <a class="btn primary" id="tickets" href="#" target="_blank" rel="noopener" hidden
-            >Get tickets</a
-          >
           <a class="btn" id="add" href="#">Add to Dayli</a>
           <button class="btn" id="share" type="button" aria-expanded="false" aria-controls="share-with">
             Share with friends
@@ -545,7 +676,6 @@
           <a class="btn" id="share-dayli" href="#">Send in Dayli</a>
           <button class="btn" id="share-more" type="button">More ways</button>
         </div>
-        <section class="card buy" id="buy" hidden aria-live="polite"></section>
         <div class="card">
           <div class="row">
             <span class="ic">🗓</span>
@@ -583,7 +713,7 @@
 Free entry.</p>
           <p class="checked" id="desc-note">Run by Bath city centre (Stall Street &amp; Abbey area), listed by What's On South West. Details from Bath Christmas Market (B&amp;NES Council) / Visit Bath, checked 29 Nov 2026. Please check with them before you go.</p>
         </div>
-        <section class="card venue" id="venue-card" aria-labelledby="venue-h"><div class="venue-top"><a class="venue-logo" href="/v/bath-city-centre-stall-street-and-abbey-area" aria-hidden="true" tabindex="-1">B</a><div><p class="venue-kicker">About the venue</p><h2 class="venue-h" id="venue-h"><a href="/v/bath-city-centre-stall-street-and-abbey-area">Bath city centre (Stall Street &amp; Abbey area)</a></h2><p class="venue-sub">City centre · Bath and North East Somerset · 2 events coming up</p></div></div><p class="venue-about">The streets around Bath Abbey and Stall Street sit at the heart of Bath's historic city centre, part of the city's UNESCO World Heritage Site. Each winter they host Bath Christmas Market, founded in 2001 and now run by Bath &amp; North East Somerset Council, with chalets stretching from Abbeygate Street to Milsom Street and traders mostly from the South West.</p><div class="venue-actions"><a class="btn" href="https://www.bathchristmasmarket.co.uk" target="_blank" rel="noopener">Visit their website <span aria-hidden="true">↗</span></a></div></section>
+        <section class="card venue" id="venue-card" aria-labelledby="venue-h"><div class="venue-top"><a class="venue-logo" href="/v/bath-city-centre-stall-street-and-abbey-area" aria-hidden="true" tabindex="-1">B</a><div><p class="venue-kicker">About the venue</p><h2 class="venue-h" id="venue-h"><a href="/v/bath-city-centre-stall-street-and-abbey-area">Bath city centre (Stall Street &amp; Abbey area)</a></h2><p class="venue-sub">City centre · Bath and North East Somerset · 1 event coming up</p></div></div><p class="venue-about">The streets around Bath Abbey and Stall Street sit at the heart of Bath's historic city centre, part of the city's UNESCO World Heritage Site. Each winter they host Bath Christmas Market, founded in 2001 and now run by Bath &amp; North East Somerset Council, with chalets stretching from Abbeygate Street to Milsom Street and traders mostly from the South West.</p><div class="venue-actions"><a class="btn" href="https://www.bathchristmasmarket.co.uk" target="_blank" rel="noopener">Visit their website <span aria-hidden="true">↗</span></a></div></section>
         <ul class="tags" id="tags"><li>christmas market</li><li>gifts</li><li>bath</li></ul>
         <p class="near small" id="near">Found through <a href="/whats-on/south-west/">What's On South West</a> · <a href="/whats-on/south-west/bath/">More in Bath</a></p>
         <p class="foot">
@@ -592,9 +722,27 @@ Free entry.</p>
         </p>
       </article>
     </main>
+    <!-- Get tickets, pinned at the bottom. Dayli tickets open the sheet below;
+         tickets sold elsewhere link out (event.js, buy.js). -->
+    <div class="getbar" id="getbar" hidden>
+      <div class="getbar-in">
+        <div class="getbar-text"><b id="getbar-price"></b><span id="getbar-when"></span></div>
+        <a class="btn primary" id="tickets" href="#" target="_blank" rel="noopener">Get tickets</a>
+      </div>
+    </div>
+    <div class="sheet-wrap" id="sheet" hidden>
+      <div class="sheet-dim" data-close></div>
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1">
+        <div class="sheet-head">
+          <div><b id="sheet-title"></b><span id="sheet-when"></span></div>
+          <button class="sheet-x" type="button" data-close aria-label="Close">&times;</button>
+        </div>
+        <section class="buy" id="buy" aria-live="polite"></section>
+      </div>
+    </div>
     <div class="toast" id="toast" aria-live="polite"></div>
-    <script src="../config.js?v=d5a8eb0"></script>
-    <script src="buy.js?v=d5a8eb0"></script>
-    <script src="event.js?v=d5a8eb0"></script>
+    <script src="../config.js?v=26a3f20"></script>
+    <script src="buy.js?v=26a3f20"></script>
+    <script src="event.js?v=26a3f20"></script>
   </body>
 </html>

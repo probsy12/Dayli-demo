@@ -246,7 +246,19 @@
       tags.appendChild(li);
     });
 
-    if (ev.ticket_url && /^https?:\/\//i.test(ev.ticket_url) && ev.status !== 'cancelled') {
+    // The bar at the bottom and the tickets sheet: what and when.
+    var start = new Date(ev.starts_at);
+    var barWhen =
+      fmt(start, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }, ev.timezone) +
+      ' · ' +
+      fmt(start, { hour: '2-digit', minute: '2-digit', hour12: false }, ev.timezone);
+    text('getbar-when', barWhen);
+    text('sheet-title', ev.title);
+    text('sheet-when', barWhen);
+    var over = new Date(ev.ends_at).getTime() <= Date.now();
+
+    // Tickets sold elsewhere: the bar's button opens the seller's page.
+    if (ev.ticket_url && /^https?:\/\//i.test(ev.ticket_url) && ev.status !== 'cancelled' && !over) {
       el('tickets').href = ev.ticket_url;
       el('tickets').addEventListener('click', function () {
         // Counted for the organiser; never who.
@@ -258,7 +270,8 @@
           /* fire and forget */
         }
       });
-      show('tickets', true);
+      el('tickets').textContent = ev.is_free ? 'Book a place' : 'Get tickets';
+      if (window.dayliShowBar) window.dayliShowBar(fmtPrice(ev).replace(/\.00$/, ''));
     }
     var add = el('add');
     add.href = 'dayli://public-events/' + encodeURIComponent(ev.id);

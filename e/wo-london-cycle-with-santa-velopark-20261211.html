@@ -356,6 +356,138 @@
       [hidden] {
         display: none !important;
       }
+      /* Get tickets: the bar pinned at the bottom and the sheet it opens. */
+      .getbar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 20;
+        background: var(--bg);
+        border-top: 1px solid var(--border);
+        padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      }
+      .getbar-in {
+        max-width: 600px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .getbar-text {
+        flex: 1;
+        min-width: 0;
+      }
+      .getbar-text b {
+        display: block;
+        font-size: 18px;
+      }
+      .getbar-text span {
+        display: block;
+        color: var(--muted);
+        font-size: 14px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .getbar .btn.primary {
+        flex: none;
+        border-radius: 999px;
+        padding: 14px 26px;
+        font-size: 16px;
+      }
+      body.has-bar main {
+        padding-bottom: 120px;
+      }
+      body.sheet-open {
+        overflow: hidden;
+      }
+      .sheet-wrap {
+        position: fixed;
+        inset: 0;
+        z-index: 30;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+      }
+      .sheet-dim {
+        position: absolute;
+        inset: 0;
+        background: rgba(20, 18, 15, 0.45);
+        opacity: 0;
+        transition: opacity 0.25s;
+      }
+      .sheet {
+        position: relative;
+        width: 100%;
+        max-width: 600px;
+        max-height: 92vh;
+        max-height: 92dvh;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        background: var(--bg);
+        border-radius: 22px 22px 0 0;
+        transform: translateY(100%);
+        transition: transform 0.28s ease;
+        outline: none;
+      }
+      .sheet-wrap.open .sheet {
+        transform: none;
+      }
+      .sheet-wrap.open .sheet-dim {
+        opacity: 1;
+      }
+      .sheet-head {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        background: var(--bg);
+        padding: 18px 12px 12px 52px;
+      }
+      .sheet-head div {
+        flex: 1;
+        min-width: 0;
+        text-align: center;
+      }
+      .sheet-head b {
+        display: block;
+        font-size: 17px;
+      }
+      .sheet-head span {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .sheet-x {
+        width: 40px;
+        height: 40px;
+        border: 0;
+        background: none;
+        color: var(--ink);
+        font-size: 32px;
+        line-height: 1;
+        cursor: pointer;
+      }
+      .buy {
+        padding: 0 16px calc(16px + env(safe-area-inset-bottom));
+      }
+      .buy.picking {
+        padding-bottom: 0;
+      }
+      .buy .types {
+        border: 1.5px solid var(--ink);
+        border-radius: 16px;
+        padding: 0 14px;
+      }
+      .buy .pay-foot {
+        position: sticky;
+        bottom: 0;
+        background: var(--bg);
+        border-top: 1px solid var(--border);
+        margin: 14px -16px 0;
+        padding: 4px 16px calc(12px + env(safe-area-inset-bottom));
+      }
       /* Buying tickets without the app (buy.js). */
       .buy h2 {
         font-size: 19px;
@@ -447,6 +579,7 @@
         text-align: center;
         font-size: 16px;
         padding: 14px;
+        border-radius: 999px;
         box-sizing: border-box;
         cursor: pointer;
       }
@@ -531,9 +664,6 @@
         <h1 id="title">Cycle with Santa</h1>
         <p class="by" id="by" data-listed="1">At <a href="/v/lee-valley-velopark">Lee Valley VeloPark</a>, Newham</p>
         <div class="actions">
-          <a class="btn primary" id="tickets" href="#" target="_blank" rel="noopener" hidden
-            >Get tickets</a
-          >
           <a class="btn" id="add" href="#">Add to Dayli</a>
           <button class="btn" id="share" type="button" aria-expanded="false" aria-controls="share-with">
             Share with friends
@@ -545,7 +675,6 @@
           <a class="btn" id="share-dayli" href="#">Send in Dayli</a>
           <button class="btn" id="share-more" type="button">More ways</button>
         </div>
-        <section class="card buy" id="buy" hidden aria-live="polite"></section>
         <div class="card">
           <div class="row">
             <span class="ic">🗓</span>
@@ -592,9 +721,27 @@ Free entry (Bring your own bike; helmets are mandatory).</p>
         </p>
       </article>
     </main>
+    <!-- Get tickets, pinned at the bottom. Dayli tickets open the sheet below;
+         tickets sold elsewhere link out (event.js, buy.js). -->
+    <div class="getbar" id="getbar" hidden>
+      <div class="getbar-in">
+        <div class="getbar-text"><b id="getbar-price"></b><span id="getbar-when"></span></div>
+        <a class="btn primary" id="tickets" href="#" target="_blank" rel="noopener">Get tickets</a>
+      </div>
+    </div>
+    <div class="sheet-wrap" id="sheet" hidden>
+      <div class="sheet-dim" data-close></div>
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1">
+        <div class="sheet-head">
+          <div><b id="sheet-title"></b><span id="sheet-when"></span></div>
+          <button class="sheet-x" type="button" data-close aria-label="Close">&times;</button>
+        </div>
+        <section class="buy" id="buy" aria-live="polite"></section>
+      </div>
+    </div>
     <div class="toast" id="toast" aria-live="polite"></div>
-    <script src="../config.js?v=d5a8eb0"></script>
-    <script src="buy.js?v=d5a8eb0"></script>
-    <script src="event.js?v=d5a8eb0"></script>
+    <script src="../config.js?v=26a3f20"></script>
+    <script src="buy.js?v=26a3f20"></script>
+    <script src="event.js?v=26a3f20"></script>
   </body>
 </html>

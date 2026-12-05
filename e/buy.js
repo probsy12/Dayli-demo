@@ -41,6 +41,49 @@
     stripe_not_configured: 'This organiser can’t take payments yet.',
   };
 
+  // The bar pinned at the bottom: the price, the date (event.js), Get tickets.
+  window.dayliShowBar = function (price) {
+    var bar = document.getElementById('getbar');
+    if (!bar) return;
+    document.getElementById('getbar-price').textContent = price;
+    bar.hidden = false;
+    document.body.classList.add('has-bar');
+  };
+
+  // The sheet that slides up from the bottom with the tickets.
+  var sheet = document.getElementById('sheet');
+  var lastFocus = null;
+  function openSheet() {
+    if (!sheet || !sheet.hidden) return;
+    lastFocus = document.activeElement;
+    sheet.hidden = false;
+    document.body.classList.add('sheet-open');
+    // Let it draw once off-screen, then slide in.
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        sheet.classList.add('open');
+        sheet.querySelector('.sheet').focus();
+      });
+    });
+  }
+  function closeSheet() {
+    if (!sheet || sheet.hidden) return;
+    sheet.classList.remove('open');
+    document.body.classList.remove('sheet-open');
+    setTimeout(function () {
+      sheet.hidden = true;
+    }, 280);
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  if (sheet) {
+    Array.prototype.forEach.call(sheet.querySelectorAll('[data-close]'), function (b) {
+      b.addEventListener('click', closeSheet);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeSheet();
+    });
+  }
+
   window.dayliBuy = function (ev, rpc, toast) {
     var box = document.getElementById('buy');
     if (!box) return;
@@ -59,6 +102,29 @@
       })
       .catch(function () {});
   };
+
+  // "Free", "£12" or "From £12" (before the booking fee), as the bar shows it.
+  function barPrice(types, currency) {
+    var open = types.filter(function (t) {
+      return t.on_sale && t.left !== 0;
+    });
+    var list = open.length ? open : types;
+    var prices = list.map(function (t) {
+      return t.price_pence;
+    });
+    if (!open.length) return 'Sold out';
+    // The lowest paid price: a free driver's ticket doesn't make it "From £0".
+    var paid = prices.filter(function (p) {
+      return p > 0;
+    });
+    if (!paid.length) return 'Free';
+    var low = Math.min.apply(null, paid);
+    var amount = money(low, currency).replace(/\.00$/, '');
+    var many = prices.some(function (p) {
+      return p !== low;
+    });
+    return many ? 'From ' + amount : amount;
+  }
 
   function start(ev, info, types, box, toast) {
     var qty = {};
@@ -126,10 +192,12 @@
       var sub = subtotal();
       var web = webFee(sub);
       var app = appFee(sub);
-      var kids = [h('h2', { text: 'Tickets' })];
+      var kids = [];
       if (info.test) kids.push(h('div', { class: 'note', text: 'Test sale: no money is taken.' }));
+      var list = h('div', { class: 'types' });
+      kids.push(list);
       types.forEach(function (t) {
-        kids.push(
+        list.appendChild(
           h('div', { class: 'tt' }, [
             h('div', {}, [h('b', { text: t.name }), h('small', { text: label(t) })]),
             stepper(t),
@@ -181,7 +249,9 @@
         kids.push(inApp);
       }
       var n = count();
-      kids.push(
+      var foot = h('div', { class: 'pay-foot' });
+      kids.push(foot);
+      foot.appendChild(
         h('div', { class: 'sum' }, [
           h('span', {
             text: n ? n + (n === 1 ? ' ticket' : ' tickets') + (web ? ', booking fee included' : '') : 'Choose your tickets',
@@ -194,9 +264,10 @@
       go.addEventListener('click', function () {
         step = 'details';
         render();
+        sheet.querySelector('.sheet').scrollTop = 0;
       });
-      kids.push(go);
-      kids.push(h('div', { class: 'small', text: 'No account needed · tickets by email' }));
+      foot.appendChild(go);
+      foot.appendChild(h('div', { class: 'small', text: 'No account needed · tickets by email' }));
       return kids;
     }
 
@@ -342,15 +413,30 @@
 
     function render() {
       box.textContent = '';
+      box.classList.toggle('picking', step === 'pick');
       (step === 'pick' ? pick() : form()).forEach(function (n) {
         box.appendChild(n);
       });
-      box.hidden = false;
     }
     render();
-    // The page's own "Get tickets" button (an outside link) isn't needed.
-    var outside = document.getElementById('tickets');
-    if (outside) outside.hidden = true;
+
+    // The bar's Get tickets opens the sheet here (not an outside link, if
+    // the event has one too).
+    var old = document.getElementById('tickets');
+    if (old) {
+      var btn = old.cloneNode(true);
+      btn.removeAttribute('target');
+      btn.removeAttribute('rel');
+      btn.setAttribute('href', '#buy');
+      btn.setAttribute('aria-haspopup', 'dialog');
+      btn.textContent = 'Get tickets';
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        openSheet();
+      });
+      old.parentNode.replaceChild(btn, old);
+    }
+    window.dayliShowBar(barPrice(types, currency));
     void toast;
   }
 })();
