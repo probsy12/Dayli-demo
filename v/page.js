@@ -17,8 +17,6 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  var HQ_CLAIM = 'https://daylihq.co.uk/app/#/claim/';
-  var SUPPORT_EMAIL = 'admin@daylihq.co.uk';
   var FIRST = 8; // dates shown before "All N events"
 
   function esc(s) {
@@ -429,21 +427,6 @@
     }
     h += '</div>';
 
-    if (!page.claimed) {
-      h +=
-        // data-nosnippet: every unclaimed page carries this note, so Google is asked
-        // to describe the page by what is on it, not by these words.
-        '<div class="note" data-nosnippet><b>Listed by Dayli.</b> We put this page together from the venue’s own public listings. ' +
-        'Is this your venue? <a class="claim" href="https://daylihq.co.uk/" data-claim="' +
-        esc(page.slug) +
-        '">Claim it, free</a>, to add photos, your own description and sell tickets.' +
-        '<span class="claim-err" role="alert" hidden>Couldn’t start the claim just now. Email <a href="mailto:' +
-        SUPPORT_EMAIL +
-        '">' +
-        SUPPORT_EMAIL +
-        '</a></span></div>';
-    }
-
     if (next) {
       var rel = relDay(next, now);
       var nextImg =
@@ -666,22 +649,6 @@
           prompt('Copy this link', url);
         }
         return;
-      }
-      var claim = t.closest('[data-claim]');
-      if (claim) {
-        e.preventDefault();
-        if (claim.getAttribute('aria-busy')) return;
-        claim.setAttribute('aria-busy', 'true');
-        var err = main.querySelector('.claim-err');
-        rpc('page_claim_token', { p_slug: claim.getAttribute('data-claim') })
-          .then(function (token) {
-            if (typeof token !== 'string' || !token) throw new Error('no token');
-            location.href = HQ_CLAIM + encodeURIComponent(token);
-          })
-          .catch(function () {
-            claim.removeAttribute('aria-busy');
-            if (err) err.hidden = false;
-          });
       }
     });
 

@@ -191,31 +191,6 @@ a {
   font-size: 15px;
 }
 
-/* "Listed by Dayli": a page nobody has claimed yet. */
-.note {
-  background: #2b2416;
-  border: 1px solid #4a3c1e;
-  color: #ecd9ae;
-  border-radius: 16px;
-  padding: 13px 15px;
-  font-size: 15px;
-  margin: 0 0 20px;
-}
-.note b {
-  color: var(--gold);
-}
-.note .claim {
-  font-weight: 700;
-}
-.note .claim[aria-busy] {
-  opacity: 0.6;
-}
-.note .claim-err {
-  display: block;
-  margin-top: 8px;
-  color: #f5a38f;
-}
-
 .next {
   border-radius: 20px;
   overflow: hidden;

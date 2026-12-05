@@ -181,6 +181,11 @@
     // says which in two meta tags on the event's page.
     var pageSlug = metaName('dayli:page-slug') || ev.page_slug || '';
     var pageName = metaName('dayli:page-name') || ev.page_name || '';
+    var venueBtn = el('venue-btn');
+    if (listed && venueBtn && /^[a-z0-9][a-z0-9-]*$/.test(pageSlug)) {
+      venueBtn.href = '/v/' + pageSlug;
+      venueBtn.hidden = false;
+    }
     if (!listed && /^[a-z0-9][a-z0-9-]*$/.test(pageSlug) && pageName) {
       if (by.childNodes.length) by.appendChild(document.createTextNode(' · '));
       var more = document.createElement('a');

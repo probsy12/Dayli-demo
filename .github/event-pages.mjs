@@ -258,12 +258,9 @@ export function venueCardHtml(ev, venue) {
     sub.length ? `<p class="venue-sub">${esc(sub.join(' · '))}</p>` : '',
     '</div></div>',
     about ? `<p class="venue-about">${esc(about)}</p>` : '',
-    '<div class="venue-actions">',
-    `<a class="btn primary" href="${esc(page)}">See their page on Dayli</a>`,
     site
-      ? `<a class="btn" href="${esc(site)}" target="_blank" rel="noopener">Visit their website <span aria-hidden="true">↗</span></a>`
+      ? `<div class="venue-actions"><a class="btn" href="${esc(site)}" target="_blank" rel="noopener">Visit their website <span aria-hidden="true">↗</span></a></div>`
       : '',
-    '</div>',
   ].join('');
 }
 
@@ -380,6 +377,10 @@ export function fillBody(template, ev, supabaseUrl, opts = {}) {
       h = setTag(h, 'desc-note', shown);
       h = setInner(h, 'desc-note', esc(note));
     }
+  }
+  // A guide listing: the venue's page on Dayli sits with the buttons at the top.
+  if (listed && venuePage(ev) && openTag('venue-btn').test(h)) {
+    h = setTag(h, 'venue-btn', (t) => withAttr('href', venuePage(ev))(shown(t)));
   }
   const card = listed ? venueCardHtml(ev, venue) : null;
   if (card && openTag('venue-card').test(h)) {
