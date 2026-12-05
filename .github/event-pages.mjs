@@ -198,16 +198,30 @@ const SEP = '<span aria-hidden="true">›</span>';
 const initial = (s) => (String(s ?? '').match(/[A-Za-z0-9]/)?.[0] ?? '?').toUpperCase();
 const inName = (c) => c.in ?? c.name;
 
+/** A guide's What's On page on this site ("/whats-on/london/"), or null. */
+export function guidePath(url) {
+  const m = String(url ?? '').match(
+    /^https:\/\/daylicalendar\.co\.uk(\/whats-on\/(?:[a-z0-9-]+\/)*)$/,
+  );
+  return m ? m[1] : null;
+}
+
 /** "Organised by X · Website · More from Y", with links. */
 function byHtml(ev) {
   const bits = [];
   if (ev.organiser_name) {
-    // One of Dayli's own guides lists an event; the venue runs it.
-    bits.push(esc(`${ev.organiser_guide ? 'Listed by' : 'Organised by'} ${ev.organiser_name}`));
-    // A guide's own website is Dayli's, not the event's: the venue's page
-    // (More from …) carries the venue's website instead.
-    const site = ev.organiser_guide ? null : webUrl(ev.organiser_website);
-    if (site) bits.push(`<a href="${esc(site)}" target="_blank" rel="noopener">Website</a>`);
+    if (ev.organiser_guide) {
+      // One of Dayli's own guides lists an event; the venue runs it. The
+      // guide's name opens the venue's own page here (the pub, for its quiz);
+      // with no page, the guide's What's On page (curated/guides.json).
+      const guide = venuePage(ev) || guidePath(ev.organiser_website);
+      const name = esc(ev.organiser_name);
+      bits.push(`Listed by ${guide ? `<a href="${esc(guide)}">${name}</a>` : name}`);
+    } else {
+      bits.push(esc(`Organised by ${ev.organiser_name}`));
+      const site = webUrl(ev.organiser_website);
+      if (site) bits.push(`<a href="${esc(site)}" target="_blank" rel="noopener">Website</a>`);
+    }
   }
   if (venuePage(ev)) {
     bits.push(`<a id="more-from" href="${esc(venuePage(ev))}">More from ${esc(ev.page_name)}</a>`);

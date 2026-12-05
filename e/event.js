@@ -142,11 +142,23 @@
     var listed = by.getAttribute('data-listed') === '1' || !!ev.organiser_guide;
     by.textContent = '';
     if (ev.organiser_name) {
-      by.appendChild(
-        document.createTextNode((listed ? 'Listed by ' : 'Organised by ') + ev.organiser_name),
-      );
-      // A guide's own website and Instagram are Dayli's, not the event's: the
-      // venue's page (More from …) carries the venue's website instead.
+      by.appendChild(document.createTextNode(listed ? 'Listed by ' : 'Organised by '));
+      // A guide's name opens the venue's own page here (/v/…), the pub for
+      // its quiz; with no page, the guide's What's On page.
+      var venueSlug = metaName('dayli:page-slug') || ev.page_slug || '';
+      var guide = !listed
+        ? null
+        : /^[a-z0-9][a-z0-9-]*$/.test(venueSlug)
+          ? '/v/' + venueSlug
+          : (/^https:\/\/daylicalendar\.co\.uk(\/(?:whats-on|v)\/(?:[a-z0-9-]+\/?)*)$/.exec(ev.organiser_website || '') || [])[1];
+      if (guide) {
+        var g = document.createElement('a');
+        g.href = guide;
+        g.textContent = ev.organiser_name;
+        by.appendChild(g);
+      } else {
+        by.appendChild(document.createTextNode(ev.organiser_name));
+      }
       if (ev.organiser_website && !listed) {
         by.appendChild(document.createTextNode(' · '));
         by.appendChild(link(websiteHref(ev.organiser_website), 'Website'));
