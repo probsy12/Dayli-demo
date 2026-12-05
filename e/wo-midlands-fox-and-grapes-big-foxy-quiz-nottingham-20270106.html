@@ -18,7 +18,7 @@
     <meta name="dayli:page-slug" content="fox-and-grapes" />
     <meta name="dayli:page-name" content="Fox &amp; Grapes" />
     <link rel="preconnect" href="https://huucwvcprojciwcniafz.supabase.co" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Event","name":"The Big Foxy Quiz","url":"https://daylicalendar.co.uk/e/wo-midlands-fox-and-grapes-big-foxy-quiz-nottingham-20270106","startDate":"2027-01-06T20:00:00+00:00","endDate":"2027-01-06T22:00:00+00:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","description":"Weekly general knowledge quiz at the Fox & Grapes in Sneinton Market, with teams of up to eight. £1 entry (per person), paid at the venue (no booking). Run by Fox & Grapes, not by Dayli: listed by What's On Midlands. Details from Castle Rock Brewery – Fox & Grapes page, checked 29 Nov 2026. Please check the venue's page before you go.","image":["https://huucwvcprojciwcniafz.supabase.co/storage/v1/object/public/hero/309eb4fe-6b4f-4ae0-ac60-868d68644048/public-events/guide-quiz.jpg"],"location":{"@type":"Place","name":"Fox & Grapes","address":{"@type":"PostalAddress","streetAddress":"21 Southwell Road","addressLocality":"Nottingham","postalCode":"NG1 1DL","addressCountry":"GB"},"geo":{"@type":"GeoCoordinates","latitude":52.953305,"longitude":-1.137668}},"organizer":{"@type":"Organization","name":"Fox & Grapes","url":"https://daylicalendar.co.uk/v/fox-and-grapes"},"isAccessibleForFree":false,"offers":{"@type":"Offer","price":1,"priceCurrency":"GBP","availability":"https://schema.org/InStock","url":"https://daylicalendar.co.uk/e/wo-midlands-fox-and-grapes-big-foxy-quiz-nottingham-20270106"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Event","name":"The Big Foxy Quiz","url":"https://daylicalendar.co.uk/e/wo-midlands-fox-and-grapes-big-foxy-quiz-nottingham-20270106","startDate":"2027-01-06T20:00:00+00:00","endDate":"2027-01-06T22:00:00+00:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","description":"Weekly general knowledge quiz at the Fox & Grapes in Sneinton Market, with teams of up to eight. £1 entry (per person), paid at the venue (no booking). Run by Fox & Grapes, listed by What's On Midlands. Details from Castle Rock Brewery – Fox & Grapes page, checked 29 Nov 2026. Please check with them before you go.","image":["https://huucwvcprojciwcniafz.supabase.co/storage/v1/object/public/hero/309eb4fe-6b4f-4ae0-ac60-868d68644048/public-events/guide-quiz.jpg"],"location":{"@type":"Place","name":"Fox & Grapes","address":{"@type":"PostalAddress","streetAddress":"21 Southwell Road","addressLocality":"Nottingham","postalCode":"NG1 1DL","addressCountry":"GB"},"geo":{"@type":"GeoCoordinates","latitude":52.953305,"longitude":-1.137668}},"organizer":{"@type":"Organization","name":"Fox & Grapes","url":"https://daylicalendar.co.uk/v/fox-and-grapes"},"isAccessibleForFree":false,"offers":{"@type":"Offer","price":1,"priceCurrency":"GBP","availability":"https://schema.org/InStock","url":"https://daylicalendar.co.uk/e/wo-midlands-fox-and-grapes-big-foxy-quiz-nottingham-20270106"}}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"What’s on","item":"https://daylicalendar.co.uk/whats-on/"},{"@type":"ListItem","position":2,"name":"Midlands","item":"https://daylicalendar.co.uk/whats-on/midlands/"},{"@type":"ListItem","position":3,"name":"Nottingham","item":"https://daylicalendar.co.uk/whats-on/midlands/nottingham/"},{"@type":"ListItem","position":4,"name":"Fox & Grapes","item":"https://daylicalendar.co.uk/v/fox-and-grapes"},{"@type":"ListItem","position":5,"name":"The Big Foxy Quiz","item":"https://daylicalendar.co.uk/e/wo-midlands-fox-and-grapes-big-foxy-quiz-nottingham-20270106"}]}</script>
     <style>
       :root {
@@ -251,6 +251,82 @@
         font-weight: 600;
         white-space: nowrap;
       }
+      .near.small {
+        font-size: 13px;
+      }
+      .venue-link {
+        color: inherit;
+        font-weight: 600;
+        text-decoration: underline;
+        text-decoration-color: var(--border);
+        text-underline-offset: 3px;
+      }
+      .checked {
+        margin: 0 0 12px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .card.venue {
+        padding: 20px;
+      }
+      .venue-top {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+      .venue-logo {
+        flex: none;
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+        background: var(--accent);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font: 700 24px/1 Georgia, 'Times New Roman', serif;
+        text-decoration: none;
+        overflow: hidden;
+      }
+      .venue-logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .venue-kicker {
+        margin: 0 0 2px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      .venue-h {
+        margin: 0;
+        font-size: 22px;
+        line-height: 1.2;
+      }
+      .venue-h a {
+        color: var(--ink);
+        text-decoration: none;
+      }
+      .venue-sub {
+        margin: 2px 0 0;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .venue-about {
+        margin: 14px 0 16px;
+        line-height: 1.55;
+      }
+      .venue-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .venue-actions .btn {
+        flex: 1 1 220px;
+        text-align: center;
+      }
       .near + .foot {
         margin-top: 12px;
       }
@@ -453,7 +529,7 @@
         <div class="banner over" id="ended" hidden>This event has finished.</div>
         <div class="when" id="when">Wed 6 Jan · 20:00–22:00</div>
         <h1 id="title">The Big Foxy Quiz</h1>
-        <p class="by" id="by" data-listed="1">Listed by <a href="/v/fox-and-grapes">What's On Midlands</a> · <a id="more-from" href="/v/fox-and-grapes">More from Fox &amp; Grapes</a></p>
+        <p class="by" id="by" data-listed="1">At <a href="/v/fox-and-grapes">Fox &amp; Grapes</a>, Nottingham</p>
         <div class="actions">
           <a class="btn primary" id="tickets" href="#" target="_blank" rel="noopener" hidden
             >Get tickets</a
@@ -477,7 +553,7 @@
           <div class="row" id="where-row">
             <span class="ic">📍</span>
             <span
-              ><span class="lbl">Where</span><span id="venue">Fox &amp; Grapes</span><br /><a
+              ><span class="lbl">Where</span><span id="venue"><a class="venue-link" href="/v/fox-and-grapes">Fox &amp; Grapes</a></span><br /><a
                 id="address"
                 target="_blank"
                 rel="noopener" href="https://maps.google.com/?q=21%20Southwell%20Road%2C%20Nottingham%20NG1%201DL">21 Southwell Road, Nottingham NG1 1DL</a
@@ -500,11 +576,15 @@
             <span id="going"></span>
           </div>
         </div>
-        <div class="card" id="desc-card"><p class="desc" id="desc">Weekly general knowledge quiz at the Fox &amp; Grapes in Sneinton Market, with teams of up to eight.
+        <div class="card" id="desc-card">
+          <p class="desc" id="desc">Weekly general knowledge quiz at the Fox &amp; Grapes in Sneinton Market, with teams of up to eight.
 
-£1 entry (per person), paid at the venue (no booking). Run by Fox &amp; Grapes, not by Dayli: listed by What's On Midlands. Details from Castle Rock Brewery – Fox &amp; Grapes page, checked 29 Nov 2026. Please check the venue's page before you go.</p></div>
+£1 entry (per person), paid at the venue (no booking).</p>
+          <p class="checked" id="desc-note">Run by Fox &amp; Grapes, listed by What's On Midlands. Details from Castle Rock Brewery – Fox &amp; Grapes page, checked 29 Nov 2026. Please check with them before you go.</p>
+        </div>
+        <section class="card venue" id="venue-card" aria-labelledby="venue-h"><div class="venue-top"><a class="venue-logo" href="/v/fox-and-grapes" aria-hidden="true" tabindex="-1">F</a><div><p class="venue-kicker">About the venue</p><h2 class="venue-h" id="venue-h"><a href="/v/fox-and-grapes">Fox &amp; Grapes</a></h2><p class="venue-sub">Nottingham · 6 events coming up</p></div></div><div class="venue-actions"><a class="btn primary" href="/v/fox-and-grapes">See their page on Dayli</a><a class="btn" href="https://www.castlerockbrewery.co.uk" target="_blank" rel="noopener">Visit their website <span aria-hidden="true">↗</span></a></div></section>
         <ul class="tags" id="tags"><li>pub quiz</li><li>sneinton</li><li>weekly</li></ul>
-        <p class="near" id="near">More to do nearby: <a href="/whats-on/midlands/nottingham/">What’s on in Nottingham</a> · <a href="/whats-on/midlands/">What’s on in the Midlands</a></p>
+        <p class="near small" id="near">Found through <a href="/whats-on/midlands/">What's On Midlands</a> · <a href="/whats-on/midlands/nottingham/">More in Nottingham</a></p>
         <p class="foot">
           Dayli is a shared calendar for families and friends. <a href="../">Get the app</a> to keep
           this event with your plans.
@@ -512,8 +592,8 @@
       </article>
     </main>
     <div class="toast" id="toast" aria-live="polite"></div>
-    <script src="../config.js?v=bdc3d60"></script>
-    <script src="buy.js?v=bdc3d60"></script>
-    <script src="event.js?v=bdc3d60"></script>
+    <script src="../config.js?v=9b929c2"></script>
+    <script src="buy.js?v=9b929c2"></script>
+    <script src="event.js?v=9b929c2"></script>
   </body>
 </html>

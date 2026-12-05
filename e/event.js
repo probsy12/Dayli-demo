@@ -140,8 +140,15 @@
     var by = el('by');
     // One of Dayli's own guides lists an event; the venue runs it (the generator says which).
     var listed = by.getAttribute('data-listed') === '1' || !!ev.organiser_guide;
-    by.textContent = '';
-    if (ev.organiser_name) {
+    // A guide listing's page says "At <the venue>" and has the venue's box;
+    // the generator wrote both, so they stay as they are.
+    var keepBy = listed && isStatic;
+    if (!keepBy) by.textContent = '';
+    if (keepBy) {
+      // As the generator wrote it.
+    } else if (listed && ev.venue_name) {
+      by.appendChild(document.createTextNode('At ' + ev.venue_name));
+    } else if (ev.organiser_name) {
       by.appendChild(document.createTextNode(listed ? 'Listed by ' : 'Organised by '));
       // A guide's name opens the venue's own page here (/v/…), the pub for
       // its quiz; with no page, the guide's What's On page.
@@ -174,7 +181,7 @@
     // says which in two meta tags on the event's page.
     var pageSlug = metaName('dayli:page-slug') || ev.page_slug || '';
     var pageName = metaName('dayli:page-name') || ev.page_name || '';
-    if (/^[a-z0-9][a-z0-9-]*$/.test(pageSlug) && pageName) {
+    if (!listed && /^[a-z0-9][a-z0-9-]*$/.test(pageSlug) && pageName) {
       if (by.childNodes.length) by.appendChild(document.createTextNode(' · '));
       var more = document.createElement('a');
       more.href = '/v/' + pageSlug;
@@ -184,7 +191,7 @@
     }
 
     if (ev.venue_name || ev.address) {
-      text('venue', ev.venue_name || '');
+      if (!(keepBy && el('venue').querySelector('a'))) text('venue', ev.venue_name || '');
       var addr = el('address');
       if (ev.address) {
         addr.textContent = ev.address;
@@ -215,7 +222,15 @@
           : n + ' people going',
     );
     if (ev.description) {
-      text('desc', ev.description);
+      // A guide listing's small print ("Run by …, checked …") goes in grey underneath.
+      var note = listed ? /(^|\n|\.)[ \t]*(Run by [^\n]+)$/.exec(ev.description) : null;
+      if (note && el('desc-note')) {
+        text('desc', (ev.description.slice(0, note.index) + (note[1] === '.' ? '.' : '')).trim());
+        text('desc-note', note[2].trim());
+        show('desc-note', true);
+      } else {
+        text('desc', ev.description);
+      }
       show('desc-card', true);
     }
     var tags = el('tags');

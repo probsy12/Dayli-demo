@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Mill Road Winter Fair, Sat 5 Dec · Dayli</title>
     <meta name="description" content="Sat 5 Dec · 10:30–16:30 · Mill Road, Cambridge · Free. Mill Road closes to traffic for a day-long community festival of local businesses, stalls, musicians, artists and dancers, with a Food Fair in the Gwydir…" />
+    <meta name="robots" content="noindex, follow" />
     <link rel="canonical" href="https://daylicalendar.co.uk/e/wo-cambridge-mill-road-winter-fair-2026-20261205" />
     <meta property="og:title" content="Mill Road Winter Fair" />
     <meta property="og:description" content="Sat 5 Dec · 10:30–16:30 · Mill Road · Free" />
@@ -251,6 +252,82 @@
         font-weight: 600;
         white-space: nowrap;
       }
+      .near.small {
+        font-size: 13px;
+      }
+      .venue-link {
+        color: inherit;
+        font-weight: 600;
+        text-decoration: underline;
+        text-decoration-color: var(--border);
+        text-underline-offset: 3px;
+      }
+      .checked {
+        margin: 0 0 12px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .card.venue {
+        padding: 20px;
+      }
+      .venue-top {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+      .venue-logo {
+        flex: none;
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+        background: var(--accent);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font: 700 24px/1 Georgia, 'Times New Roman', serif;
+        text-decoration: none;
+        overflow: hidden;
+      }
+      .venue-logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .venue-kicker {
+        margin: 0 0 2px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      .venue-h {
+        margin: 0;
+        font-size: 22px;
+        line-height: 1.2;
+      }
+      .venue-h a {
+        color: var(--ink);
+        text-decoration: none;
+      }
+      .venue-sub {
+        margin: 2px 0 0;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .venue-about {
+        margin: 14px 0 16px;
+        line-height: 1.55;
+      }
+      .venue-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .venue-actions .btn {
+        flex: 1 1 220px;
+        text-align: center;
+      }
       .near + .foot {
         margin-top: 12px;
       }
@@ -450,10 +527,10 @@
         <nav class="crumbs" id="crumbs" aria-label="Breadcrumb"><a href="/whats-on/">What’s on</a><span aria-hidden="true">›</span><a href="/whats-on/cambridge/">Cambridge</a><span aria-hidden="true">›</span><a href="/whats-on/cambridge/city/">Cambridge</a><span aria-hidden="true">›</span><a href="/v/mill-road">Mill Road</a></nav>
         <div class="hero" id="hero"><img src="https://huucwvcprojciwcniafz.supabase.co/storage/v1/object/public/hero/b6946312-5992-4cd2-9a7a-9e1525ac39c2/public-events/guide-christmas.jpg" alt="Mill Road Winter Fair" fetchpriority="high" decoding="async" onerror="this.remove()" /></div>
         <div class="banner" id="cancelled" hidden>This event has been cancelled.</div>
-        <div class="banner over" id="ended" hidden>This event has finished.</div>
+        <div class="banner over" id="ended">This event has finished. <a href="/v/mill-road">See what’s next from Mill Road</a></div>
         <div class="when" id="when">Sat 5 Dec · 10:30–16:30</div>
         <h1 id="title">Mill Road Winter Fair</h1>
-        <p class="by" id="by" data-listed="1">Listed by <a href="/v/mill-road">What's On Cambridge</a> · <a id="more-from" href="/v/mill-road">More from Mill Road</a></p>
+        <p class="by" id="by" data-listed="1">At <a href="/v/mill-road">Mill Road</a>, Cambridge</p>
         <div class="actions">
           <a class="btn primary" id="tickets" href="#" target="_blank" rel="noopener" hidden
             >Get tickets</a
@@ -477,7 +554,7 @@
           <div class="row" id="where-row">
             <span class="ic">📍</span>
             <span
-              ><span class="lbl">Where</span><span id="venue">Mill Road</span><br /><a
+              ><span class="lbl">Where</span><span id="venue"><a class="venue-link" href="/v/mill-road">Mill Road</a></span><br /><a
                 id="address"
                 target="_blank"
                 rel="noopener" href="https://maps.google.com/?q=Mill%20Road%20(Food%20Fair%20at%20Gwydir%20Street%20car%20park)%2C%20Cambridge%20CB1%202LG">Mill Road (Food Fair at Gwydir Street car park), Cambridge CB1 2LG</a
@@ -500,11 +577,15 @@
             <span id="going"></span>
           </div>
         </div>
-        <div class="card" id="desc-card"><p class="desc" id="desc">Mill Road closes to traffic for a day-long community festival of local businesses, stalls, musicians, artists and dancers, with a Food Fair in the Gwydir Street car park. Run entirely by volunteers.
+        <div class="card" id="desc-card">
+          <p class="desc" id="desc">Mill Road closes to traffic for a day-long community festival of local businesses, stalls, musicians, artists and dancers, with a Food Fair in the Gwydir Street car park. Run entirely by volunteers.
 
-Free entry. Run by Mill Road, not by Dayli: listed by What's On Cambridge. Details from Mill Road Winter Fair, checked 29 Nov 2026. Please check the venue's page before you go.</p></div>
+Free entry.</p>
+          <p class="checked" id="desc-note">Run by Mill Road, not by Dayli: listed by What's On Cambridge. Details from Mill Road Winter Fair, checked 29 Nov 2026. Please check the venue's page before you go.</p>
+        </div>
+        <section class="card venue" id="venue-card" aria-labelledby="venue-h"><div class="venue-top"><a class="venue-logo" href="/v/mill-road" aria-hidden="true" tabindex="-1">M</a><div><p class="venue-kicker">About the venue</p><h2 class="venue-h" id="venue-h"><a href="/v/mill-road">Mill Road</a></h2><p class="venue-sub">Cambridge</p></div></div><div class="venue-actions"><a class="btn primary" href="/v/mill-road">See their page on Dayli</a><a class="btn" href="https://www.millroadwinterfair.org" target="_blank" rel="noopener">Visit their website <span aria-hidden="true">↗</span></a></div></section>
         <ul class="tags" id="tags"><li>community</li><li>street fair</li><li>festive</li></ul>
-        <p class="near" id="near">More to do nearby: <a href="/whats-on/cambridge/city/">What’s on in Cambridge city</a> · <a href="/whats-on/cambridge/">What’s on in Cambridge</a></p>
+        <p class="near small" id="near">Found through <a href="/whats-on/cambridge/">What's On Cambridge</a> · <a href="/whats-on/cambridge/city/">More in Cambridge city</a></p>
         <p class="foot">
           Dayli is a shared calendar for families and friends. <a href="../">Get the app</a> to keep
           this event with your plans.
@@ -512,8 +593,8 @@ Free entry. Run by Mill Road, not by Dayli: listed by What's On Cambridge. Detai
       </article>
     </main>
     <div class="toast" id="toast" aria-live="polite"></div>
-    <script src="../config.js?v=bdc3d60"></script>
-    <script src="buy.js?v=bdc3d60"></script>
-    <script src="event.js?v=bdc3d60"></script>
+    <script src="../config.js?v=9b929c2"></script>
+    <script src="buy.js?v=9b929c2"></script>
+    <script src="event.js?v=9b929c2"></script>
   </body>
 </html>

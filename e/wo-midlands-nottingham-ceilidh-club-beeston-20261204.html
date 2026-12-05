@@ -250,6 +250,82 @@
         font-weight: 600;
         white-space: nowrap;
       }
+      .near.small {
+        font-size: 13px;
+      }
+      .venue-link {
+        color: inherit;
+        font-weight: 600;
+        text-decoration: underline;
+        text-decoration-color: var(--border);
+        text-underline-offset: 3px;
+      }
+      .checked {
+        margin: 0 0 12px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .card.venue {
+        padding: 20px;
+      }
+      .venue-top {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+      .venue-logo {
+        flex: none;
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+        background: var(--accent);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font: 700 24px/1 Georgia, 'Times New Roman', serif;
+        text-decoration: none;
+        overflow: hidden;
+      }
+      .venue-logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .venue-kicker {
+        margin: 0 0 2px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      .venue-h {
+        margin: 0;
+        font-size: 22px;
+        line-height: 1.2;
+      }
+      .venue-h a {
+        color: var(--ink);
+        text-decoration: none;
+      }
+      .venue-sub {
+        margin: 2px 0 0;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .venue-about {
+        margin: 14px 0 16px;
+        line-height: 1.55;
+      }
+      .venue-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .venue-actions .btn {
+        flex: 1 1 220px;
+        text-align: center;
+      }
       .near + .foot {
         margin-top: 12px;
       }
@@ -452,7 +528,7 @@
         <div class="banner over" id="ended">This event has finished.</div>
         <div class="when" id="when">Fri 4 Dec · 19:30–22:30</div>
         <h1 id="title">Nottingham Ceilidh Club at the Boat &amp; Horses</h1>
-        <p class="by" id="by" data-listed="1">Listed by <a href="/whats-on/midlands/">What's On Midlands</a></p>
+        <p class="by" id="by" data-listed="1">At The Boat &amp; Horses</p>
         <div class="actions">
           <a class="btn primary" id="tickets" href="#" target="_blank" rel="noopener" hidden
             >Get tickets</a
@@ -499,11 +575,15 @@
             <span id="going"></span>
           </div>
         </div>
-        <div class="card" id="desc-card"><p class="desc" id="desc">A laid-back, beginner-friendly ceilidh with caller Schuggie talking everyone through the dances to recorded music, finishing with Auld Lang Syne at 10.30pm.
+        <div class="card" id="desc-card">
+          <p class="desc" id="desc">A laid-back, beginner-friendly ceilidh with caller Schuggie talking everyone through the dances to recorded music, finishing with Auld Lang Syne at 10.30pm.
 
-£5 entry (£5 on the door (cash or card), kids free), paid at the venue (no booking). Run by The Boat &amp; Horses, not by Dayli: listed by What's On Midlands. Details from Visit Nottinghamshire, checked 29 Nov 2026. Please check the venue's page before you go.</p></div>
+£5 entry (£5 on the door (cash or card), kids free), paid at the venue (no booking).</p>
+          <p class="checked" id="desc-note">Run by The Boat &amp; Horses, not by Dayli: listed by What's On Midlands. Details from Visit Nottinghamshire, checked 29 Nov 2026. Please check the venue's page before you go.</p>
+        </div>
+        <section class="card venue" id="venue-card" aria-labelledby="venue-h" hidden></section>
         <ul class="tags" id="tags"><li>ceilidh</li><li>dancing</li><li>beeston</li><li>nottingham</li></ul>
-        <p class="near" id="near">More to do nearby: <a href="/whats-on/midlands/">What’s on in the Midlands</a></p>
+        <p class="near small" id="near">Found through <a href="/whats-on/midlands/">What's On Midlands</a> · <a href="/whats-on/midlands/">More in the Midlands</a></p>
         <p class="foot">
           Dayli is a shared calendar for families and friends. <a href="../">Get the app</a> to keep
           this event with your plans.
@@ -511,8 +591,8 @@
       </article>
     </main>
     <div class="toast" id="toast" aria-live="polite"></div>
-    <script src="../config.js?v=bdc3d60"></script>
-    <script src="buy.js?v=bdc3d60"></script>
-    <script src="event.js?v=bdc3d60"></script>
+    <script src="../config.js?v=9b929c2"></script>
+    <script src="buy.js?v=9b929c2"></script>
+    <script src="event.js?v=9b929c2"></script>
   </body>
 </html>

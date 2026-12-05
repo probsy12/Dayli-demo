@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Polar Panoramas at the Polar Museum at The Polar Museum (Scott Polar Research Institute), Sat 5 Dec · Dayli</title>
     <meta name="description" content="Sat 5 Dec · 10:00–16:00 · The Polar Museum (Scott Polar Research Institute), Cambridge · Free. John Kelly's drawings, paintings and photomontage compare the Arctic and Antarctic, alongside the free Polar Museum's displays on polar exploration and…" />
+    <meta name="robots" content="noindex, follow" />
     <link rel="canonical" href="https://daylicalendar.co.uk/e/wo-cambridge-polar-museum-polar-panoramas-20261205" />
     <meta property="og:title" content="Polar Panoramas at the Polar Museum" />
     <meta property="og:description" content="Sat 5 Dec · 10:00–16:00 · The Polar Museum (Scott Polar Research Institute) · Free" />
@@ -251,6 +252,82 @@
         font-weight: 600;
         white-space: nowrap;
       }
+      .near.small {
+        font-size: 13px;
+      }
+      .venue-link {
+        color: inherit;
+        font-weight: 600;
+        text-decoration: underline;
+        text-decoration-color: var(--border);
+        text-underline-offset: 3px;
+      }
+      .checked {
+        margin: 0 0 12px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .card.venue {
+        padding: 20px;
+      }
+      .venue-top {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+      .venue-logo {
+        flex: none;
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+        background: var(--accent);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font: 700 24px/1 Georgia, 'Times New Roman', serif;
+        text-decoration: none;
+        overflow: hidden;
+      }
+      .venue-logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .venue-kicker {
+        margin: 0 0 2px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      .venue-h {
+        margin: 0;
+        font-size: 22px;
+        line-height: 1.2;
+      }
+      .venue-h a {
+        color: var(--ink);
+        text-decoration: none;
+      }
+      .venue-sub {
+        margin: 2px 0 0;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .venue-about {
+        margin: 14px 0 16px;
+        line-height: 1.55;
+      }
+      .venue-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .venue-actions .btn {
+        flex: 1 1 220px;
+        text-align: center;
+      }
       .near + .foot {
         margin-top: 12px;
       }
@@ -450,10 +527,10 @@
         <nav class="crumbs" id="crumbs" aria-label="Breadcrumb"><a href="/whats-on/">What’s on</a><span aria-hidden="true">›</span><a href="/whats-on/cambridge/">Cambridge</a><span aria-hidden="true">›</span><a href="/whats-on/cambridge/city/">Cambridge</a><span aria-hidden="true">›</span><a href="/v/the-polar-museum-scott-polar-research-institute">The Polar Museum (Scott Polar Research Institute)</a></nav>
         <div class="hero" id="hero"><img src="https://huucwvcprojciwcniafz.supabase.co/storage/v1/object/public/hero/b6946312-5992-4cd2-9a7a-9e1525ac39c2/public-events/guide-museum.jpg" alt="Polar Panoramas at the Polar Museum" fetchpriority="high" decoding="async" onerror="this.remove()" /></div>
         <div class="banner" id="cancelled" hidden>This event has been cancelled.</div>
-        <div class="banner over" id="ended" hidden>This event has finished.</div>
+        <div class="banner over" id="ended">This event has finished. <a href="/v/the-polar-museum-scott-polar-research-institute">See what’s next from The Polar Museum (Scott Polar Research Institute)</a></div>
         <div class="when" id="when">Sat 5 Dec · 10:00–16:00</div>
         <h1 id="title">Polar Panoramas at the Polar Museum</h1>
-        <p class="by" id="by" data-listed="1">Listed by <a href="/v/the-polar-museum-scott-polar-research-institute">What's On Cambridge</a> · <a id="more-from" href="/v/the-polar-museum-scott-polar-research-institute">More from The Polar Museum (Scott Polar Research Institute)</a></p>
+        <p class="by" id="by" data-listed="1">At <a href="/v/the-polar-museum-scott-polar-research-institute">The Polar Museum (Scott Polar Research Institute)</a>, Cambridge</p>
         <div class="actions">
           <a class="btn primary" id="tickets" href="#" target="_blank" rel="noopener" hidden
             >Get tickets</a
@@ -477,7 +554,7 @@
           <div class="row" id="where-row">
             <span class="ic">📍</span>
             <span
-              ><span class="lbl">Where</span><span id="venue">The Polar Museum (Scott Polar Research Institute)</span><br /><a
+              ><span class="lbl">Where</span><span id="venue"><a class="venue-link" href="/v/the-polar-museum-scott-polar-research-institute">The Polar Museum (Scott Polar Research Institute)</a></span><br /><a
                 id="address"
                 target="_blank"
                 rel="noopener" href="https://maps.google.com/?q=Lensfield%20Road%2C%20Cambridge%20CB2%201ER">Lensfield Road, Cambridge CB2 1ER</a
@@ -500,11 +577,15 @@
             <span id="going"></span>
           </div>
         </div>
-        <div class="card" id="desc-card"><p class="desc" id="desc">John Kelly's drawings, paintings and photomontage compare the Arctic and Antarctic, alongside the free Polar Museum's displays on polar exploration and Shackleton.
+        <div class="card" id="desc-card">
+          <p class="desc" id="desc">John Kelly's drawings, paintings and photomontage compare the Arctic and Antarctic, alongside the free Polar Museum's displays on polar exploration and Shackleton.
 
-Free entry. Run by The Polar Museum (Scott Polar Research Institute), not by Dayli: listed by What's On Cambridge. Details from Scott Polar Research Institute, checked 29 Nov 2026. Please check the venue's page before you go.</p></div>
+Free entry.</p>
+          <p class="checked" id="desc-note">Run by The Polar Museum (Scott Polar Research Institute), not by Dayli: listed by What's On Cambridge. Details from Scott Polar Research Institute, checked 29 Nov 2026. Please check the venue's page before you go.</p>
+        </div>
+        <section class="card venue" id="venue-card" aria-labelledby="venue-h"><div class="venue-top"><a class="venue-logo" href="/v/the-polar-museum-scott-polar-research-institute" aria-hidden="true" tabindex="-1">T</a><div><p class="venue-kicker">About the venue</p><h2 class="venue-h" id="venue-h"><a href="/v/the-polar-museum-scott-polar-research-institute">The Polar Museum (Scott Polar Research Institute)</a></h2><p class="venue-sub">Museum · Cambridge · 3 events coming up</p></div></div><div class="venue-actions"><a class="btn primary" href="/v/the-polar-museum-scott-polar-research-institute">See their page on Dayli</a><a class="btn" href="https://www.spri.cam.ac.uk" target="_blank" rel="noopener">Visit their website <span aria-hidden="true">↗</span></a></div></section>
         <ul class="tags" id="tags"><li>museum</li><li>art</li><li>polar</li></ul>
-        <p class="near" id="near">More to do nearby: <a href="/whats-on/cambridge/city/">What’s on in Cambridge city</a> · <a href="/whats-on/cambridge/">What’s on in Cambridge</a></p>
+        <p class="near small" id="near">Found through <a href="/whats-on/cambridge/">What's On Cambridge</a> · <a href="/whats-on/cambridge/city/">More in Cambridge city</a></p>
         <p class="foot">
           Dayli is a shared calendar for families and friends. <a href="../">Get the app</a> to keep
           this event with your plans.
@@ -512,8 +593,8 @@ Free entry. Run by The Polar Museum (Scott Polar Research Institute), not by Day
       </article>
     </main>
     <div class="toast" id="toast" aria-live="polite"></div>
-    <script src="../config.js?v=bdc3d60"></script>
-    <script src="buy.js?v=bdc3d60"></script>
-    <script src="event.js?v=bdc3d60"></script>
+    <script src="../config.js?v=9b929c2"></script>
+    <script src="buy.js?v=9b929c2"></script>
+    <script src="event.js?v=9b929c2"></script>
   </body>
 </html>

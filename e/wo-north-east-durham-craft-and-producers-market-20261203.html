@@ -252,6 +252,82 @@
         font-weight: 600;
         white-space: nowrap;
       }
+      .near.small {
+        font-size: 13px;
+      }
+      .venue-link {
+        color: inherit;
+        font-weight: 600;
+        text-decoration: underline;
+        text-decoration-color: var(--border);
+        text-underline-offset: 3px;
+      }
+      .checked {
+        margin: 0 0 12px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .card.venue {
+        padding: 20px;
+      }
+      .venue-top {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+      .venue-logo {
+        flex: none;
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+        background: var(--accent);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font: 700 24px/1 Georgia, 'Times New Roman', serif;
+        text-decoration: none;
+        overflow: hidden;
+      }
+      .venue-logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .venue-kicker {
+        margin: 0 0 2px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      .venue-h {
+        margin: 0;
+        font-size: 22px;
+        line-height: 1.2;
+      }
+      .venue-h a {
+        color: var(--ink);
+        text-decoration: none;
+      }
+      .venue-sub {
+        margin: 2px 0 0;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .venue-about {
+        margin: 14px 0 16px;
+        line-height: 1.55;
+      }
+      .venue-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .venue-actions .btn {
+        flex: 1 1 220px;
+        text-align: center;
+      }
       .near + .foot {
         margin-top: 12px;
       }
@@ -454,7 +530,7 @@
         <div class="banner over" id="ended">This event has finished. <a href="/v/durham-market-place">See what’s next from Durham Market Place</a></div>
         <div class="when" id="when">Thu 3 Dec · 09:00–16:00</div>
         <h1 id="title">Durham Craft &amp; Producers' Market</h1>
-        <p class="by" id="by" data-listed="1">Listed by <a href="/v/durham-market-place">What's On North East</a> · <a id="more-from" href="/v/durham-market-place">More from Durham Market Place</a></p>
+        <p class="by" id="by" data-listed="1">At <a href="/v/durham-market-place">Durham Market Place</a>, County Durham</p>
         <div class="actions">
           <a class="btn primary" id="tickets" href="#" target="_blank" rel="noopener" hidden
             >Get tickets</a
@@ -478,7 +554,7 @@
           <div class="row" id="where-row">
             <span class="ic">📍</span>
             <span
-              ><span class="lbl">Where</span><span id="venue">Durham Market Place</span><br /><a
+              ><span class="lbl">Where</span><span id="venue"><a class="venue-link" href="/v/durham-market-place">Durham Market Place</a></span><br /><a
                 id="address"
                 target="_blank"
                 rel="noopener" href="https://maps.google.com/?q=Market%20Place%2C%20Durham%20DH1%203NJ">Market Place, Durham DH1 3NJ</a
@@ -501,11 +577,15 @@
             <span id="going"></span>
           </div>
         </div>
-        <div class="card" id="desc-card"><p class="desc" id="desc">Monthly market in Durham Market Place with local food, condiments and drink from North East producers alongside handmade crafts and gifts.
+        <div class="card" id="desc-card">
+          <p class="desc" id="desc">Monthly market in Durham Market Place with local food, condiments and drink from North East producers alongside handmade crafts and gifts.
 
-Free entry. Run by Durham Market Place, not by Dayli: listed by What's On North East. Details from Durham Markets, checked 29 Nov 2026. Please check the venue's page before you go.</p></div>
+Free entry.</p>
+          <p class="checked" id="desc-note">Run by Durham Market Place, not by Dayli: listed by What's On North East. Details from Durham Markets, checked 29 Nov 2026. Please check the venue's page before you go.</p>
+        </div>
+        <section class="card venue" id="venue-card" aria-labelledby="venue-h"><div class="venue-top"><a class="venue-logo" href="/v/durham-market-place" aria-hidden="true" tabindex="-1">D</a><div><p class="venue-kicker">About the venue</p><h2 class="venue-h" id="venue-h"><a href="/v/durham-market-place">Durham Market Place</a></h2><p class="venue-sub">Market square · County Durham · 1 event coming up</p></div></div><p class="venue-about">Durham Market Place is the central square of Durham city, a few minutes' walk from the cathedral and castle. The Durham Markets Company holds a weekly Saturday outdoor market and monthly food producers' and crafters' markets here, and its indoor Market Hall, established in 1851, opens onto the square. A statue of Neptune given to the city in 1729 stands in the square.</p><div class="venue-actions"><a class="btn primary" href="/v/durham-market-place">See their page on Dayli</a><a class="btn" href="https://durhammarkets.co.uk" target="_blank" rel="noopener">Visit their website <span aria-hidden="true">↗</span></a></div></section>
         <ul class="tags" id="tags"><li>local food</li><li>producers</li><li>durham</li></ul>
-        <p class="near" id="near">More to do nearby: <a href="/whats-on/north-east/durham/">What’s on in Durham</a> · <a href="/whats-on/north-east/">What’s on in the North East</a></p>
+        <p class="near small" id="near">Found through <a href="/whats-on/north-east/">What's On North East</a> · <a href="/whats-on/north-east/durham/">More in Durham</a></p>
         <p class="foot">
           Dayli is a shared calendar for families and friends. <a href="../">Get the app</a> to keep
           this event with your plans.
@@ -513,8 +593,8 @@ Free entry. Run by Durham Market Place, not by Dayli: listed by What's On North 
       </article>
     </main>
     <div class="toast" id="toast" aria-live="polite"></div>
-    <script src="../config.js?v=bdc3d60"></script>
-    <script src="buy.js?v=bdc3d60"></script>
-    <script src="event.js?v=bdc3d60"></script>
+    <script src="../config.js?v=9b929c2"></script>
+    <script src="buy.js?v=9b929c2"></script>
+    <script src="event.js?v=9b929c2"></script>
   </body>
 </html>

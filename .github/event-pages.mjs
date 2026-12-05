@@ -206,22 +206,84 @@ export function guidePath(url) {
   return m ? m[1] : null;
 }
 
-/** "Organised by X · Website · More from Y", with links. */
-function byHtml(ev) {
+/**
+ * A guide listing's description ends with the small print: "Run by The Plough.
+ * Details from …, checked 3 Dec 2026. Please check with them before you go."
+ * It shows in grey under the description. Only for Dayli's own guides.
+ */
+export function splitNote(text) {
+  const s = String(text ?? '');
+  const m = /(^|\n|\.)[ \t]*(Run by [^\n]+)$/.exec(s);
+  if (!m) return { body: s, note: null };
+  return { body: (s.slice(0, m.index) + (m[1] === '.' ? '.' : '')).trim(), note: m[2].trim() };
+}
+
+const DAYLI_LINK = /^https?:\/\/(www\.)?daylicalendar\.co\.uk(\/|$)/i;
+
+/** The venue's own website, from its page; never a link back to Dayli. */
+function venueSite(venue) {
+  const site = webUrl(venue?.website);
+  return site && /^https:\/\//i.test(site) && !DAYLI_LINK.test(site) ? site : null;
+}
+
+/** Words Dayli wrote about a venue for its page, not the stand-in line every page started with. */
+function venueAbout(venue) {
+  const bio = String(venue?.bio ?? '').trim();
+  return bio && !/^What's on at /.test(bio) ? bio : null;
+}
+
+/**
+ * "About the venue" on a guide listing: the venue's name, what it is, a few
+ * words about it, its Dayli page and its own website. venue is its entry in
+ * pages_public(); without one there is no box.
+ */
+export function venueCardHtml(ev, venue) {
+  const page = venuePage(ev);
+  if (!page || !venue) return null;
+  const name = venue.name || ev.page_name;
+  const count = Array.isArray(venue.events) ? venue.events.length : 0;
+  const sub = [
+    venue.kind,
+    venue.area,
+    count ? `${count} ${count === 1 ? 'event' : 'events'} coming up` : null,
+  ].filter(Boolean);
+  const about = venueAbout(venue);
+  const site = venueSite(venue);
+  return [
+    '<div class="venue-top">',
+    `<a class="venue-logo" href="${esc(page)}" aria-hidden="true" tabindex="-1">${esc(initial(name))}</a>`,
+    '<div>',
+    '<p class="venue-kicker">About the venue</p>',
+    `<h2 class="venue-h" id="venue-h"><a href="${esc(page)}">${esc(name)}</a></h2>`,
+    sub.length ? `<p class="venue-sub">${esc(sub.join(' · '))}</p>` : '',
+    '</div></div>',
+    about ? `<p class="venue-about">${esc(about)}</p>` : '',
+    '<div class="venue-actions">',
+    `<a class="btn primary" href="${esc(page)}">See their page on Dayli</a>`,
+    site
+      ? `<a class="btn" href="${esc(site)}" target="_blank" rel="noopener">Visit their website <span aria-hidden="true">↗</span></a>`
+      : '',
+    '</div>',
+  ].join('');
+}
+
+/** "At The Plough, Hackney" for a guide listing; "Organised by X · Website · More from Y" otherwise. */
+function byHtml(ev, venue) {
   const bits = [];
+  if (ev.organiser_guide) {
+    // One of Dayli's own guides lists an event; the venue runs it. Its name
+    // opens the venue's own page here (the pub, for its quiz). The guide
+    // itself is a small link at the bottom of the page.
+    const page = venuePage(ev);
+    const name = ev.page_name || ev.venue_name;
+    if (!name) return '';
+    const area = venue?.area && !String(name).includes(venue.area) ? `, ${esc(venue.area)}` : '';
+    return `At ${page ? `<a href="${esc(page)}">${esc(name)}</a>` : esc(name)}${area}`;
+  }
   if (ev.organiser_name) {
-    if (ev.organiser_guide) {
-      // One of Dayli's own guides lists an event; the venue runs it. The
-      // guide's name opens the venue's own page here (the pub, for its quiz);
-      // with no page, the guide's What's On page (curated/guides.json).
-      const guide = venuePage(ev) || guidePath(ev.organiser_website);
-      const name = esc(ev.organiser_name);
-      bits.push(`Listed by ${guide ? `<a href="${esc(guide)}">${name}</a>` : name}`);
-    } else {
-      bits.push(esc(`Organised by ${ev.organiser_name}`));
-      const site = webUrl(ev.organiser_website);
-      if (site) bits.push(`<a href="${esc(site)}" target="_blank" rel="noopener">Website</a>`);
-    }
+    bits.push(esc(`Organised by ${ev.organiser_name}`));
+    const site = webUrl(ev.organiser_website);
+    if (site) bits.push(`<a href="${esc(site)}" target="_blank" rel="noopener">Website</a>`);
   }
   if (venuePage(ev)) {
     bits.push(`<a id="more-from" href="${esc(venuePage(ev))}">More from ${esc(ev.page_name)}</a>`);
@@ -229,7 +291,7 @@ function byHtml(ev) {
   return bits.join(' · ');
 }
 
-/** The template with the event written into its body. opts: { place, now } */
+/** The template with the event written into its body. opts: { place, now, venue } */
 export function fillBody(template, ev, supabaseUrl, opts = {}) {
   // An older template, or one somebody has rearranged: leave the body to event.js.
   if (
@@ -275,7 +337,9 @@ export function fillBody(template, ev, supabaseUrl, opts = {}) {
   }
   h = setInner(h, 'when', esc(when(ev)));
   h = setInner(h, 'title', esc(ev.title));
-  h = setInner(h, 'by', byHtml(ev));
+  const listed = !!ev.organiser_guide;
+  const venue = listed ? (opts.venue ?? null) : null;
+  h = setInner(h, 'by', byHtml(ev, venue));
   if (ev.organiser_guide) h = setTag(h, 'by', withAttr('data-listed', '1'));
   h = setInner(
     h,
@@ -284,7 +348,13 @@ export function fillBody(template, ev, supabaseUrl, opts = {}) {
   );
   if (ev.venue_name || ev.address) {
     h = setTag(h, 'where-row', shown);
-    h = setInner(h, 'venue', esc(ev.venue_name ?? ''));
+    h = setInner(
+      h,
+      'venue',
+      listed && page && ev.venue_name
+        ? `<a class="venue-link" href="${esc(page)}">${esc(ev.venue_name)}</a>`
+        : esc(ev.venue_name ?? ''),
+    );
     if (ev.address) {
       h = setInner(h, 'address', esc(ev.address));
       h = setTag(
@@ -300,9 +370,21 @@ export function fillBody(template, ev, supabaseUrl, opts = {}) {
   h = setTag(h, 'price', withAttr('data-static', '1'));
   if (ev.description) {
     // The list of events carries the first 600 characters; event.js puts the rest in.
-    const text = String(ev.description);
+    const whole = String(ev.description);
+    const cut = whole.length >= 600 ? `${whole.replace(/\s+\S*$/, '')}…` : whole;
+    const { body, note } =
+      listed && whole.length < 600 ? splitNote(whole) : { body: cut, note: null };
     h = setTag(h, 'desc-card', shown);
-    h = setInner(h, 'desc', esc(text.length >= 600 ? `${text.replace(/\s+\S*$/, '')}…` : text));
+    h = setInner(h, 'desc', esc(body));
+    if (note && openTag('desc-note').test(h)) {
+      h = setTag(h, 'desc-note', shown);
+      h = setInner(h, 'desc-note', esc(note));
+    }
+  }
+  const card = listed ? venueCardHtml(ev, venue) : null;
+  if (card && openTag('venue-card').test(h)) {
+    h = setTag(h, 'venue-card', shown);
+    h = setInner(h, 'venue-card', card);
   }
   const tags = (Array.isArray(ev.tags) ? ev.tags : []).filter((t) => typeof t === 'string' && t);
   if (tags.length) h = setInner(h, 'tags', tags.map((t) => `<li>${esc(t)}</li>`).join(''));
@@ -315,6 +397,24 @@ export function fillBody(template, ev, supabaseUrl, opts = {}) {
     ].filter(Boolean);
     h = setTag(h, 'near', shown);
     h = setInner(h, 'near', `More to do nearby: ${links.join(' · ')}`);
+  }
+  if (listed) {
+    // The guide matters less than the venue: a small line at the bottom.
+    const guide = guidePath(ev.organiser_website);
+    const bits = [
+      ev.organiser_name
+        ? `Found through ${guide ? `<a href="${esc(guide)}">${esc(ev.organiser_name)}</a>` : esc(ev.organiser_name)}`
+        : '',
+      place?.area
+        ? `<a href="/whats-on/${esc(place.region.slug)}/${esc(place.area.slug)}/">More in ${esc(inName(place.area))}</a>`
+        : place
+          ? `<a href="/whats-on/${esc(place.region.slug)}/">More in ${esc(inName(place.region))}</a>`
+          : '',
+    ].filter(Boolean);
+    if (bits.length) {
+      h = setTag(h, 'near', (tag) => shown(tag).replace('class="near"', 'class="near small"'));
+      h = setInner(h, 'near', bits.join(' · '));
+    }
   }
   return h;
 }
@@ -340,6 +440,20 @@ export function readConfig(dir) {
   const url = js.match(/supabaseUrl:\s*'([^']+)'/)?.[1];
   const key = js.match(/supabaseAnonKey:\s*'([^']+)'/)?.[1];
   return { url, key };
+}
+
+/** Every venue's and organiser's page (pages_public()). */
+async function fetchPagesFor(url, key) {
+  const res = await fetch(`${url}/rest/v1/rpc/pages_public`, {
+    method: 'POST',
+    headers: { apikey: key, authorization: `Bearer ${key}`, 'content-type': 'application/json' },
+    body: '{}',
+    signal: AbortSignal.timeout(30_000),
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const pages = await res.json();
+  if (!Array.isArray(pages)) throw new Error('not a list');
+  return pages;
 }
 
 export async function fetchEvents(url, key) {
@@ -390,13 +504,25 @@ async function main() {
   } catch (e) {
     console.log(`event pages: no What's On map (${e.message}); pages go without guide links.`);
   }
+  // Each venue's page, for "About the venue" on guide listings. Without them the box is left out.
+  let venues = new Map();
+  try {
+    const pages = await fetchPagesFor(url, key);
+    venues = new Map(pages.filter((p) => p && goodSlug(p.slug)).map((p) => [p.slug, p]));
+  } catch (e) {
+    console.log(`event pages: no venue pages (${e.message}); listings go without the venue box.`);
+  }
   const keep = new Set();
   let written = 0;
   for (const ev of events) {
     if (!ev || !goodSlug(ev.slug) || !ev.title || !ev.starts_at || !ev.ends_at) continue;
     const file = `${ev.slug}.html`;
     keep.add(file);
-    const html = pageFor(template, ev, url, { place: places.at(ev), now });
+    const html = pageFor(template, ev, url, {
+      place: places.at(ev),
+      now,
+      venue: ev.page_slug ? (venues.get(ev.page_slug) ?? null) : null,
+    });
     const full = path.join(eDir, file);
     if (!fs.existsSync(full) || fs.readFileSync(full, 'utf8') !== html) {
       fs.writeFileSync(full, html);

@@ -252,6 +252,82 @@
         font-weight: 600;
         white-space: nowrap;
       }
+      .near.small {
+        font-size: 13px;
+      }
+      .venue-link {
+        color: inherit;
+        font-weight: 600;
+        text-decoration: underline;
+        text-decoration-color: var(--border);
+        text-underline-offset: 3px;
+      }
+      .checked {
+        margin: 0 0 12px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .card.venue {
+        padding: 20px;
+      }
+      .venue-top {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+      .venue-logo {
+        flex: none;
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+        background: var(--accent);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font: 700 24px/1 Georgia, 'Times New Roman', serif;
+        text-decoration: none;
+        overflow: hidden;
+      }
+      .venue-logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .venue-kicker {
+        margin: 0 0 2px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      .venue-h {
+        margin: 0;
+        font-size: 22px;
+        line-height: 1.2;
+      }
+      .venue-h a {
+        color: var(--ink);
+        text-decoration: none;
+      }
+      .venue-sub {
+        margin: 2px 0 0;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .venue-about {
+        margin: 14px 0 16px;
+        line-height: 1.55;
+      }
+      .venue-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .venue-actions .btn {
+        flex: 1 1 220px;
+        text-align: center;
+      }
       .near + .foot {
         margin-top: 12px;
       }
@@ -454,7 +530,7 @@
         <div class="banner over" id="ended">This event has finished. <a href="/v/the-camden-head">See what’s next from The Camden Head</a></div>
         <div class="when" id="when">Tue 1 Dec · 19:30–21:30</div>
         <h1 id="title">Angel Comedy RAW</h1>
-        <p class="by" id="by" data-listed="1">Listed by <a href="/v/the-camden-head">What's On London</a> · <a id="more-from" href="/v/the-camden-head">More from The Camden Head</a></p>
+        <p class="by" id="by" data-listed="1">At <a href="/v/the-camden-head">The Camden Head</a>, Islington</p>
         <div class="actions">
           <a class="btn primary" id="tickets" href="#" target="_blank" rel="noopener" hidden
             >Get tickets</a
@@ -478,7 +554,7 @@
           <div class="row" id="where-row">
             <span class="ic">📍</span>
             <span
-              ><span class="lbl">Where</span><span id="venue">The Camden Head</span><br /><a
+              ><span class="lbl">Where</span><span id="venue"><a class="venue-link" href="/v/the-camden-head">The Camden Head</a></span><br /><a
                 id="address"
                 target="_blank"
                 rel="noopener" href="https://maps.google.com/?q=2%20Camden%20Walk%2C%20London%20N1%208DY">2 Camden Walk, London N1 8DY</a
@@ -501,11 +577,15 @@
             <span id="going"></span>
           </div>
         </div>
-        <div class="card" id="desc-card"><p class="desc" id="desc">Free stand-up at the Camden Head, mixing experienced acts trying new material with comics on stage for the first time. Runs Sunday to Thursday; collect a stamp at the stairs, first come first served.
+        <div class="card" id="desc-card">
+          <p class="desc" id="desc">Free stand-up at the Camden Head, mixing experienced acts trying new material with comics on stage for the first time. Runs Sunday to Thursday; collect a stamp at the stairs, first come first served.
 
-Free entry. Run by The Camden Head, not by Dayli: listed by What's On London. Details from Angel Comedy website, checked 29 Nov 2026. Please check the venue's page before you go.</p></div>
+Free entry.</p>
+          <p class="checked" id="desc-note">Run by The Camden Head, not by Dayli: listed by What's On London. Details from Angel Comedy website, checked 29 Nov 2026. Please check the venue's page before you go.</p>
+        </div>
+        <section class="card venue" id="venue-card" aria-labelledby="venue-h"><div class="venue-top"><a class="venue-logo" href="/v/the-camden-head" aria-hidden="true" tabindex="-1">T</a><div><p class="venue-kicker">About the venue</p><h2 class="venue-h" id="venue-h"><a href="/v/the-camden-head">The Camden Head</a></h2><p class="venue-sub">Pub · Islington · 11 events coming up</p></div></div><p class="venue-about">The Camden Head is a Grade II listed Victorian pub on Camden Walk in Islington, north London, built in 1899 and partly restored in 1969. Its interior keeps etched glass and an island bar, and it has a large outside terrace. The pub is home to Angel Comedy, founded in 2010, which runs free comedy shows there every night of the week.</p><div class="venue-actions"><a class="btn primary" href="/v/the-camden-head">See their page on Dayli</a><a class="btn" href="https://www.greeneking.co.uk/pubs/greater-london/camden-head" target="_blank" rel="noopener">Visit their website <span aria-hidden="true">↗</span></a></div></section>
         <ul class="tags" id="tags"><li>stand-up</li><li>Islington</li></ul>
-        <p class="near" id="near">More to do nearby: <a href="/whats-on/london/islington/">What’s on in Islington</a> · <a href="/whats-on/london/">What’s on in London</a></p>
+        <p class="near small" id="near">Found through <a href="/whats-on/london/">What's On London</a> · <a href="/whats-on/london/islington/">More in Islington</a></p>
         <p class="foot">
           Dayli is a shared calendar for families and friends. <a href="../">Get the app</a> to keep
           this event with your plans.
@@ -513,8 +593,8 @@ Free entry. Run by The Camden Head, not by Dayli: listed by What's On London. De
       </article>
     </main>
     <div class="toast" id="toast" aria-live="polite"></div>
-    <script src="../config.js?v=bdc3d60"></script>
-    <script src="buy.js?v=bdc3d60"></script>
-    <script src="event.js?v=bdc3d60"></script>
+    <script src="../config.js?v=9b929c2"></script>
+    <script src="buy.js?v=9b929c2"></script>
+    <script src="event.js?v=9b929c2"></script>
   </body>
 </html>

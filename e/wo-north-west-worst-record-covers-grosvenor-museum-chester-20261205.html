@@ -19,7 +19,7 @@
     <meta name="dayli:page-slug" content="grosvenor-museum" />
     <meta name="dayli:page-name" content="Grosvenor Museum" />
     <link rel="preconnect" href="https://huucwvcprojciwcniafz.supabase.co" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Event","name":"The Worst Record Covers in the World","url":"https://daylicalendar.co.uk/e/wo-north-west-worst-record-covers-grosvenor-museum-chester-20261205","startDate":"2026-12-05T10:30:00+00:00","endDate":"2026-12-05T11:30:00+00:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","description":"A touring collection of gloriously dreadful record sleeves in Gallery Two, on show until 17 January. The museum is open Tuesday to Saturday 10.30am-5pm and Sunday 1pm-4pm. Free entry (donations welcome). Run by Grosvenor Museum, not by Dayli: listed by What's On North West. Details from West Cheshire Museums, checked 29 Nov 2026. Please check the venue's page before you go.","image":["https://huucwvcprojciwcniafz.supabase.co/storage/v1/object/public/hero/cf8d87b3-3d4b-4aac-a8d2-e29a412620a2/public-events/guide-museum.jpg"],"location":{"@type":"Place","name":"Grosvenor Museum","address":{"@type":"PostalAddress","streetAddress":"27 Grosvenor Street","addressLocality":"Chester","postalCode":"CH1 2DD","addressCountry":"GB"},"geo":{"@type":"GeoCoordinates","latitude":53.187781,"longitude":-2.891894}},"organizer":{"@type":"Organization","name":"Grosvenor Museum","url":"https://daylicalendar.co.uk/v/grosvenor-museum"},"isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"GBP","availability":"https://schema.org/InStock","url":"https://daylicalendar.co.uk/e/wo-north-west-worst-record-covers-grosvenor-museum-chester-20261205"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Event","name":"The Worst Record Covers in the World","url":"https://daylicalendar.co.uk/e/wo-north-west-worst-record-covers-grosvenor-museum-chester-20261205","startDate":"2026-12-05T10:30:00+00:00","endDate":"2026-12-05T11:30:00+00:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","description":"A touring collection of gloriously dreadful record sleeves in Gallery Two, on show until 17 January. The museum is open Tuesday to Saturday 10.30am-5pm and Sunday 1pm-4pm. Free entry (donations welcome). Run by Grosvenor Museum, listed by What's On North West. Details from West Cheshire Museums, checked 29 Nov 2026. Please check with them before you go.","image":["https://huucwvcprojciwcniafz.supabase.co/storage/v1/object/public/hero/cf8d87b3-3d4b-4aac-a8d2-e29a412620a2/public-events/guide-museum.jpg"],"location":{"@type":"Place","name":"Grosvenor Museum","address":{"@type":"PostalAddress","streetAddress":"27 Grosvenor Street","addressLocality":"Chester","postalCode":"CH1 2DD","addressCountry":"GB"},"geo":{"@type":"GeoCoordinates","latitude":53.187781,"longitude":-2.891894}},"organizer":{"@type":"Organization","name":"Grosvenor Museum","url":"https://daylicalendar.co.uk/v/grosvenor-museum"},"isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"GBP","availability":"https://schema.org/InStock","url":"https://daylicalendar.co.uk/e/wo-north-west-worst-record-covers-grosvenor-museum-chester-20261205"}}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"What’s on","item":"https://daylicalendar.co.uk/whats-on/"},{"@type":"ListItem","position":2,"name":"North West","item":"https://daylicalendar.co.uk/whats-on/north-west/"},{"@type":"ListItem","position":3,"name":"Chester","item":"https://daylicalendar.co.uk/whats-on/north-west/chester/"},{"@type":"ListItem","position":4,"name":"Grosvenor Museum","item":"https://daylicalendar.co.uk/v/grosvenor-museum"},{"@type":"ListItem","position":5,"name":"The Worst Record Covers in the World","item":"https://daylicalendar.co.uk/e/wo-north-west-worst-record-covers-grosvenor-museum-chester-20261205"}]}</script>
     <style>
       :root {
@@ -252,6 +252,82 @@
         font-weight: 600;
         white-space: nowrap;
       }
+      .near.small {
+        font-size: 13px;
+      }
+      .venue-link {
+        color: inherit;
+        font-weight: 600;
+        text-decoration: underline;
+        text-decoration-color: var(--border);
+        text-underline-offset: 3px;
+      }
+      .checked {
+        margin: 0 0 12px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .card.venue {
+        padding: 20px;
+      }
+      .venue-top {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+      .venue-logo {
+        flex: none;
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+        background: var(--accent);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font: 700 24px/1 Georgia, 'Times New Roman', serif;
+        text-decoration: none;
+        overflow: hidden;
+      }
+      .venue-logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .venue-kicker {
+        margin: 0 0 2px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      .venue-h {
+        margin: 0;
+        font-size: 22px;
+        line-height: 1.2;
+      }
+      .venue-h a {
+        color: var(--ink);
+        text-decoration: none;
+      }
+      .venue-sub {
+        margin: 2px 0 0;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .venue-about {
+        margin: 14px 0 16px;
+        line-height: 1.55;
+      }
+      .venue-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .venue-actions .btn {
+        flex: 1 1 220px;
+        text-align: center;
+      }
       .near + .foot {
         margin-top: 12px;
       }
@@ -454,7 +530,7 @@
         <div class="banner over" id="ended">This event has finished. <a href="/v/grosvenor-museum">See what’s next from Grosvenor Museum</a></div>
         <div class="when" id="when">Sat 5 Dec · 10:30–11:30</div>
         <h1 id="title">The Worst Record Covers in the World</h1>
-        <p class="by" id="by" data-listed="1">Listed by <a href="/v/grosvenor-museum">What's On North West</a> · <a id="more-from" href="/v/grosvenor-museum">More from Grosvenor Museum</a></p>
+        <p class="by" id="by" data-listed="1">At <a href="/v/grosvenor-museum">Grosvenor Museum</a>, Cheshire West and Chester</p>
         <div class="actions">
           <a class="btn primary" id="tickets" href="#" target="_blank" rel="noopener" hidden
             >Get tickets</a
@@ -478,7 +554,7 @@
           <div class="row" id="where-row">
             <span class="ic">📍</span>
             <span
-              ><span class="lbl">Where</span><span id="venue">Grosvenor Museum</span><br /><a
+              ><span class="lbl">Where</span><span id="venue"><a class="venue-link" href="/v/grosvenor-museum">Grosvenor Museum</a></span><br /><a
                 id="address"
                 target="_blank"
                 rel="noopener" href="https://maps.google.com/?q=27%20Grosvenor%20Street%2C%20Chester%20CH1%202DD">27 Grosvenor Street, Chester CH1 2DD</a
@@ -501,11 +577,15 @@
             <span id="going"></span>
           </div>
         </div>
-        <div class="card" id="desc-card"><p class="desc" id="desc">A touring collection of gloriously dreadful record sleeves in Gallery Two, on show until 17 January. The museum is open Tuesday to Saturday 10.30am-5pm and Sunday 1pm-4pm.
+        <div class="card" id="desc-card">
+          <p class="desc" id="desc">A touring collection of gloriously dreadful record sleeves in Gallery Two, on show until 17 January. The museum is open Tuesday to Saturday 10.30am-5pm and Sunday 1pm-4pm.
 
-Free entry (donations welcome). Run by Grosvenor Museum, not by Dayli: listed by What's On North West. Details from West Cheshire Museums, checked 29 Nov 2026. Please check the venue's page before you go.</p></div>
+Free entry (donations welcome).</p>
+          <p class="checked" id="desc-note">Run by Grosvenor Museum, listed by What's On North West. Details from West Cheshire Museums, checked 29 Nov 2026. Please check with them before you go.</p>
+        </div>
+        <section class="card venue" id="venue-card" aria-labelledby="venue-h"><div class="venue-top"><a class="venue-logo" href="/v/grosvenor-museum" aria-hidden="true" tabindex="-1">G</a><div><p class="venue-kicker">About the venue</p><h2 class="venue-h" id="venue-h"><a href="/v/grosvenor-museum">Grosvenor Museum</a></h2><p class="venue-sub">Museum · Cheshire West and Chester · 4 events coming up</p></div></div><p class="venue-about">The Grosvenor Museum is on Grosvenor Street in Chester city centre and is part of West Cheshire Museums. It opened in 1886 on land given by the first Duke of Westminster, and its collections cover Chester's history, art, silver and natural history, including Roman tombstones and life during the Roman military occupation. It also runs a programme of temporary exhibitions and events.</p><div class="venue-actions"><a class="btn primary" href="/v/grosvenor-museum">See their page on Dayli</a><a class="btn" href="https://grosvenormuseum.westcheshiremuseums.co.uk/" target="_blank" rel="noopener">Visit their website <span aria-hidden="true">↗</span></a></div></section>
         <ul class="tags" id="tags"><li>exhibition</li><li>music</li><li>humour</li></ul>
-        <p class="near" id="near">More to do nearby: <a href="/whats-on/north-west/chester/">What’s on in Chester</a> · <a href="/whats-on/north-west/">What’s on in the North West</a></p>
+        <p class="near small" id="near">Found through <a href="/whats-on/north-west/">What's On North West</a> · <a href="/whats-on/north-west/chester/">More in Chester</a></p>
         <p class="foot">
           Dayli is a shared calendar for families and friends. <a href="../">Get the app</a> to keep
           this event with your plans.
@@ -513,8 +593,8 @@ Free entry (donations welcome). Run by Grosvenor Museum, not by Dayli: listed by
       </article>
     </main>
     <div class="toast" id="toast" aria-live="polite"></div>
-    <script src="../config.js?v=bdc3d60"></script>
-    <script src="buy.js?v=bdc3d60"></script>
-    <script src="event.js?v=bdc3d60"></script>
+    <script src="../config.js?v=9b929c2"></script>
+    <script src="buy.js?v=9b929c2"></script>
+    <script src="event.js?v=9b929c2"></script>
   </body>
 </html>

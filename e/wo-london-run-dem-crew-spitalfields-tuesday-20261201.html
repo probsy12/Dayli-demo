@@ -252,6 +252,82 @@
         font-weight: 600;
         white-space: nowrap;
       }
+      .near.small {
+        font-size: 13px;
+      }
+      .venue-link {
+        color: inherit;
+        font-weight: 600;
+        text-decoration: underline;
+        text-decoration-color: var(--border);
+        text-underline-offset: 3px;
+      }
+      .checked {
+        margin: 0 0 12px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .card.venue {
+        padding: 20px;
+      }
+      .venue-top {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+      .venue-logo {
+        flex: none;
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+        background: var(--accent);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font: 700 24px/1 Georgia, 'Times New Roman', serif;
+        text-decoration: none;
+        overflow: hidden;
+      }
+      .venue-logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .venue-kicker {
+        margin: 0 0 2px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      .venue-h {
+        margin: 0;
+        font-size: 22px;
+        line-height: 1.2;
+      }
+      .venue-h a {
+        color: var(--ink);
+        text-decoration: none;
+      }
+      .venue-sub {
+        margin: 2px 0 0;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .venue-about {
+        margin: 14px 0 16px;
+        line-height: 1.55;
+      }
+      .venue-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .venue-actions .btn {
+        flex: 1 1 220px;
+        text-align: center;
+      }
       .near + .foot {
         margin-top: 12px;
       }
@@ -454,7 +530,7 @@
         <div class="banner over" id="ended">This event has finished. <a href="/v/lululemon-old-spitalfields-market">See what’s next from lululemon, Old Spitalfields Market</a></div>
         <div class="when" id="when">Tue 1 Dec · 18:30–19:45</div>
         <h1 id="title">lululemon x Run Dem Crew Tuesday Run Club</h1>
-        <p class="by" id="by" data-listed="1">Listed by <a href="/v/lululemon-old-spitalfields-market">What's On London</a> · <a id="more-from" href="/v/lululemon-old-spitalfields-market">More from lululemon, Old Spitalfields Market</a></p>
+        <p class="by" id="by" data-listed="1">At <a href="/v/lululemon-old-spitalfields-market">lululemon, Old Spitalfields Market</a>, Tower Hamlets</p>
         <div class="actions">
           <a class="btn primary" id="tickets" href="#" target="_blank" rel="noopener" hidden
             >Get tickets</a
@@ -478,7 +554,7 @@
           <div class="row" id="where-row">
             <span class="ic">📍</span>
             <span
-              ><span class="lbl">Where</span><span id="venue">lululemon, Old Spitalfields Market</span><br /><a
+              ><span class="lbl">Where</span><span id="venue"><a class="venue-link" href="/v/lululemon-old-spitalfields-market">lululemon, Old Spitalfields Market</a></span><br /><a
                 id="address"
                 target="_blank"
                 rel="noopener" href="https://maps.google.com/?q=1%20Horner%20Square%2C%20Old%20Spitalfields%20Market%2C%20London%20E1%206EW">1 Horner Square, Old Spitalfields Market, London E1 6EW</a
@@ -501,11 +577,15 @@
             <span id="going"></span>
           </div>
         </div>
-        <div class="card" id="desc-card"><p class="desc" id="desc">A free social run from Old Spitalfields Market for all levels, no need to book. Meet by the lululemon shop at 6.30pm; the run heads out at 6.45pm.
+        <div class="card" id="desc-card">
+          <p class="desc" id="desc">A free social run from Old Spitalfields Market for all levels, no need to book. Meet by the lululemon shop at 6.30pm; the run heads out at 6.45pm.
 
-Free entry. Run by lululemon, Old Spitalfields Market, not by Dayli: listed by What's On London. Details from Old Spitalfields Market, checked 29 Nov 2026. Please check the venue's page before you go.</p></div>
+Free entry.</p>
+          <p class="checked" id="desc-note">Run by lululemon, Old Spitalfields Market, not by Dayli: listed by What's On London. Details from Old Spitalfields Market, checked 29 Nov 2026. Please check the venue's page before you go.</p>
+        </div>
+        <section class="card venue" id="venue-card" aria-labelledby="venue-h"><div class="venue-top"><a class="venue-logo" href="/v/lululemon-old-spitalfields-market" aria-hidden="true" tabindex="-1">L</a><div><p class="venue-kicker">About the venue</p><h2 class="venue-h" id="venue-h"><a href="/v/lululemon-old-spitalfields-market">lululemon, Old Spitalfields Market</a></h2><p class="venue-sub">Sportswear shop · Tower Hamlets · 6 events coming up</p></div></div><p class="venue-about">This is the lululemon shop in Horner Square at Old Spitalfields Market in east London, part of the Canadian brand founded in Vancouver in 1998 that makes yoga-inspired athletic clothing. As well as selling clothing, the shop hosts free in-store fitness classes and a weekly social run club with Run Dem Crew that meets by the shop and is open to runners of all levels.</p><div class="venue-actions"><a class="btn primary" href="/v/lululemon-old-spitalfields-market">See their page on Dayli</a><a class="btn" href="https://oldspitalfieldsmarket.com/shops-and-stalls/lululemon" target="_blank" rel="noopener">Visit their website <span aria-hidden="true">↗</span></a></div></section>
         <ul class="tags" id="tags"><li>running</li><li>run club</li><li>spitalfields</li></ul>
-        <p class="near" id="near">More to do nearby: <a href="/whats-on/london/bethnal-green/">What’s on in Bethnal Green and Shoreditch</a> · <a href="/whats-on/london/">What’s on in London</a></p>
+        <p class="near small" id="near">Found through <a href="/whats-on/london/">What's On London</a> · <a href="/whats-on/london/bethnal-green/">More in Bethnal Green and Shoreditch</a></p>
         <p class="foot">
           Dayli is a shared calendar for families and friends. <a href="../">Get the app</a> to keep
           this event with your plans.
@@ -513,8 +593,8 @@ Free entry. Run by lululemon, Old Spitalfields Market, not by Dayli: listed by W
       </article>
     </main>
     <div class="toast" id="toast" aria-live="polite"></div>
-    <script src="../config.js?v=bdc3d60"></script>
-    <script src="buy.js?v=bdc3d60"></script>
-    <script src="event.js?v=bdc3d60"></script>
+    <script src="../config.js?v=9b929c2"></script>
+    <script src="buy.js?v=9b929c2"></script>
+    <script src="event.js?v=9b929c2"></script>
   </body>
 </html>

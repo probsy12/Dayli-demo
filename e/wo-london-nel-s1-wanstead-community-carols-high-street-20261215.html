@@ -18,7 +18,7 @@
     <meta name="dayli:page-slug" content="christ-church-green-wanstead" />
     <meta name="dayli:page-name" content="Christ Church Green, Wanstead" />
     <link rel="preconnect" href="https://huucwvcprojciwcniafz.supabase.co" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Event","name":"Community Carols on the High Street","url":"https://daylicalendar.co.uk/e/wo-london-nel-s1-wanstead-community-carols-high-street-20261215","startDate":"2026-12-15T19:00:00+00:00","endDate":"2026-12-15T20:00:00+00:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","description":"Everyone is welcome to sing carols on Christ Church Green, led by local cubs, scouts, brownies, guides and the Parish of Wanstead Choir, raising money for Centrepoint. Free entry. Run by Christ Church Green, Wanstead, not by Dayli: listed by What's On London. Details from Parish of Wanstead, checked 4 Dec 2026. Please check the venue's page before you go.","image":["https://huucwvcprojciwcniafz.supabase.co/storage/v1/object/public/hero/c6a5ec05-f929-495d-960e-44dd7a02127e/public-events/guide-christmas.jpg"],"location":{"@type":"Place","name":"Christ Church Green, Wanstead","address":{"@type":"PostalAddress","streetAddress":"Christ Church Green, High Street, Wanstead","addressLocality":"London","postalCode":"E11 2SW","addressCountry":"GB"},"geo":{"@type":"GeoCoordinates","latitude":51.578102,"longitude":0.023214}},"organizer":{"@type":"Organization","name":"Christ Church Green, Wanstead","url":"https://daylicalendar.co.uk/v/christ-church-green-wanstead"},"isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"GBP","availability":"https://schema.org/InStock","url":"https://daylicalendar.co.uk/e/wo-london-nel-s1-wanstead-community-carols-high-street-20261215"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Event","name":"Community Carols on the High Street","url":"https://daylicalendar.co.uk/e/wo-london-nel-s1-wanstead-community-carols-high-street-20261215","startDate":"2026-12-15T19:00:00+00:00","endDate":"2026-12-15T20:00:00+00:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","description":"Everyone is welcome to sing carols on Christ Church Green, led by local cubs, scouts, brownies, guides and the Parish of Wanstead Choir, raising money for Centrepoint. Free entry. Run by Christ Church Green, Wanstead, listed by What's On London. Details from Parish of Wanstead, checked 4 Dec 2026. Please check with them before you go.","image":["https://huucwvcprojciwcniafz.supabase.co/storage/v1/object/public/hero/c6a5ec05-f929-495d-960e-44dd7a02127e/public-events/guide-christmas.jpg"],"location":{"@type":"Place","name":"Christ Church Green, Wanstead","address":{"@type":"PostalAddress","streetAddress":"Christ Church Green, High Street, Wanstead","addressLocality":"London","postalCode":"E11 2SW","addressCountry":"GB"},"geo":{"@type":"GeoCoordinates","latitude":51.578102,"longitude":0.023214}},"organizer":{"@type":"Organization","name":"Christ Church Green, Wanstead","url":"https://daylicalendar.co.uk/v/christ-church-green-wanstead"},"isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"GBP","availability":"https://schema.org/InStock","url":"https://daylicalendar.co.uk/e/wo-london-nel-s1-wanstead-community-carols-high-street-20261215"}}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"What’s on","item":"https://daylicalendar.co.uk/whats-on/"},{"@type":"ListItem","position":2,"name":"London","item":"https://daylicalendar.co.uk/whats-on/london/"},{"@type":"ListItem","position":3,"name":"Wanstead","item":"https://daylicalendar.co.uk/whats-on/london/wanstead/"},{"@type":"ListItem","position":4,"name":"Christ Church Green, Wanstead","item":"https://daylicalendar.co.uk/v/christ-church-green-wanstead"},{"@type":"ListItem","position":5,"name":"Community Carols on the High Street","item":"https://daylicalendar.co.uk/e/wo-london-nel-s1-wanstead-community-carols-high-street-20261215"}]}</script>
     <style>
       :root {
@@ -251,6 +251,82 @@
         font-weight: 600;
         white-space: nowrap;
       }
+      .near.small {
+        font-size: 13px;
+      }
+      .venue-link {
+        color: inherit;
+        font-weight: 600;
+        text-decoration: underline;
+        text-decoration-color: var(--border);
+        text-underline-offset: 3px;
+      }
+      .checked {
+        margin: 0 0 12px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .card.venue {
+        padding: 20px;
+      }
+      .venue-top {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+      .venue-logo {
+        flex: none;
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+        background: var(--accent);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font: 700 24px/1 Georgia, 'Times New Roman', serif;
+        text-decoration: none;
+        overflow: hidden;
+      }
+      .venue-logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .venue-kicker {
+        margin: 0 0 2px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      .venue-h {
+        margin: 0;
+        font-size: 22px;
+        line-height: 1.2;
+      }
+      .venue-h a {
+        color: var(--ink);
+        text-decoration: none;
+      }
+      .venue-sub {
+        margin: 2px 0 0;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .venue-about {
+        margin: 14px 0 16px;
+        line-height: 1.55;
+      }
+      .venue-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .venue-actions .btn {
+        flex: 1 1 220px;
+        text-align: center;
+      }
       .near + .foot {
         margin-top: 12px;
       }
@@ -453,7 +529,7 @@
         <div class="banner over" id="ended" hidden>This event has finished.</div>
         <div class="when" id="when">Tue 15 Dec · 19:00–20:00</div>
         <h1 id="title">Community Carols on the High Street</h1>
-        <p class="by" id="by" data-listed="1">Listed by <a href="/v/christ-church-green-wanstead">What's On London</a> · <a id="more-from" href="/v/christ-church-green-wanstead">More from Christ Church Green, Wanstead</a></p>
+        <p class="by" id="by" data-listed="1">At <a href="/v/christ-church-green-wanstead">Christ Church Green, Wanstead</a>, Redbridge</p>
         <div class="actions">
           <a class="btn primary" id="tickets" href="#" target="_blank" rel="noopener" hidden
             >Get tickets</a
@@ -477,7 +553,7 @@
           <div class="row" id="where-row">
             <span class="ic">📍</span>
             <span
-              ><span class="lbl">Where</span><span id="venue">Christ Church Green, Wanstead</span><br /><a
+              ><span class="lbl">Where</span><span id="venue"><a class="venue-link" href="/v/christ-church-green-wanstead">Christ Church Green, Wanstead</a></span><br /><a
                 id="address"
                 target="_blank"
                 rel="noopener" href="https://maps.google.com/?q=Christ%20Church%20Green%2C%20High%20Street%2C%20Wanstead%2C%20London%20E11%202SW">Christ Church Green, High Street, Wanstead, London E11 2SW</a
@@ -500,11 +576,15 @@
             <span id="going"></span>
           </div>
         </div>
-        <div class="card" id="desc-card"><p class="desc" id="desc">Everyone is welcome to sing carols on Christ Church Green, led by local cubs, scouts, brownies, guides and the Parish of Wanstead Choir, raising money for Centrepoint.
+        <div class="card" id="desc-card">
+          <p class="desc" id="desc">Everyone is welcome to sing carols on Christ Church Green, led by local cubs, scouts, brownies, guides and the Parish of Wanstead Choir, raising money for Centrepoint.
 
-Free entry. Run by Christ Church Green, Wanstead, not by Dayli: listed by What's On London. Details from Parish of Wanstead, checked 4 Dec 2026. Please check the venue's page before you go.</p></div>
+Free entry.</p>
+          <p class="checked" id="desc-note">Run by Christ Church Green, Wanstead, listed by What's On London. Details from Parish of Wanstead, checked 4 Dec 2026. Please check with them before you go.</p>
+        </div>
+        <section class="card venue" id="venue-card" aria-labelledby="venue-h"><div class="venue-top"><a class="venue-logo" href="/v/christ-church-green-wanstead" aria-hidden="true" tabindex="-1">C</a><div><p class="venue-kicker">About the venue</p><h2 class="venue-h" id="venue-h"><a href="/v/christ-church-green-wanstead">Christ Church Green, Wanstead</a></h2><p class="venue-sub">Park · Redbridge · 1 event coming up</p></div></div><p class="venue-about">Christ Church Green is a large open green space on Wanstead High Street in east London, close to the street's shops, cafés and restaurants. Christ Church, designed by George Gilbert Scott and consecrated in 1861, stands within the green, which also has a café and a children's play area.</p><div class="venue-actions"><a class="btn primary" href="/v/christ-church-green-wanstead">See their page on Dayli</a><a class="btn" href="https://www.redbridge.gov.uk/discover/directory/christchurch-green-recreation-ground-park" target="_blank" rel="noopener">Visit their website <span aria-hidden="true">↗</span></a></div></section>
         <ul class="tags" id="tags"><li>carols</li><li>christmas</li><li>outdoor</li><li>free</li></ul>
-        <p class="near" id="near">More to do nearby: <a href="/whats-on/london/wanstead/">What’s on in Wanstead and South Woodford</a> · <a href="/whats-on/london/">What’s on in London</a></p>
+        <p class="near small" id="near">Found through <a href="/whats-on/london/">What's On London</a> · <a href="/whats-on/london/wanstead/">More in Wanstead and South Woodford</a></p>
         <p class="foot">
           Dayli is a shared calendar for families and friends. <a href="../">Get the app</a> to keep
           this event with your plans.
@@ -512,8 +592,8 @@ Free entry. Run by Christ Church Green, Wanstead, not by Dayli: listed by What's
       </article>
     </main>
     <div class="toast" id="toast" aria-live="polite"></div>
-    <script src="../config.js?v=bdc3d60"></script>
-    <script src="buy.js?v=bdc3d60"></script>
-    <script src="event.js?v=bdc3d60"></script>
+    <script src="../config.js?v=9b929c2"></script>
+    <script src="buy.js?v=9b929c2"></script>
+    <script src="event.js?v=9b929c2"></script>
   </body>
 </html>

@@ -18,7 +18,7 @@
     <meta name="dayli:page-slug" content="discovery-museum" />
     <meta name="dayli:page-name" content="Discovery Museum" />
     <link rel="preconnect" href="https://huucwvcprojciwcniafz.supabase.co" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Event","name":"Jewish Industrialists and Team Valley","url":"https://daylicalendar.co.uk/e/wo-north-east-discovery-team-valley-20261212","startDate":"2026-12-12T11:00:00+00:00","endDate":"2026-12-12T16:00:00+00:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","description":"Free display at the Discovery Museum on the Jewish-founded light industry of Gateshead's Team Valley. Open Mon–Fri 10am–4pm, weekends 11am–4pm, until 31 January (closed 25 Dec–1 Jan). Free entry. Run by Discovery Museum, not by Dayli: listed by What's On North East. Details from North East Museums, checked 29 Nov 2026. Please check the venue's page before you go.","image":["https://huucwvcprojciwcniafz.supabase.co/storage/v1/object/public/hero/0fcac076-e012-4177-b5bd-6088a947fe37/public-events/guide-museum.jpg"],"location":{"@type":"Place","name":"Discovery Museum","address":{"@type":"PostalAddress","streetAddress":"Blandford Square","addressLocality":"Newcastle upon Tyne","postalCode":"NE1 4JA","addressCountry":"GB"},"geo":{"@type":"GeoCoordinates","latitude":54.969149,"longitude":-1.624768}},"organizer":{"@type":"Organization","name":"Discovery Museum","url":"https://daylicalendar.co.uk/v/discovery-museum"},"isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"GBP","availability":"https://schema.org/InStock","url":"https://daylicalendar.co.uk/e/wo-north-east-discovery-team-valley-20261212"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Event","name":"Jewish Industrialists and Team Valley","url":"https://daylicalendar.co.uk/e/wo-north-east-discovery-team-valley-20261212","startDate":"2026-12-12T11:00:00+00:00","endDate":"2026-12-12T16:00:00+00:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","description":"Free display at the Discovery Museum on the Jewish-founded light industry of Gateshead's Team Valley. Open Mon–Fri 10am–4pm, weekends 11am–4pm, until 31 January (closed 25 Dec–1 Jan). Free entry. Run by Discovery Museum, listed by What's On North East. Details from North East Museums, checked 29 Nov 2026. Please check with them before you go.","image":["https://huucwvcprojciwcniafz.supabase.co/storage/v1/object/public/hero/0fcac076-e012-4177-b5bd-6088a947fe37/public-events/guide-museum.jpg"],"location":{"@type":"Place","name":"Discovery Museum","address":{"@type":"PostalAddress","streetAddress":"Blandford Square","addressLocality":"Newcastle upon Tyne","postalCode":"NE1 4JA","addressCountry":"GB"},"geo":{"@type":"GeoCoordinates","latitude":54.969149,"longitude":-1.624768}},"organizer":{"@type":"Organization","name":"Discovery Museum","url":"https://daylicalendar.co.uk/v/discovery-museum"},"isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"GBP","availability":"https://schema.org/InStock","url":"https://daylicalendar.co.uk/e/wo-north-east-discovery-team-valley-20261212"}}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"What’s on","item":"https://daylicalendar.co.uk/whats-on/"},{"@type":"ListItem","position":2,"name":"North East","item":"https://daylicalendar.co.uk/whats-on/north-east/"},{"@type":"ListItem","position":3,"name":"Newcastle","item":"https://daylicalendar.co.uk/whats-on/north-east/newcastle/"},{"@type":"ListItem","position":4,"name":"Discovery Museum","item":"https://daylicalendar.co.uk/v/discovery-museum"},{"@type":"ListItem","position":5,"name":"Jewish Industrialists and Team Valley","item":"https://daylicalendar.co.uk/e/wo-north-east-discovery-team-valley-20261212"}]}</script>
     <style>
       :root {
@@ -251,6 +251,82 @@
         font-weight: 600;
         white-space: nowrap;
       }
+      .near.small {
+        font-size: 13px;
+      }
+      .venue-link {
+        color: inherit;
+        font-weight: 600;
+        text-decoration: underline;
+        text-decoration-color: var(--border);
+        text-underline-offset: 3px;
+      }
+      .checked {
+        margin: 0 0 12px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .card.venue {
+        padding: 20px;
+      }
+      .venue-top {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+      .venue-logo {
+        flex: none;
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+        background: var(--accent);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font: 700 24px/1 Georgia, 'Times New Roman', serif;
+        text-decoration: none;
+        overflow: hidden;
+      }
+      .venue-logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .venue-kicker {
+        margin: 0 0 2px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      .venue-h {
+        margin: 0;
+        font-size: 22px;
+        line-height: 1.2;
+      }
+      .venue-h a {
+        color: var(--ink);
+        text-decoration: none;
+      }
+      .venue-sub {
+        margin: 2px 0 0;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .venue-about {
+        margin: 14px 0 16px;
+        line-height: 1.55;
+      }
+      .venue-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .venue-actions .btn {
+        flex: 1 1 220px;
+        text-align: center;
+      }
       .near + .foot {
         margin-top: 12px;
       }
@@ -453,7 +529,7 @@
         <div class="banner over" id="ended" hidden>This event has finished.</div>
         <div class="when" id="when">Sat 12 Dec · 11:00–16:00</div>
         <h1 id="title">Jewish Industrialists and Team Valley</h1>
-        <p class="by" id="by" data-listed="1">Listed by <a href="/v/discovery-museum">What's On North East</a> · <a id="more-from" href="/v/discovery-museum">More from Discovery Museum</a></p>
+        <p class="by" id="by" data-listed="1">At <a href="/v/discovery-museum">Discovery Museum</a>, Newcastle upon Tyne</p>
         <div class="actions">
           <a class="btn primary" id="tickets" href="#" target="_blank" rel="noopener" hidden
             >Get tickets</a
@@ -477,7 +553,7 @@
           <div class="row" id="where-row">
             <span class="ic">📍</span>
             <span
-              ><span class="lbl">Where</span><span id="venue">Discovery Museum</span><br /><a
+              ><span class="lbl">Where</span><span id="venue"><a class="venue-link" href="/v/discovery-museum">Discovery Museum</a></span><br /><a
                 id="address"
                 target="_blank"
                 rel="noopener" href="https://maps.google.com/?q=Blandford%20Square%2C%20Newcastle%20upon%20Tyne%20NE1%204JA">Blandford Square, Newcastle upon Tyne NE1 4JA</a
@@ -500,11 +576,15 @@
             <span id="going"></span>
           </div>
         </div>
-        <div class="card" id="desc-card"><p class="desc" id="desc">Free display at the Discovery Museum on the Jewish-founded light industry of Gateshead's Team Valley. Open Mon–Fri 10am–4pm, weekends 11am–4pm, until 31 January (closed 25 Dec–1 Jan).
+        <div class="card" id="desc-card">
+          <p class="desc" id="desc">Free display at the Discovery Museum on the Jewish-founded light industry of Gateshead's Team Valley. Open Mon–Fri 10am–4pm, weekends 11am–4pm, until 31 January (closed 25 Dec–1 Jan).
 
-Free entry. Run by Discovery Museum, not by Dayli: listed by What's On North East. Details from North East Museums, checked 29 Nov 2026. Please check the venue's page before you go.</p></div>
+Free entry.</p>
+          <p class="checked" id="desc-note">Run by Discovery Museum, listed by What's On North East. Details from North East Museums, checked 29 Nov 2026. Please check with them before you go.</p>
+        </div>
+        <section class="card venue" id="venue-card" aria-labelledby="venue-h"><div class="venue-top"><a class="venue-logo" href="/v/discovery-museum" aria-hidden="true" tabindex="-1">D</a><div><p class="venue-kicker">About the venue</p><h2 class="venue-h" id="venue-h"><a href="/v/discovery-museum">Discovery Museum</a></h2><p class="venue-sub">Museum · Newcastle upon Tyne · 8 events coming up</p></div></div><p class="venue-about">Discovery Museum is a free museum of Tyneside's history, science and industry on Blandford Square in Newcastle upon Tyne. It occupies Blandford House, built in the 1890s as the northern headquarters of the Co-operative Wholesale Society, and has been in the building since 1981. Its displays include Turbinia, once the fastest ship in the world, and it is run by North East Museums on behalf of Newcastle City Council.</p><div class="venue-actions"><a class="btn primary" href="/v/discovery-museum">See their page on Dayli</a><a class="btn" href="https://www.northeastmuseums.org.uk/discoverymuseum" target="_blank" rel="noopener">Visit their website <span aria-hidden="true">↗</span></a></div></section>
         <ul class="tags" id="tags"><li>museum</li><li>history</li></ul>
-        <p class="near" id="near">More to do nearby: <a href="/whats-on/north-east/newcastle/">What’s on in Newcastle</a> · <a href="/whats-on/north-east/">What’s on in the North East</a></p>
+        <p class="near small" id="near">Found through <a href="/whats-on/north-east/">What's On North East</a> · <a href="/whats-on/north-east/newcastle/">More in Newcastle</a></p>
         <p class="foot">
           Dayli is a shared calendar for families and friends. <a href="../">Get the app</a> to keep
           this event with your plans.
@@ -512,8 +592,8 @@ Free entry. Run by Discovery Museum, not by Dayli: listed by What's On North Eas
       </article>
     </main>
     <div class="toast" id="toast" aria-live="polite"></div>
-    <script src="../config.js?v=bdc3d60"></script>
-    <script src="buy.js?v=bdc3d60"></script>
-    <script src="event.js?v=bdc3d60"></script>
+    <script src="../config.js?v=9b929c2"></script>
+    <script src="buy.js?v=9b929c2"></script>
+    <script src="event.js?v=9b929c2"></script>
   </body>
 </html>

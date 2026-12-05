@@ -251,6 +251,82 @@
         font-weight: 600;
         white-space: nowrap;
       }
+      .near.small {
+        font-size: 13px;
+      }
+      .venue-link {
+        color: inherit;
+        font-weight: 600;
+        text-decoration: underline;
+        text-decoration-color: var(--border);
+        text-underline-offset: 3px;
+      }
+      .checked {
+        margin: 0 0 12px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .card.venue {
+        padding: 20px;
+      }
+      .venue-top {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+      .venue-logo {
+        flex: none;
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+        background: var(--accent);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font: 700 24px/1 Georgia, 'Times New Roman', serif;
+        text-decoration: none;
+        overflow: hidden;
+      }
+      .venue-logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .venue-kicker {
+        margin: 0 0 2px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      .venue-h {
+        margin: 0;
+        font-size: 22px;
+        line-height: 1.2;
+      }
+      .venue-h a {
+        color: var(--ink);
+        text-decoration: none;
+      }
+      .venue-sub {
+        margin: 2px 0 0;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .venue-about {
+        margin: 14px 0 16px;
+        line-height: 1.55;
+      }
+      .venue-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .venue-actions .btn {
+        flex: 1 1 220px;
+        text-align: center;
+      }
       .near + .foot {
         margin-top: 12px;
       }
@@ -453,7 +529,7 @@
         <div class="banner over" id="ended" hidden>This event has finished.</div>
         <div class="when" id="when">Wed 9 Dec · 20:00–22:30</div>
         <h1 id="title">The Open Mic at The Jesters Comedy Club</h1>
-        <p class="by" id="by" data-listed="1">Listed by <a href="/v/the-jesters-comedy-club">What's On South West</a> · <a id="more-from" href="/v/the-jesters-comedy-club">More from The Jesters Comedy Club</a></p>
+        <p class="by" id="by" data-listed="1">At <a href="/v/the-jesters-comedy-club">The Jesters Comedy Club</a>, Bath and North East Somerset</p>
         <div class="actions">
           <a class="btn primary" id="tickets" href="#" target="_blank" rel="noopener" hidden
             >Get tickets</a
@@ -477,7 +553,7 @@
           <div class="row" id="where-row">
             <span class="ic">📍</span>
             <span
-              ><span class="lbl">Where</span><span id="venue">The Jesters Comedy Club</span><br /><a
+              ><span class="lbl">Where</span><span id="venue"><a class="venue-link" href="/v/the-jesters-comedy-club">The Jesters Comedy Club</a></span><br /><a
                 id="address"
                 target="_blank"
                 rel="noopener" href="https://maps.google.com/?q=17%20Alfred%20Street%20(basement%20of%20The%20Assembly%20Inn)%2C%20Bath%20BA1%202QU">17 Alfred Street (basement of The Assembly Inn), Bath BA1 2QU</a
@@ -500,11 +576,15 @@
             <span id="going"></span>
           </div>
         </div>
-        <div class="card" id="desc-card"><p class="desc" id="desc">Bath's rawest weekly comedy night, with up to 20 acts doing tight five-minute sets, from first-timers to pros testing new bits. It's in the basement bar under The Assembly Inn; comedians can sign up from 6.30pm.
+        <div class="card" id="desc-card">
+          <p class="desc" id="desc">Bath's rawest weekly comedy night, with up to 20 acts doing tight five-minute sets, from first-timers to pros testing new bits. It's in the basement bar under The Assembly Inn; comedians can sign up from 6.30pm.
 
-£1 entry (£1 on the door while tickets last), paid at the venue (no booking). Run by The Jesters Comedy Club, not by Dayli: listed by What's On South West. Details from The Jesters Comedy Club, checked 29 Nov 2026. Please check the venue's page before you go.</p></div>
+£1 entry (£1 on the door while tickets last), paid at the venue (no booking).</p>
+          <p class="checked" id="desc-note">Run by The Jesters Comedy Club, not by Dayli: listed by What's On South West. Details from The Jesters Comedy Club, checked 29 Nov 2026. Please check the venue's page before you go.</p>
+        </div>
+        <section class="card venue" id="venue-card" aria-labelledby="venue-h"><div class="venue-top"><a class="venue-logo" href="/v/the-jesters-comedy-club" aria-hidden="true" tabindex="-1">T</a><div><p class="venue-kicker">About the venue</p><h2 class="venue-h" id="venue-h"><a href="/v/the-jesters-comedy-club">The Jesters Comedy Club</a></h2><p class="venue-sub">Comedy club · Bath and North East Somerset · 6 events coming up</p></div></div><div class="venue-actions"><a class="btn primary" href="/v/the-jesters-comedy-club">See their page on Dayli</a><a class="btn" href="https://www.thejesterscomedyclub.com" target="_blank" rel="noopener">Visit their website <span aria-hidden="true">↗</span></a></div></section>
         <ul class="tags" id="tags"><li>stand-up</li><li>open mic</li><li>bath</li></ul>
-        <p class="near" id="near">More to do nearby: <a href="/whats-on/south-west/bath/">What’s on in Bath</a> · <a href="/whats-on/south-west/">What’s on in the South West</a></p>
+        <p class="near small" id="near">Found through <a href="/whats-on/south-west/">What's On South West</a> · <a href="/whats-on/south-west/bath/">More in Bath</a></p>
         <p class="foot">
           Dayli is a shared calendar for families and friends. <a href="../">Get the app</a> to keep
           this event with your plans.
@@ -512,8 +592,8 @@
       </article>
     </main>
     <div class="toast" id="toast" aria-live="polite"></div>
-    <script src="../config.js?v=bdc3d60"></script>
-    <script src="buy.js?v=bdc3d60"></script>
-    <script src="event.js?v=bdc3d60"></script>
+    <script src="../config.js?v=9b929c2"></script>
+    <script src="buy.js?v=9b929c2"></script>
+    <script src="event.js?v=9b929c2"></script>
   </body>
 </html>
