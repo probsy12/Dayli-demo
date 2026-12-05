@@ -139,17 +139,19 @@
 
     var by = el('by');
     // One of Dayli's own guides lists an event; the venue runs it (the generator says which).
-    var listed = by.getAttribute('data-listed') === '1';
+    var listed = by.getAttribute('data-listed') === '1' || !!ev.organiser_guide;
     by.textContent = '';
     if (ev.organiser_name) {
       by.appendChild(
         document.createTextNode((listed ? 'Listed by ' : 'Organised by ') + ev.organiser_name),
       );
-      if (ev.organiser_website) {
+      // A guide's own website and Instagram are Dayli's, not the event's: the
+      // venue's page (More from …) carries the venue's website instead.
+      if (ev.organiser_website && !listed) {
         by.appendChild(document.createTextNode(' · '));
         by.appendChild(link(websiteHref(ev.organiser_website), 'Website'));
       }
-      if (ev.organiser_instagram) {
+      if (ev.organiser_instagram && !listed) {
         var handle = String(ev.organiser_instagram).replace(/^@/, '');
         by.appendChild(document.createTextNode(' · '));
         by.appendChild(link('https://instagram.com/' + encodeURIComponent(handle), '@' + handle));

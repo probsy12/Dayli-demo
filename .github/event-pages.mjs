@@ -204,7 +204,9 @@ function byHtml(ev) {
   if (ev.organiser_name) {
     // One of Dayli's own guides lists an event; the venue runs it.
     bits.push(esc(`${ev.organiser_guide ? 'Listed by' : 'Organised by'} ${ev.organiser_name}`));
-    const site = webUrl(ev.organiser_website);
+    // A guide's own website is Dayli's, not the event's: the venue's page
+    // (More from …) carries the venue's website instead.
+    const site = ev.organiser_guide ? null : webUrl(ev.organiser_website);
     if (site) bits.push(`<a href="${esc(site)}" target="_blank" rel="noopener">Website</a>`);
   }
   if (venuePage(ev)) {
