@@ -1,6 +1,12 @@
 /* Public event page. Reads ?s=<slug> (or the last path segment), calls the
  * public_event_by_slug(slug) RPC with the anon key and fills the template in
- * index.html. Plain browser JavaScript, no build. */
+ * index.html. Plain browser JavaScript, no build.
+ *
+ * An event with a page of its own (/e/<slug>, written by
+ * scripts/site/event-pages.mjs) arrives with the event already in the page,
+ * for Google and for a fast first look: <article data-static>. Then this adds
+ * what only it knows (tickets, who is going), wires up the buttons, and leaves
+ * the title and description in the <head> as the generator wrote them. */
 (function () {
   var cfg = window.DAYLI_CONFIG || {};
   var params = new URLSearchParams(location.search);
@@ -20,6 +26,10 @@
   function setMeta(property, content) {
     var m = document.querySelector('meta[property="' + property + '"]');
     if (m) m.setAttribute('content', content || '');
+  }
+  function metaName(name) {
+    var m = document.querySelector('meta[name="' + name + '"]');
+    return m ? m.getAttribute('content') || '' : '';
   }
   function toast(message) {
     var t = el('toast');
@@ -82,45 +92,59 @@
     return /^https?:\/\//i.test(url) ? url : 'https://' + url;
   }
 
+  // Written into the page already by the generator (see the top of this file).
+  var isStatic = !!el('event') && el('event').hasAttribute('data-static');
+
   function render(ev) {
     show('loading', false);
     if (!ev || !ev.id) {
+      show('event', false);
       show('missing', true);
       document.title = 'Event not available · Dayli';
       return;
     }
-    document.title = ev.title + ' · Dayli';
-    setMeta('og:title', ev.title);
-    setMeta(
-      'og:description',
-      fmtWhen(ev, false) + (ev.venue_name ? ' · ' + ev.venue_name : '') + ' · ' + fmtPrice(ev),
-    );
+    if (!isStatic) {
+      document.title = ev.title + ' · Dayli';
+      setMeta('og:title', ev.title);
+      setMeta(
+        'og:description',
+        fmtWhen(ev, false) + (ev.venue_name ? ' · ' + ev.venue_name : '') + ' · ' + fmtPrice(ev),
+      );
+    }
 
     var hero = el('hero');
-    if (ev.cover_image_path) {
+    if (hero.querySelector('img') && ev.cover_image_path) {
+      // The generator put the picture in the page.
+    } else if (ev.cover_image_path) {
       var base = cfg.supabaseUrl + '/storage/v1/object/public/hero/';
       var img = base + ev.cover_image_path;
       // The small copy shows at once; the full picture replaces it when it's in.
       var small = base + ev.cover_image_path.replace(/\.[^./]+$/, '') + '.thumb.jpg';
+      hero.textContent = '';
       hero.style.backgroundImage = 'url("' + small + '")';
       var full = new Image();
       full.onload = function () {
         hero.style.backgroundImage = 'url("' + img + '")';
       };
       full.src = img;
-      setMeta('og:image', img);
+      if (!isStatic) setMeta('og:image', img);
     } else {
       hero.textContent = (ev.title || '?').trim().charAt(0).toUpperCase();
     }
     show('cancelled', ev.status === 'cancelled');
+    show('ended', ev.status !== 'cancelled' && new Date(ev.ends_at).getTime() <= Date.now());
     text('when', fmtWhen(ev, false));
     text('when-long', fmtWhen(ev, true));
     text('title', ev.title);
 
     var by = el('by');
+    // One of Dayli's own guides lists an event; the venue runs it (the generator says which).
+    var listed = by.getAttribute('data-listed') === '1';
     by.textContent = '';
     if (ev.organiser_name) {
-      by.appendChild(document.createTextNode('Organised by ' + ev.organiser_name));
+      by.appendChild(
+        document.createTextNode((listed ? 'Listed by ' : 'Organised by ') + ev.organiser_name),
+      );
       if (ev.organiser_website) {
         by.appendChild(document.createTextNode(' · '));
         by.appendChild(link(websiteHref(ev.organiser_website), 'Website'));
@@ -130,6 +154,19 @@
         by.appendChild(document.createTextNode(' · '));
         by.appendChild(link('https://instagram.com/' + encodeURIComponent(handle), '@' + handle));
       }
+    }
+
+    // The venue's or organiser's own page (/v/<slug>): scripts/site/event-pages.mjs
+    // says which in two meta tags on the event's page.
+    var pageSlug = metaName('dayli:page-slug') || ev.page_slug || '';
+    var pageName = metaName('dayli:page-name') || ev.page_name || '';
+    if (/^[a-z0-9][a-z0-9-]*$/.test(pageSlug) && pageName) {
+      if (by.childNodes.length) by.appendChild(document.createTextNode(' · '));
+      var more = document.createElement('a');
+      more.href = '/v/' + pageSlug;
+      more.id = 'more-from';
+      more.textContent = 'More from ' + pageName;
+      by.appendChild(more);
     }
 
     if (ev.venue_name || ev.address) {
@@ -143,7 +180,8 @@
       }
       show('where-row', true);
     }
-    text('price', fmtPrice(ev));
+    // The generator knows whether the price is on the door ("£6 entry"); keep its wording.
+    if (!el('price').hasAttribute('data-static')) text('price', fmtPrice(ev));
     if (ev.min_age != null && ev.min_age > 0) {
       text('age', ev.min_age + '+');
       show('age-row', true);
@@ -153,6 +191,7 @@
       show('access-row', true);
     }
     var n = Number(ev.going_count) || 0;
+    show('going-row', true);
     text(
       'going',
       n === 0
@@ -166,6 +205,7 @@
       show('desc-card', true);
     }
     var tags = el('tags');
+    tags.textContent = '';
     (ev.tags || []).forEach(function (tag) {
       var li = document.createElement('li');
       li.textContent = tag;
@@ -274,15 +314,17 @@
   }
 
   if (!slug || !cfg.supabaseUrl) {
-    render(null);
+    if (!isStatic) render(null);
     return;
   }
   rpc('public_event_by_slug', { p_slug: slug })
     .then(function (r) {
-      return r.ok ? r.json() : null;
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
     })
     .then(render)
     .catch(function () {
-      render(null);
+      // No answer just now: a page with the event already in it stays as it is.
+      if (!isStatic) render(null);
     });
 })();

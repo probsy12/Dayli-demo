@@ -2,10 +2,13 @@ name: Event pages
 
 # Lives in probsy12/Dayli-demo (the site GitHub Pages serves at
 # daylicalendar.co.uk), copied here by scripts/site/publish.sh from the dayli
-# repository. Every 30 minutes it rebuilds /e/<slug>.html for every public
-# event (scripts/site/event-pages.mjs, copied to .github/event-pages.mjs), so
-# link previews and Google show new and changed events within half an hour.
-# Needs no secrets: it reads events with the site's public key.
+# repository. Every 30 minutes it rebuilds:
+#   /e/<slug>.html   every public event (.github/event-pages.mjs)
+#   /v/<slug>.html   every venue and organiser page (.github/pages.mjs)
+#   /whats-on/…      the What's On guide, and sitemap.xml (.github/whats-on.mjs)
+# so link previews, Google and the guide show new and changed events within
+# half an hour. Needs no secrets: it reads with the site's public key. Each
+# script changes nothing when it can't fetch its data.
 on:
   schedule:
     - cron: '7,37 * * * *'
@@ -29,11 +32,18 @@ jobs:
           node-version: 22
       - name: Build the event pages
         run: node .github/event-pages.mjs .
+      # The next two must not stop the event pages going out if they fail.
+      - name: Build the venue pages
+        continue-on-error: true
+        run: node .github/pages.mjs .
+      - name: Build the What's On guide and the sitemap
+        continue-on-error: true
+        run: node .github/whats-on.mjs .
       - name: Publish
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A e sitemap.xml
+          git add -A e v whats-on sitemap.xml
           if git diff --cached --quiet; then echo "No changes."; exit 0; fi
           git commit -q -m "Event pages $(date -u +%Y-%m-%dT%H:%MZ)"
           # A site publish may have landed meanwhile; it carries fresh event

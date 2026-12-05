@@ -1,9 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Event · Dayli</title>
+    <!--stand-in: this file shows an event that has no page of its own yet
+         (/e/?s=slug), so it is kept out of Google. scripts/site/event-pages.mjs
+         writes /e/slug.html from it with the event already in the page, and
+         takes this note and the next line out.-->
+    <meta name="robots" content="noindex" />
     <meta property="og:title" content="An event on Dayli" />
     <meta
       property="og:description"
@@ -74,7 +79,20 @@
         width: 28px;
         height: 28px;
       }
+      .crumbs {
+        font-size: 13px;
+        color: var(--muted);
+        margin: -6px 0 12px;
+        overflow-wrap: anywhere;
+      }
+      .crumbs a {
+        color: var(--muted);
+      }
+      .crumbs span {
+        margin: 0 5px;
+      }
       .hero {
+        position: relative;
         height: 240px;
         border-radius: 18px;
         background: var(--accent);
@@ -88,6 +106,13 @@
         background-position: center;
         overflow: hidden;
       }
+      .hero img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
       .banner {
         background: var(--danger-bg);
         color: var(--danger);
@@ -95,6 +120,13 @@
         padding: 12px 16px;
         font-weight: 600;
         margin-top: 16px;
+      }
+      .banner.over {
+        background: var(--alt);
+        color: var(--muted);
+      }
+      .banner a {
+        color: inherit;
       }
       .when {
         color: var(--accent);
@@ -104,7 +136,8 @@
         text-transform: uppercase;
         font-size: 13px;
       }
-      h1 {
+      h1,
+      .h1 {
         font-family: Georgia, 'Times New Roman', serif;
         margin: 0 0 6px;
         font-size: 32px;
@@ -203,6 +236,19 @@
       }
       .muted {
         color: var(--muted);
+      }
+      .near {
+        color: var(--muted);
+        font-size: 15px;
+        text-align: center;
+        margin: 28px 0 0;
+      }
+      .near a {
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .near + .foot {
+        margin-top: 12px;
       }
       .foot {
         color: var(--muted);
@@ -387,18 +433,20 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-v2-32.png" /><link rel="icon" type="image/png" sizes="192x192" href="/favicon-v2-192.png" /><link rel="apple-touch-icon" href="/apple-touch-icon-v2.png" /></head>
   <body>
     <main>
-      <a class="top" href="../"><img src="../img/icon.svg" alt="" /> Dayli</a>
+      <a class="top" href="../"><img src="../img/icon.svg" alt="" width="28" height="28" /> Dayli</a>
       <div id="loading" class="muted">Loading…</div>
       <div id="missing" hidden>
-        <h1>This event isn't available</h1>
+        <h2 class="h1">This event isn't available</h2>
         <p class="muted">
           It may have been taken down, or the link is wrong. Ask whoever sent it for a fresh one.
         </p>
         <a class="btn" href="../">What is Dayli?</a>
       </div>
       <article id="event" hidden>
+        <nav class="crumbs" id="crumbs" aria-label="Breadcrumb" hidden></nav>
         <div class="hero" id="hero"></div>
         <div class="banner" id="cancelled" hidden>This event has been cancelled.</div>
+        <div class="banner over" id="ended" hidden>This event has finished.</div>
         <div class="when" id="when"></div>
         <h1 id="title"></h1>
         <p class="by" id="by"></p>
@@ -445,13 +493,14 @@
             <span class="ic">♿️</span>
             <span><span class="lbl">Accessibility</span><span id="access"></span></span>
           </div>
-          <div class="row">
+          <div class="row" id="going-row" hidden>
             <span class="ic">👥</span>
             <span id="going"></span>
           </div>
         </div>
         <div class="card" id="desc-card" hidden><p class="desc" id="desc"></p></div>
         <ul class="tags" id="tags"></ul>
+        <p class="near" id="near" hidden></p>
         <p class="foot">
           Dayli is a shared calendar for families and friends. <a href="../">Get the app</a> to keep
           this event with your plans.
@@ -459,8 +508,8 @@
       </article>
     </main>
     <div class="toast" id="toast" aria-live="polite"></div>
-    <script src="../config.js?v=a26bcdb"></script>
-    <script src="buy.js?v=a26bcdb"></script>
-    <script src="event.js?v=a26bcdb"></script>
+    <script src="../config.js?v=a79c57a"></script>
+    <script src="buy.js?v=a79c57a"></script>
+    <script src="event.js?v=a79c57a"></script>
   </body>
 </html>

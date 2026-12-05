@@ -1,0 +1,548 @@
+/* The What's On guide (/whats-on/…): the "weekend guide" design.
+   The pages are written by scripts/site/whats-on.mjs. */
+:root {
+  --bg: #f6f5f1;
+  --surface: #ffffff;
+  --alt: #edebe4;
+  --ink: #1c1a17;
+  --muted: #847f74;
+  --accent: #2f6b4f;
+  --accent-ink: #ffffff;
+  --accent-soft: #e4efe8;
+  --border: #e6e3da;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #171613;
+    --surface: #201f1a;
+    --alt: #2a2823;
+    --ink: #f3f1ea;
+    --muted: #a39e92;
+    --accent: #7fbf9a;
+    --accent-ink: #171613;
+    --accent-soft: #23362c;
+    --border: #353229;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    17px/1.5 -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  overflow-x: hidden;
+}
+a {
+  color: var(--accent);
+}
+[hidden] {
+  display: none !important;
+}
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 16px 16px 40px;
+}
+.top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 16px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 700 20px Georgia, 'Times New Roman', serif;
+  color: var(--ink);
+  text-decoration: none;
+}
+.brand img {
+  width: 28px;
+  height: 28px;
+}
+.top .sp {
+  flex: 1;
+}
+.top .open {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.mast {
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+.mast .k {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0;
+}
+.mast .k a {
+  color: inherit;
+}
+.mast h1 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: -0.3px;
+  margin: 6px 0 8px;
+}
+.mast .m {
+  color: var(--muted);
+  font-size: 15px;
+  margin: 0;
+}
+
+/* Pick of the weekend. */
+.lead {
+  display: block;
+  position: relative;
+  height: 300px;
+  border-radius: 20px;
+  overflow: hidden;
+  color: #fff;
+  text-decoration: none;
+}
+.lead img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.lead .lt {
+  position: absolute;
+  right: 18px;
+  top: 6px;
+  font: 700 150px/1 Georgia, 'Times New Roman', serif;
+  color: rgba(255, 255, 255, 0.22);
+}
+.lead::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 15%,
+    rgba(0, 0, 0, 0.6) 55%,
+    rgba(0, 0, 0, 0.9)
+  );
+}
+.lead .in {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2;
+  display: block;
+}
+.lead .k {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #f3c26b;
+}
+.lead .t {
+  display: block;
+  font: 700 28px/1.1 Georgia, 'Times New Roman', serif;
+  margin: 6px 0;
+  overflow-wrap: anywhere;
+}
+.lead .why {
+  display: block;
+  font-size: 15px;
+  line-height: 1.4;
+  color: #e8e3d8;
+}
+.lead .why.more {
+  margin-top: 4px;
+  color: #cfc8bb;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Shelves: a heading and a row that scrolls sideways. */
+.shelf {
+  margin-top: 28px;
+}
+.hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.shelf h2,
+.all h2 {
+  font: 700 22px/1.2 Georgia, 'Times New Roman', serif;
+  margin: 0;
+}
+.hd a {
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.sub {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 2px 0 10px;
+}
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0 -16px;
+  padding: 0 16px 4px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 16px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.row::-webkit-scrollbar {
+  display: none;
+}
+.cd {
+  width: 160px;
+  flex: none;
+  scroll-snap-align: start;
+  color: var(--ink);
+  text-decoration: none;
+  display: block;
+}
+.cd .im {
+  display: grid;
+  place-items: center;
+  position: relative;
+  height: 160px;
+  border-radius: 16px;
+  overflow: hidden;
+  color: #fff;
+}
+.cd .lt {
+  font: 700 54px Georgia, 'Times New Roman', serif;
+}
+.cd .im img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cd .t {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-top: 8px;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.cd .m {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+}
+.cd .m.v {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cd.venue .im {
+  border-radius: 50%;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto;
+}
+.cd.venue {
+  width: 136px;
+  text-align: center;
+}
+/* The venues beyond the cards, as plain links. */
+.more-venues {
+  margin-top: 8px;
+  font-size: 14px;
+}
+.more-venues summary {
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+.more-venues p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 8px 0 0;
+}
+.more-venues a {
+  color: var(--ink);
+}
+.tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--alt);
+  color: var(--muted);
+  margin-top: 4px;
+}
+.tag.green {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.areas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+.areas a {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink);
+  text-decoration: none;
+}
+.areas span {
+  display: block;
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* Everything coming up, with the filter chips. */
+.all {
+  margin-top: 36px;
+  padding-top: 20px;
+  border-top: 2px solid var(--ink);
+  scroll-margin-top: 8px;
+}
+.chips {
+  display: flex;
+  gap: 8px;
+  margin: 12px -16px 4px;
+  padding: 0 16px 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.chips::-webkit-scrollbar {
+  display: none;
+}
+.chip {
+  flex: none;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.chip.on {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+.count {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 8px 0 0;
+}
+.count button {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin-left: 8px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+}
+.day h3 {
+  font: 700 17px Georgia, 'Times New Roman', serif;
+  margin: 22px 0 2px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+.r {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
+  text-decoration: none;
+}
+.r .tm {
+  width: 64px;
+  flex: none;
+  font-size: 14px;
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--accent);
+  padding-top: 2px;
+}
+.r .tm small {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.r .w {
+  flex: 1;
+  min-width: 0;
+}
+.r .t {
+  display: block;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.r .m {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+}
+.r .p {
+  flex: none;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  padding-top: 2px;
+}
+.none,
+.empty {
+  color: var(--muted);
+  padding: 20px 0;
+  margin: 0;
+}
+.more-row {
+  text-align: center;
+  margin: 18px 0 0;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* /whats-on/: pick your region. */
+.regions {
+  display: grid;
+  gap: 12px;
+}
+.region {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 16px;
+}
+.region .go {
+  display: block;
+  color: var(--ink);
+  text-decoration: none;
+}
+.region h2 {
+  font: 700 26px/1.1 Georgia, 'Times New Roman', serif;
+  margin: 0 0 4px;
+}
+.region .go span {
+  color: var(--muted);
+  font-size: 14px;
+}
+.region .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0 0;
+}
+.region .links a {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  text-decoration: none;
+}
+
+footer {
+  margin-top: 36px;
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+}
+footer p {
+  margin: 4px 0;
+}
+
+@media (min-width: 700px) {
+  main {
+    padding-top: 28px;
+  }
+  .mast h1 {
+    font-size: 52px;
+  }
+  .lead {
+    height: 360px;
+  }
+  .row,
+  .chips {
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 0;
+    padding-right: 0;
+    scroll-padding: 0;
+  }
+  .row {
+    scrollbar-width: thin;
+    padding-bottom: 10px;
+  }
+  .regions {
+    grid-template-columns: 1fr 1fr;
+  }
+}

@@ -1,5 +1,5 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><title>Dayli</title>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Dayli</title>
 <script>
   (function () {
     var p = location.pathname;
@@ -13,6 +13,9 @@
     if (inv) { location.replace('/invite/?code=' + encodeURIComponent(inv[1])); return; }
     var ev = p.match(/^\/e\/([a-z0-9-]+)\/?$/);
     if (ev) { location.replace('/e/?s=' + encodeURIComponent(ev[1]) + (location.search ? '&' + location.search.slice(1) : '')); return; }
+    var pg = p.match(/^\/v\/([a-z0-9-]+)\/?$/);
+    if (pg) { location.replace('/v/?s=' + encodeURIComponent(pg[1])); return; }
+    if (p.indexOf('/whats-on/') === 0 && p !== '/whats-on/') { location.replace('/whats-on/'); return; }
     var base = p.indexOf('/app/') === 0 || p === '/app' ? '/app' : p.indexOf('/demo/') === 0 || p === '/demo' ? '/demo' : null;
     if (base) location.replace(base + '/?_path=' + encodeURIComponent(p + location.search + location.hash));
     else location.replace('/');

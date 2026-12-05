@@ -2,16 +2,20 @@
 // Gives every public event a page of its own: /e/<slug>.html in the built
 // site, which GitHub Pages serves at daylicalendar.co.uk/e/<slug>.
 //
-// Each page is the usual event page (e/index.html, which still fills itself
-// in and sells tickets) with the event's name, date, place, price and picture
-// already in its <head>. That's what WhatsApp, Facebook, iMessage and Google
-// read: link previews show the event, and Google gets schema.org Event data.
-// Also writes sitemap.xml with the upcoming ones.
+// Each page is the usual event page (e/index.html, which e/event.js still
+// finishes off and sells tickets from) with the event already written into
+// it: its name, date, place, price and picture in the <head>, for WhatsApp,
+// Facebook, iMessage and Google (link previews, and schema.org Event and
+// breadcrumb data), and the same again in the body, with links up to its
+// venue's page (/v/<slug>) and to the What's On guide for where it is, so
+// Google reads the page without running any JavaScript. An event that has
+// finished keeps its page for 30 days but asks Google not to list it.
 //
 // Runs at every site build (scripts/site/build.sh) and every 30 minutes in the
 // site's own repository (.github/workflows/event-pages.yml there, copied in by
 // scripts/site/publish.sh), so new and changed events show within half an
 // hour. Events with no page yet still open through 404.html as before.
+// sitemap.xml is written by whats-on.mjs, which runs after this and pages.mjs.
 //
 // Usage: node scripts/site/event-pages.mjs <site-dir> [--data events.json]
 // Reads the Supabase URL and public (anon) key from <site-dir>/config.js and
@@ -21,15 +25,24 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-export const SITE = 'https://daylicalendar.co.uk';
+import {
+  SITE,
+  breadcrumbLd,
+  clip,
+  esc,
+  eventLd,
+  goodPlace,
+  goodSlug,
+  guidePlaces,
+  isoLocal,
+  ldScript,
+  origin,
+  placeCrumbs,
+  storageUrl,
+  webUrl,
+} from './shared.mjs';
 
-export function esc(s) {
-  return String(s ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
-}
+export { SITE, esc, goodSlug };
 
 function fmt(d, opts, tz) {
   try {
@@ -39,11 +52,14 @@ function fmt(d, opts, tz) {
   }
 }
 
-/** "Sat 6 Dec · 19:30–22:00", as on the page itself. */
-export function when(ev) {
+const SHORT_DAY = { weekday: 'short', day: 'numeric', month: 'short' };
+const LONG_DAY = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+
+/** "Sat 6 Dec · 19:30–22:00", as on the page itself; long: "Saturday 6 December 2026 · …". */
+export function when(ev, long = false) {
   const start = new Date(ev.starts_at);
   const end = new Date(ev.ends_at);
-  const dateOpts = { weekday: 'short', day: 'numeric', month: 'short' };
+  const dateOpts = long ? LONG_DAY : SHORT_DAY;
   const timeOpts = { hour: '2-digit', minute: '2-digit', hour12: false };
   const day = fmt(start, dateOpts, ev.timezone);
   const endDay = fmt(end, dateOpts, ev.timezone);
@@ -62,132 +78,255 @@ export function price(ev) {
   return ev.ticketing === 'none' ? `${amount} entry` : `From ${amount}`;
 }
 
-const clip = (s, n) => {
-  const t = String(s ?? '')
-    .replace(/\s+/g, ' ')
-    .trim();
-  return t.length > n ? t.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : t;
-};
-
 export function coverUrl(ev, supabaseUrl) {
-  return ev.cover_image_path
-    ? `${supabaseUrl}/storage/v1/object/public/hero/${ev.cover_image_path}`
-    : null;
+  return storageUrl(supabaseUrl, ev.cover_image_path);
+}
+
+const cancelled = (ev) => ev.status === 'cancelled';
+/** Over: its page stays for people with the link, but is no longer one for Google. */
+export const ended = (ev, now = Date.now()) => Date.parse(ev.ends_at) <= now;
+const venuePage = (ev) => (goodSlug(ev.page_slug) && ev.page_name ? `/v/${ev.page_slug}` : null);
+const saysVenue = (ev) =>
+  !!ev.venue_name && String(ev.title).toLowerCase().includes(String(ev.venue_name).toLowerCase());
+/** "Hackney" or "London": the part of the guide the event is in, for a line of text. */
+const locality = (place) => place?.area?.short ?? place?.area?.name ?? place?.region?.name ?? null;
+
+/**
+ * "Vortex Jam Session at Vortex Jazz Club, Sun 6 Dec": what it is, where and
+ * when, as people search for it. A weekly night has the same name every week;
+ * the date is what tells its pages apart.
+ */
+export function pageTitle(ev) {
+  const at = ev.venue_name && !saysVenue(ev) ? ` at ${ev.venue_name}` : '';
+  const day = fmt(new Date(ev.starts_at), SHORT_DAY, ev.timezone);
+  return `${cancelled(ev) ? 'Cancelled: ' : ''}${ev.title}${at}, ${day}`;
+}
+
+/** "Sat 5 Dec · 19:30–22:00 · The Crown · £2 entry": the line under a link preview. */
+export function summaryLine(ev, place) {
+  const town = locality(place);
+  const said = town && `${ev.venue_name ?? ''}`.toLowerCase().includes(town.toLowerCase());
+  const where = ev.venue_name ? ev.venue_name + (town && !said ? `, ${town}` : '') : town;
+  return [when(ev), where, price(ev)].filter(Boolean).join(' · ');
+}
+
+/** The guide pages above the event, then its venue's page: [{ name, url, path }]. */
+export function crumbsFor(ev, place) {
+  const out = placeCrumbs(place);
+  const page = venuePage(ev);
+  if (page) out.push({ name: ev.page_name, path: page, url: SITE + page });
+  return out;
 }
 
 /** schema.org Event, for Google's event listings. */
 export function jsonLd(ev, supabaseUrl) {
-  const url = `${SITE}/e/${ev.slug}`;
-  const image = coverUrl(ev, supabaseUrl);
-  const free = ev.is_free || ev.price_from_pence == null;
-  const data = {
+  return JSON.stringify({
     '@context': 'https://schema.org',
-    '@type': 'Event',
-    name: ev.title,
-    startDate: new Date(ev.starts_at).toISOString(),
-    endDate: new Date(ev.ends_at).toISOString(),
-    eventStatus:
-      ev.status === 'cancelled'
-        ? 'https://schema.org/EventCancelled'
-        : 'https://schema.org/EventScheduled',
-    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-    url,
-    ...(ev.description ? { description: clip(ev.description, 500) } : {}),
-    ...(image ? { image: [image] } : {}),
-    location: {
-      '@type': 'Place',
-      name: ev.venue_name || ev.address || 'See the event page',
-      ...(ev.address
-        ? { address: { '@type': 'PostalAddress', streetAddress: ev.address, addressCountry: 'GB' } }
-        : {}),
-      ...(ev.lat != null && ev.lon != null
-        ? { geo: { '@type': 'GeoCoordinates', latitude: ev.lat, longitude: ev.lon } }
-        : {}),
-    },
-    ...(ev.organiser_name
-      ? {
-          organizer: {
-            '@type': 'Organization',
-            name: ev.organiser_name,
-            ...(ev.organiser_website ? { url: ev.organiser_website } : {}),
-          },
-        }
-      : {}),
-    isAccessibleForFree: free,
-    offers: {
-      '@type': 'Offer',
-      price: free ? 0 : ev.price_from_pence / 100,
-      priceCurrency: ev.currency || 'GBP',
-      availability: 'https://schema.org/InStock',
-      url,
-    },
-  };
-  return JSON.stringify(data).replace(/</g, '\\u003c');
+    ...eventLd(ev, {
+      supabaseUrl,
+      // With no description of its own, the plain facts of it.
+      about: `${ev.title}${ev.venue_name && !saysVenue(ev) ? ` at ${ev.venue_name}` : ''}. ${when(ev, true)}. ${price(ev)}.`,
+    }),
+  }).replace(/</g, '\\u003c');
 }
 
-/** The <head> tags for one event. */
-export function headTags(ev, supabaseUrl) {
+/** The <head> tags for one event. opts: { place (from guidePlaces), now } */
+export function headTags(ev, supabaseUrl, opts = {}) {
   const url = `${SITE}/e/${ev.slug}`;
-  const title = (ev.status === 'cancelled' ? 'Cancelled: ' : '') + ev.title;
+  const place = goodPlace(opts.place);
+  const title = pageTitle(ev);
+  const shareTitle = (cancelled(ev) ? 'Cancelled: ' : '') + ev.title;
   const line = [when(ev), ev.venue_name, price(ev)].filter(Boolean).join(' · ');
-  const about = ev.description ? `${line}. ${clip(ev.description, 160)}` : line;
+  const said = summaryLine(ev, place);
+  const about = ev.description ? `${said}. ${clip(ev.description, 160)}` : said;
   const image = coverUrl(ev, supabaseUrl);
+  const crumbs = [...crumbsFor(ev, place), { name: ev.title, url }];
   const tags = [
     `<title>${esc(title)} · Dayli</title>`,
     `<meta name="description" content="${esc(about)}" />`,
+    // Finished: kept for people who have the link, but not a page for Google any more.
+    ended(ev, opts.now) ? '<meta name="robots" content="noindex, follow" />' : '',
     `<link rel="canonical" href="${esc(url)}" />`,
-    `<meta property="og:title" content="${esc(title)}" />`,
+    `<meta property="og:title" content="${esc(shareTitle)}" />`,
     `<meta property="og:description" content="${esc(line)}" />`,
     `<meta property="og:url" content="${esc(url)}" />`,
     `<meta property="og:type" content="website" />`,
     `<meta property="og:site_name" content="Dayli" />`,
+    `<meta property="og:locale" content="en_GB" />`,
     image ? `<meta property="og:image" content="${esc(image)}" />` : '',
     image ? `<meta property="og:image:alt" content="${esc(ev.title)}" />` : '',
     `<meta name="twitter:card" content="${image ? 'summary_large_image' : 'summary'}" />`,
+    // The venue's or organiser's own page, for "More from …" (e/event.js).
+    ...(venuePage(ev)
+      ? [
+          `<meta name="dayli:page-slug" content="${esc(ev.page_slug)}" />`,
+          `<meta name="dayli:page-name" content="${esc(ev.page_name)}" />`,
+        ]
+      : []),
+    // The pictures and the page's own data come from here: start the connection early.
+    origin(supabaseUrl) ? `<link rel="preconnect" href="${esc(origin(supabaseUrl))}" />` : '',
     `<script type="application/ld+json">${jsonLd(ev, supabaseUrl)}</script>`,
+    ldScript({ '@context': 'https://schema.org', ...breadcrumbLd(crumbs) }),
   ];
   return tags.filter(Boolean).join('\n    ');
 }
 
-/** The event page template with this event's head in place of the generic one. */
-export function pageFor(template, ev, supabaseUrl) {
+/* --- the event itself, already in the page ---------------------------------------
+ * e/index.html is a template that e/event.js fills in. Google reads what is in
+ * the HTML far more surely than what a script adds later, so the generator
+ * fills the same elements in ahead of time; event.js then only adds what it
+ * alone knows (tickets, who is going) and wires up the buttons. */
+
+const openTag = (id) => new RegExp(`<([a-z0-9]+)\\b[^>]*\\sid="${id}"[^>]*>`);
+
+/** Puts HTML inside the element with this id (one with no element of its own kind inside). */
+function setInner(html, id, inner) {
+  const re = new RegExp(`(${openTag(id).source})[\\s\\S]*?(</\\2\\s*>)`);
+  return html.replace(re, (_all, open, _tag, close) => open + inner + close);
+}
+
+/** Changes the opening tag of the element with this id. */
+function setTag(html, id, change) {
+  return html.replace(openTag(id), (tag) => change(tag));
+}
+const shown = (tag) => tag.replace(/\s+hidden(?=[\s>])/, '');
+const hidden = (tag) => shown(tag).replace(/\s*>$/, ' hidden>');
+const withAttr = (name, value) => (tag) =>
+  tag.replace(new RegExp(`\\s+${name}="[^"]*"`), '').replace(/\s*>$/, ` ${name}="${esc(value)}">`);
+
+const SEP = '<span aria-hidden="true">›</span>';
+const initial = (s) => (String(s ?? '').match(/[A-Za-z0-9]/)?.[0] ?? '?').toUpperCase();
+const inName = (c) => c.in ?? c.name;
+
+/** "Organised by X · Website · More from Y", with links. */
+function byHtml(ev) {
+  const bits = [];
+  if (ev.organiser_name) {
+    // One of Dayli's own guides lists an event; the venue runs it.
+    bits.push(esc(`${ev.organiser_guide ? 'Listed by' : 'Organised by'} ${ev.organiser_name}`));
+    const site = webUrl(ev.organiser_website);
+    if (site) bits.push(`<a href="${esc(site)}" target="_blank" rel="noopener">Website</a>`);
+  }
+  if (venuePage(ev)) {
+    bits.push(`<a id="more-from" href="${esc(venuePage(ev))}">More from ${esc(ev.page_name)}</a>`);
+  }
+  return bits.join(' · ');
+}
+
+/** The template with the event written into its body. opts: { place, now } */
+export function fillBody(template, ev, supabaseUrl, opts = {}) {
+  // An older template, or one somebody has rearranged: leave the body to event.js.
+  if (
+    !['event', 'loading', 'title', 'when', 'when-long', 'price'].every((id) =>
+      openTag(id).test(template),
+    )
+  ) {
+    return template;
+  }
+  const place = goodPlace(opts.place);
+  const image = coverUrl(ev, supabaseUrl);
+  const page = venuePage(ev);
+  let h = template;
+  h = setTag(h, 'loading', hidden);
+  h = setTag(h, 'event', (tag) => withAttr('data-static', ev.slug)(shown(tag)));
+
+  const crumbs = crumbsFor(ev, place);
+  if (crumbs.length > 1) {
+    h = setTag(h, 'crumbs', shown);
+    h = setInner(
+      h,
+      'crumbs',
+      crumbs.map((c) => `<a href="${esc(c.path)}">${esc(c.name)}</a>`).join(SEP),
+    );
+  }
+  h = setInner(
+    h,
+    'hero',
+    image
+      ? `<img src="${esc(image)}" alt="${esc(ev.title)}" fetchpriority="high" decoding="async" onerror="this.remove()" />`
+      : esc(initial(ev.title)),
+  );
+  if (cancelled(ev)) h = setTag(h, 'cancelled', shown);
+  else if (ended(ev, opts.now)) {
+    h = setTag(h, 'ended', shown);
+    if (page) {
+      h = setInner(
+        h,
+        'ended',
+        `This event has finished. <a href="${esc(page)}">See what’s next from ${esc(ev.page_name)}</a>`,
+      );
+    }
+  }
+  h = setInner(h, 'when', esc(when(ev)));
+  h = setInner(h, 'title', esc(ev.title));
+  h = setInner(h, 'by', byHtml(ev));
+  if (ev.organiser_guide) h = setTag(h, 'by', withAttr('data-listed', '1'));
+  h = setInner(
+    h,
+    'when-long',
+    `<time datetime="${esc(isoLocal(ev.starts_at, ev.timezone))}">${esc(when(ev, true))}</time>`,
+  );
+  if (ev.venue_name || ev.address) {
+    h = setTag(h, 'where-row', shown);
+    h = setInner(h, 'venue', esc(ev.venue_name ?? ''));
+    if (ev.address) {
+      h = setInner(h, 'address', esc(ev.address));
+      h = setTag(
+        h,
+        'address',
+        withAttr('href', `https://maps.google.com/?q=${encodeURIComponent(ev.address)}`),
+      );
+    } else {
+      h = setTag(h, 'address', hidden);
+    }
+  }
+  h = setInner(h, 'price', esc(price(ev)));
+  h = setTag(h, 'price', withAttr('data-static', '1'));
+  if (ev.description) {
+    // The list of events carries the first 600 characters; event.js puts the rest in.
+    const text = String(ev.description);
+    h = setTag(h, 'desc-card', shown);
+    h = setInner(h, 'desc', esc(text.length >= 600 ? `${text.replace(/\s+\S*$/, '')}…` : text));
+  }
+  const tags = (Array.isArray(ev.tags) ? ev.tags : []).filter((t) => typeof t === 'string' && t);
+  if (tags.length) h = setInner(h, 'tags', tags.map((t) => `<li>${esc(t)}</li>`).join(''));
+  if (place) {
+    const links = [
+      place.area
+        ? `<a href="/whats-on/${esc(place.region.slug)}/${esc(place.area.slug)}/">What’s on in ${esc(inName(place.area))}</a>`
+        : '',
+      `<a href="/whats-on/${esc(place.region.slug)}/">What’s on in ${esc(inName(place.region))}</a>`,
+    ].filter(Boolean);
+    h = setTag(h, 'near', shown);
+    h = setInner(h, 'near', `More to do nearby: ${links.join(' · ')}`);
+  }
+  return h;
+}
+
+/** The event page template with this event in its head and its body. opts: { place, now } */
+export function pageFor(template, ev, supabaseUrl, opts = {}) {
   const stripped = template
     .replace(/<title>[\s\S]*?<\/title>\s*/, '')
+    .replace(/<!--stand-in[\s\S]*?-->\s*/, '')
     .replace(/<meta\s+property="og:[^"]*"[\s\S]*?\/>\s*/g, '')
-    .replace(/<meta\s+name="(description|twitter:[^"]*)"[\s\S]*?\/>\s*/g, '')
+    .replace(/<meta\s+name="(description|robots|twitter:[^"]*)"[\s\S]*?\/>\s*/g, '')
     .replace(/<link\s+rel="canonical"[^>]*>\s*/g, '');
   const at = stripped.match(/<meta\s+name="viewport"[^>]*>/);
   if (!at) throw new Error('e/index.html has no viewport meta to put the tags after');
   const i = at.index + at[0].length;
-  return stripped.slice(0, i) + '\n    ' + headTags(ev, supabaseUrl) + stripped.slice(i);
+  const withHead =
+    stripped.slice(0, i) + '\n    ' + headTags(ev, supabaseUrl, opts) + stripped.slice(i);
+  return fillBody(withHead, ev, supabaseUrl, opts);
 }
 
-export const goodSlug = (s) =>
-  typeof s === 'string' && /^[a-z0-9][a-z0-9-]{0,150}$/.test(s) && s !== 'index';
-
-export function sitemap(events, now = Date.now()) {
-  const urls = [`${SITE}/`];
-  for (const ev of events) {
-    if (ev.status === 'published' && Date.parse(ev.ends_at) > now && goodSlug(ev.slug)) {
-      urls.push(`${SITE}/e/${ev.slug}`);
-    }
-  }
-  return (
-    '<?xml version="1.0" encoding="UTF-8"?>\n' +
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    urls.map((u) => `  <url><loc>${esc(u)}</loc></url>`).join('\n') +
-    '\n</urlset>\n'
-  );
-}
-
-function readConfig(dir) {
+export function readConfig(dir) {
   const js = fs.readFileSync(path.join(dir, 'config.js'), 'utf8');
   const url = js.match(/supabaseUrl:\s*'([^']+)'/)?.[1];
   const key = js.match(/supabaseAnonKey:\s*'([^']+)'/)?.[1];
   return { url, key };
 }
 
-async function fetchEvents(url, key) {
+export async function fetchEvents(url, key) {
   const res = await fetch(`${url}/rest/v1/rpc/public_event_pages`, {
     method: 'POST',
     headers: { apikey: key, authorization: `Bearer ${key}`, 'content-type': 'application/json' },
@@ -225,13 +364,23 @@ async function main() {
   }
   const eDir = path.join(dir, 'e');
   const template = fs.readFileSync(path.join(eDir, 'index.html'), 'utf8');
+  const now = Date.now();
+  // Where each event is in the What's On guide, for its breadcrumbs and
+  // "More to do nearby". Without the map the pages simply go without.
+  let places = { at: () => null };
+  try {
+    const areas = JSON.parse(fs.readFileSync(path.join(dir, 'whats-on', 'areas.json'), 'utf8'));
+    places = guidePlaces(events, areas, now);
+  } catch (e) {
+    console.log(`event pages: no What's On map (${e.message}); pages go without guide links.`);
+  }
   const keep = new Set();
   let written = 0;
   for (const ev of events) {
-    if (!goodSlug(ev.slug) || !ev.title || !ev.starts_at || !ev.ends_at) continue;
+    if (!ev || !goodSlug(ev.slug) || !ev.title || !ev.starts_at || !ev.ends_at) continue;
     const file = `${ev.slug}.html`;
     keep.add(file);
-    const html = pageFor(template, ev, url);
+    const html = pageFor(template, ev, url, { place: places.at(ev), now });
     const full = path.join(eDir, file);
     if (!fs.existsSync(full) || fs.readFileSync(full, 'utf8') !== html) {
       fs.writeFileSync(full, html);
@@ -246,7 +395,6 @@ async function main() {
       removed++;
     }
   }
-  fs.writeFileSync(path.join(dir, 'sitemap.xml'), sitemap(events));
   console.log(`event pages: ${keep.size} pages (${written} written, ${removed} removed).`);
 }
 

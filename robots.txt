@@ -5,5 +5,9 @@ Disallow: /invite/
 Disallow: /g/
 Disallow: /demo/
 Disallow: /app/
+# Public pages: events (/e/), venues and organisers (/v/), the What's On guide.
+Allow: /e/
+Allow: /v/
+Allow: /whats-on/
 
 Sitemap: https://daylicalendar.co.uk/sitemap.xml

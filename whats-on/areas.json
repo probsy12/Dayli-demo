@@ -1,0 +1,113 @@
+{
+  "regions": [
+    {
+      "slug": "london",
+      "name": "London",
+      "lat": 51.5074,
+      "lon": -0.1278,
+      "radius_km": 30,
+      "areas": [
+        { "slug": "walthamstow", "name": "Walthamstow", "lat": 51.587, "lon": -0.02, "radius_km": 2.6 },
+        { "slug": "hackney", "name": "Hackney", "lat": 51.547, "lon": -0.055, "radius_km": 2 },
+        { "slug": "dalston", "name": "Dalston and Stoke Newington", "short": "Dalston", "lat": 51.553, "lon": -0.075, "radius_km": 1.4 },
+        { "slug": "bethnal-green", "name": "Bethnal Green and Shoreditch", "short": "Bethnal Green", "lat": 51.5285, "lon": -0.065, "radius_km": 1.5 },
+        { "slug": "stratford", "name": "Stratford and the Olympic Park", "short": "Stratford", "lat": 51.545, "lon": -0.017, "radius_km": 1.2 },
+        { "slug": "leytonstone", "name": "Leyton and Leytonstone", "short": "Leytonstone", "lat": 51.564, "lon": 0.004, "radius_km": 2 },
+        { "slug": "forest-gate", "name": "Forest Gate", "lat": 51.551, "lon": 0.021, "radius_km": 1.3 },
+        { "slug": "tottenham", "name": "Tottenham", "lat": 51.592, "lon": -0.072, "radius_km": 2 },
+        { "slug": "wanstead", "name": "Wanstead and South Woodford", "short": "Wanstead", "lat": 51.588, "lon": 0.026, "radius_km": 1.6 },
+        { "slug": "ilford", "name": "Ilford", "lat": 51.565, "lon": 0.071, "radius_km": 1.5 },
+        { "slug": "islington", "name": "Islington", "lat": 51.536, "lon": -0.103, "radius_km": 1.2 },
+        { "slug": "central", "name": "Central London", "short": "Central", "lat": 51.507, "lon": -0.11, "radius_km": 2.5 }
+      ]
+    },
+    {
+      "slug": "north-east",
+      "name": "North East",
+      "in": "the North East",
+      "lat": 54.95,
+      "lon": -1.8,
+      "radius_km": 75,
+      "areas": [
+        { "slug": "newcastle", "name": "Newcastle", "lat": 54.985, "lon": -1.615, "radius_km": 5 },
+        { "slug": "gateshead", "name": "Gateshead", "lat": 54.957, "lon": -1.6, "radius_km": 1.4 },
+        { "slug": "tynemouth", "name": "Tynemouth, North Shields and Whitley Bay", "short": "Tynemouth", "lat": 55.027, "lon": -1.44, "radius_km": 3 },
+        { "slug": "sunderland", "name": "Sunderland", "lat": 54.905, "lon": -1.38, "radius_km": 5 },
+        { "slug": "durham", "name": "Durham", "lat": 54.776, "lon": -1.58, "radius_km": 3 },
+        { "slug": "hexham", "name": "Hexham", "lat": 54.971, "lon": -2.102, "radius_km": 3 },
+        { "slug": "wylam", "name": "Wylam", "lat": 54.977, "lon": -1.816, "radius_km": 2 },
+        { "slug": "darlington", "name": "Darlington", "lat": 54.526, "lon": -1.555, "radius_km": 4 },
+        { "slug": "hartlepool", "name": "Hartlepool", "lat": 54.685, "lon": -1.209, "radius_km": 4 },
+        { "slug": "chester-le-street", "name": "Chester-le-Street", "lat": 54.856, "lon": -1.574, "radius_km": 2.5 },
+        { "slug": "alnwick", "name": "Alnwick", "lat": 55.412, "lon": -1.706, "radius_km": 4 },
+        { "slug": "morpeth", "name": "Morpeth", "lat": 55.168, "lon": -1.69, "radius_km": 3 }
+      ]
+    },
+    {
+      "slug": "north-west",
+      "name": "North West",
+      "in": "the North West",
+      "lat": 53.6,
+      "lon": -2.6,
+      "radius_km": 65,
+      "areas": [
+        { "slug": "manchester", "name": "Manchester and Salford", "short": "Manchester", "lat": 53.481, "lon": -2.24, "radius_km": 6 },
+        { "slug": "liverpool", "name": "Liverpool", "lat": 53.402, "lon": -2.98, "radius_km": 3.5 },
+        { "slug": "wirral", "name": "Birkenhead and Wirral", "short": "Wirral", "lat": 53.378, "lon": -3.035, "radius_km": 3 },
+        { "slug": "chester", "name": "Chester", "lat": 53.191, "lon": -2.895, "radius_km": 3 },
+        { "slug": "lancaster", "name": "Lancaster and Morecambe", "short": "Lancaster", "lat": 54.055, "lon": -2.83, "radius_km": 5 },
+        { "slug": "preston", "name": "Preston", "lat": 53.755, "lon": -2.69, "radius_km": 8 },
+        { "slug": "blackpool", "name": "Blackpool", "lat": 53.817, "lon": -3.053, "radius_km": 4 },
+        { "slug": "stockport", "name": "Stockport", "lat": 53.411, "lon": -2.157, "radius_km": 3 }
+      ]
+    },
+    {
+      "slug": "midlands",
+      "name": "Midlands",
+      "in": "the Midlands",
+      "lat": 52.65,
+      "lon": -1.7,
+      "radius_km": 80,
+      "areas": [
+        { "slug": "nottingham", "name": "Nottingham", "lat": 52.955, "lon": -1.14, "radius_km": 6 },
+        { "slug": "leicester", "name": "Leicester", "lat": 52.62, "lon": -1.14, "radius_km": 6 },
+        { "slug": "derby", "name": "Derby", "lat": 52.915, "lon": -1.475, "radius_km": 6 },
+        { "slug": "coventry", "name": "Coventry", "lat": 52.415, "lon": -1.51, "radius_km": 9 },
+        { "slug": "birmingham", "name": "Birmingham", "lat": 52.48, "lon": -1.9, "radius_km": 7 },
+        { "slug": "worcester", "name": "Worcester", "lat": 52.193, "lon": -2.221, "radius_km": 4 },
+        { "slug": "stoke-on-trent", "name": "Stoke-on-Trent", "lat": 53.02, "lon": -2.177, "radius_km": 6 }
+      ]
+    },
+    {
+      "slug": "south-west",
+      "name": "South West",
+      "in": "the South West",
+      "lat": 50.9,
+      "lon": -3.8,
+      "radius_km": 175,
+      "areas": [
+        { "slug": "bristol", "name": "Bristol", "lat": 51.458, "lon": -2.597, "radius_km": 6 },
+        { "slug": "bath", "name": "Bath", "lat": 51.383, "lon": -2.36, "radius_km": 4 },
+        { "slug": "exeter", "name": "Exeter", "lat": 50.722, "lon": -3.53, "radius_km": 4 },
+        { "slug": "plymouth", "name": "Plymouth", "lat": 50.37, "lon": -4.15, "radius_km": 5 },
+        { "slug": "cheltenham", "name": "Cheltenham", "lat": 51.9, "lon": -2.08, "radius_km": 5 },
+        { "slug": "gloucester", "name": "Gloucester", "lat": 51.858, "lon": -2.245, "radius_km": 5 },
+        { "slug": "torquay", "name": "Torquay", "lat": 50.465, "lon": -3.54, "radius_km": 5 },
+        { "slug": "truro", "name": "Truro", "lat": 50.263, "lon": -5.06, "radius_km": 6 },
+        { "slug": "falmouth", "name": "Falmouth", "lat": 50.155, "lon": -5.07, "radius_km": 4 },
+        { "slug": "taunton", "name": "Taunton", "lat": 51.015, "lon": -3.1, "radius_km": 4 }
+      ]
+    },
+    {
+      "slug": "cambridge",
+      "name": "Cambridge",
+      "lat": 52.28,
+      "lon": 0.18,
+      "radius_km": 30,
+      "areas": [
+        { "slug": "city", "name": "Cambridge city", "short": "Cambridge", "lat": 52.202, "lon": 0.125, "radius_km": 5 },
+        { "slug": "ely", "name": "Ely", "lat": 52.4, "lon": 0.266, "radius_km": 4 }
+      ]
+    }
+  ]
+}
