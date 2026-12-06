@@ -32,7 +32,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      SITE_DATA_DIR: ${{ runner.temp }}/site-data
+      # One download shared by the three builders (runner.temp isn't
+      # available at this level, so a fixed folder).
+      SITE_DATA_DIR: /tmp/site-data
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
