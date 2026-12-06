@@ -38,6 +38,9 @@ import {
   ldScript,
   origin,
   placeCrumbs,
+  readAreas,
+  regionFor,
+  areasFor,
   storageUrl,
   webUrl,
 } from './shared.mjs';
@@ -494,17 +497,137 @@ async function loadEvents(url, key) {
   return data;
 }
 
+/** The pages a one-page build is asked for: "a,b c" → ['a', 'b', 'c'], good addresses only, at most 20. */
+export function parseSlugs(text) {
+  const slugs = String(text ?? '')
+    .split(/[\s,]+/)
+    .filter((s) => goodSlug(s));
+  return [...new Set(slugs)].slice(0, 20);
+}
+
+/** Just these events (public_event_pages_for()), for a one-page build. */
+export async function fetchEventsFor(url, key, slugs) {
+  const res = await fetch(`${url}/rest/v1/rpc/public_event_pages_for`, {
+    method: 'POST',
+    headers: { apikey: key, authorization: `Bearer ${key}`, 'content-type': 'application/json' },
+    body: JSON.stringify({ p_slugs: slugs }),
+    signal: AbortSignal.timeout(30_000),
+  });
+  if (!res.ok) throw new Error(`public_event_pages_for: HTTP ${res.status}`);
+  const data = await res.json();
+  if (!Array.isArray(data)) throw new Error('public_event_pages_for: not a list');
+  return data;
+}
+
+/**
+ * guidePlaces() without the events: where a point is in the What's On guide,
+ * judged by which guide pages the site already has (whats-on/<region>/ and
+ * whats-on/<region>/<area>/, built by whats-on.mjs on the daily run). The
+ * one-page build uses it, so a new event's page links to the same guide
+ * pages the daily build would give it.
+ */
+export function placesOnDisk(dir, config) {
+  const cfg = readAreas(config);
+  const has = (...parts) => fs.existsSync(path.join(dir, 'whats-on', ...parts, 'index.html'));
+  const plain = (c) => ({
+    slug: c.slug,
+    name: c.name,
+    ...(c.in ? { in: c.in } : {}),
+    ...(c.short ? { short: c.short } : {}),
+  });
+  return {
+    at(point) {
+      const region = regionFor(point, cfg);
+      if (!region || !has(region.slug)) return null;
+      const area = areasFor(point, region).find((a) => has(region.slug, a.slug));
+      return { region: plain(region), area: area ? plain(area) : null };
+    },
+  };
+}
+
+/**
+ * The one-page build: when an organiser publishes, edits, cancels or removes
+ * an event, Dayli asks for just its page (event-pages.yml, slugs input).
+ * events is what public_event_pages_for() gave for slugs; a slug it left out
+ * is no longer public, so its page goes. Dayli's guide listings are left to
+ * the full build, which draws them with their venue box. Nothing else in e/
+ * is touched. opts: { now, places } (places: placesOnDisk()).
+ */
+export function buildOnly(eDir, template, events, slugs, supabaseUrl, opts = {}) {
+  const { now = Date.now(), places = { at: () => null } } = opts;
+  const bySlug = new Map(events.filter((ev) => ev && goodSlug(ev.slug)).map((ev) => [ev.slug, ev]));
+  const out = { written: 0, removed: 0, same: 0, left: 0 };
+  for (const slug of slugs) {
+    if (!goodSlug(slug)) continue;
+    const full = path.join(eDir, `${slug}.html`);
+    const ev = bySlug.get(slug);
+    if (!ev || !ev.title || !ev.starts_at || !ev.ends_at) {
+      if (fs.existsSync(full)) {
+        fs.rmSync(full);
+        out.removed++;
+      }
+      continue;
+    }
+    if (ev.organiser_guide) {
+      out.left++;
+      continue;
+    }
+    const html = pageFor(template, ev, supabaseUrl, { place: places.at(ev), now, venue: null });
+    if (fs.existsSync(full) && fs.readFileSync(full, 'utf8') === html) {
+      out.same++;
+      continue;
+    }
+    fs.writeFileSync(full, html);
+    out.written++;
+  }
+  return out;
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const dir = args[0];
   if (!dir) {
-    console.error('Usage: node scripts/site/event-pages.mjs <site-dir> [--data events.json]');
+    console.error(
+      'Usage: node scripts/site/event-pages.mjs <site-dir> [--data events.json] [--only slug,slug]',
+    );
     process.exit(2);
   }
   const dataAt = args.indexOf('--data');
+  const onlyAt = args.indexOf('--only');
   const { url, key } = readConfig(dir);
   if (!url || !key) {
     console.log('event pages: config.js has no Supabase project; skipped.');
+    return;
+  }
+  if (onlyAt > -1) {
+    const slugs = parseSlugs(args[onlyAt + 1]);
+    if (!slugs.length) {
+      console.log('event pages: no event addresses given; nothing changed.');
+      return;
+    }
+    let found;
+    try {
+      found =
+        dataAt > -1
+          ? JSON.parse(fs.readFileSync(args[dataAt + 1], 'utf8'))
+          : await fetchEventsFor(url, key, slugs);
+    } catch (e) {
+      console.log(`event pages: couldn't get ${slugs.join(', ')} (${e.message}); nothing changed.`);
+      return;
+    }
+    const eDir = path.join(dir, 'e');
+    const template = fs.readFileSync(path.join(eDir, 'index.html'), 'utf8');
+    let places = { at: () => null };
+    try {
+      const areas = JSON.parse(fs.readFileSync(path.join(dir, 'whats-on', 'areas.json'), 'utf8'));
+      places = placesOnDisk(dir, areas);
+    } catch (e) {
+      console.log(`event pages: no What's On map (${e.message}); pages go without guide links.`);
+    }
+    const r = buildOnly(eDir, template, found, slugs, url, { places });
+    console.log(
+      `event pages: ${slugs.join(', ')} (${r.written} written, ${r.removed} removed, ${r.same} unchanged${r.left ? `, ${r.left} left to the daily build as Dayli guide listings` : ''}).`,
+    );
     return;
   }
   let events;

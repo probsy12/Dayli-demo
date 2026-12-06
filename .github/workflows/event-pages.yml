@@ -11,6 +11,10 @@ name: Event pages
 # daily run is for the calendar moving on (today, this weekend, past events
 # off). It used to run every 30 minutes, which downloaded every event 144
 # times a day. The three scripts share one download per run (SITE_DATA_DIR).
+# When an organiser publishes, edits, cancels or removes an event, Dayli's
+# site-rebuild function starts this with the event's address in "slugs", and
+# only that page is built (event-pages.mjs --only): it reads just that event,
+# and is live a minute or two later.
 # Needs no secrets: it reads with the site's public key. Each script changes
 # nothing when it can't fetch its data.
 on:
@@ -19,13 +23,21 @@ on:
   repository_dispatch:
     types: [rebuild]
   workflow_dispatch:
+    inputs:
+      slugs:
+        description: Build only these event pages (addresses, comma-separated). Empty rebuilds everything.
+        type: string
+        required: false
+        default: ''
 
 permissions:
   contents: write
 
+# Full rebuilds take turns. A page's own build gives way to a newer one for
+# the same page (an organiser saving twice), which reads the latest anyway.
 concurrency:
-  group: event-pages
-  cancel-in-progress: false
+  group: ${{ inputs.slugs && format('event-page-{0}', inputs.slugs) || 'event-pages' }}
+  cancel-in-progress: ${{ inputs.slugs != '' }}
 
 jobs:
   pages:
@@ -41,21 +53,46 @@ jobs:
         with:
           node-version: 22
       - name: Build the event pages
-        run: node .github/event-pages.mjs .
+        env:
+          SLUGS: ${{ inputs.slugs }}
+        run: |
+          if [ -n "$SLUGS" ]; then
+            node .github/event-pages.mjs . --only "$SLUGS"
+          else
+            node .github/event-pages.mjs .
+          fi
       # The next two must not stop the event pages going out if they fail.
+      # A one-page build leaves them to the daily run.
       - name: Build the venue pages
+        if: ${{ !inputs.slugs }}
         continue-on-error: true
         run: node .github/pages.mjs .
       - name: Build the What's On guide and the sitemap
+        if: ${{ !inputs.slugs }}
         continue-on-error: true
         run: node .github/whats-on.mjs .
       - name: Publish
+        env:
+          SLUGS: ${{ inputs.slugs }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A e v whats-on sitemap.xml
           if git diff --cached --quiet; then echo "No changes."; exit 0; fi
-          git commit -q -m "Event pages $(date -u +%Y-%m-%dT%H:%MZ)"
-          # A site publish may have landed meanwhile; it carries fresh event
-          # pages of its own, and the next run catches up either way.
-          git push || echo "The site moved on meanwhile; the next run catches up."
+          if [ -n "$SLUGS" ]; then
+            git commit -q -m "Event page: $SLUGS"
+          else
+            git commit -q -m "Event pages $(date -u +%Y-%m-%dT%H:%MZ)"
+          fi
+          # Another build or a site publish may have landed meanwhile: go on
+          # top of it. If both changed the same page, theirs is as fresh, and
+          # the next run catches up either way.
+          for i in 1 2 3; do
+            if git push -q; then echo "Published."; exit 0; fi
+            if ! git pull -q --rebase origin main; then
+              git rebase --abort || true
+              echo "The site moved on meanwhile; the next run catches up."
+              exit 0
+            fi
+          done
+          echo "The site moved on meanwhile; the next run catches up."
