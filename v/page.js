@@ -567,7 +567,15 @@
       '<p><a href="/whats-on/">What’s on near you</a> · <a href="/">Get the Dayli app</a></p>' +
       '<p>daylicalendar.co.uk/v/' +
       esc(page.slug) +
-      '</p><p>Something wrong on this page? <a href="/support.html#contact">Tell us</a></p></footer>';
+      '</p><p>Something wrong on this page? <a href="/support.html#contact">Tell us</a>' +
+      // An unclaimed venue: the venue can take it over from here (Dayli HQ
+      // turns the page into its claim link).
+      (page.claimed
+        ? ''
+        : ' · Is this your venue? <a href="https://daylihq.co.uk/app/#/claim-page/' +
+          esc(page.slug) +
+          '" rel="nofollow">Claim it</a>') +
+      '</p></footer>';
     h += '</div>';
     return h;
   }
