@@ -25,7 +25,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-import { fetchEvents, readConfig } from './event-pages.mjs';
+import { fetchEvents, readConfig, sharedFetch } from './event-pages.mjs';
 import {
   SITE,
   breadcrumbLd,
@@ -329,16 +329,19 @@ export function eventsFromPages(pages) {
 }
 
 export async function fetchPages(url, key) {
-  const res = await fetch(`${url}/rest/v1/rpc/pages_public`, {
-    method: 'POST',
-    headers: { apikey: key, authorization: `Bearer ${key}`, 'content-type': 'application/json' },
-    body: '{}',
-    signal: AbortSignal.timeout(30_000),
+  // Shared with the event pages' copy within one run (SITE_DATA_DIR).
+  return sharedFetch('pages', async () => {
+    const res = await fetch(`${url}/rest/v1/rpc/pages_public`, {
+      method: 'POST',
+      headers: { apikey: key, authorization: `Bearer ${key}`, 'content-type': 'application/json' },
+      body: '{}',
+      signal: AbortSignal.timeout(30_000),
+    });
+    if (!res.ok) throw new Error(`pages_public: HTTP ${res.status}`);
+    const data = await res.json();
+    if (!Array.isArray(data)) throw new Error('pages_public: not a list');
+    return data;
   });
-  if (!res.ok) throw new Error(`pages_public: HTTP ${res.status}`);
-  const data = await res.json();
-  if (!Array.isArray(data)) throw new Error('pages_public: not a list');
-  return data;
 }
 
 async function main() {

@@ -163,9 +163,15 @@ export function readAreas(config) {
   };
 }
 
-/** An event the What's On guide lists: published, still to finish, with a safe address. */
+/**
+ * An event the What's On guide lists: one of Dayli's guide listings (events
+ * not otherwise on Dayli), published, still to finish, with a safe address.
+ * An organiser's own events, and a venue's once it takes its page over, are
+ * on their own page instead.
+ */
 export function onGuide(ev, now = Date.now()) {
   if (!ev || ev.status !== 'published' || !goodSlug(ev.slug) || !ev.title) return false;
+  if (ev.organiser_guide !== true) return false;
   const s = Date.parse(ev.starts_at);
   const e = Date.parse(ev.ends_at);
   return Number.isFinite(s) && Number.isFinite(e) && e > now;

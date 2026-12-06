@@ -443,8 +443,29 @@ export function readConfig(dir) {
   return { url, key };
 }
 
+/**
+ * One download per run. The website job runs three builders (event pages,
+ * venue pages, What's On) that need the same data; with SITE_DATA_DIR set,
+ * the first one to fetch saves it there and the others read that copy, so
+ * Supabase is asked once instead of three times.
+ */
+export async function sharedFetch(name, load) {
+  const dir = process.env.SITE_DATA_DIR;
+  const file = dir ? path.join(dir, `${name}.json`) : null;
+  if (file && fs.existsSync(file)) return JSON.parse(fs.readFileSync(file, 'utf8'));
+  const data = await load();
+  if (file) {
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(file, JSON.stringify(data));
+  }
+  return data;
+}
+
 /** Every venue's and organiser's page (pages_public()). */
 async function fetchPagesFor(url, key) {
+  return sharedFetch('pages', () => loadPages(url, key));
+}
+async function loadPages(url, key) {
   const res = await fetch(`${url}/rest/v1/rpc/pages_public`, {
     method: 'POST',
     headers: { apikey: key, authorization: `Bearer ${key}`, 'content-type': 'application/json' },
@@ -458,6 +479,9 @@ async function fetchPagesFor(url, key) {
 }
 
 export async function fetchEvents(url, key) {
+  return sharedFetch('events', () => loadEvents(url, key));
+}
+async function loadEvents(url, key) {
   const res = await fetch(`${url}/rest/v1/rpc/public_event_pages`, {
     method: 'POST',
     headers: { apikey: key, authorization: `Bearer ${key}`, 'content-type': 'application/json' },
