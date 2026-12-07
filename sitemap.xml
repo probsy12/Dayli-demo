@@ -121,7 +121,7 @@
   <url><loc>https://daylicalendar.co.uk/v/croft-park-blyth-spartans-afc</loc><lastmod>2026-12-06T18:29:57+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/culture-house-sunderland</loc><lastmod>2026-12-05T16:46:36+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/cunard-building</loc><lastmod>2026-12-05T16:47:16+00:00</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/v/dayli-test-venue-2</loc><lastmod>2026-12-07T20:40:41+00:00</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/v/dayli-test-bar</loc><lastmod>2026-12-07T21:35:12+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/derby-market-hall</loc><lastmod>2026-12-05T16:47:27+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/derby-museum-and-art-gallery</loc><lastmod>2026-12-05T16:47:26+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/derby-theatre</loc><lastmod>2026-12-06T20:13:41+00:00</lastmod></url>
@@ -435,12 +435,7 @@
   <url><loc>https://daylicalendar.co.uk/v/ye-olde-rose-and-crown-theatre-pub</loc><lastmod>2026-12-05T16:47:04+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/young-v-and-a</loc><lastmod>2026-12-05T16:46:56+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-london-nel-f-walthamstow-chess-club-20261207</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-north-east-ne-s1-gosforth-civic-theatre-a-christmas-carol-dec-7-20261207</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-north-east-ne-t-cluny-bold-big-band-christmas-dec-7-20261207</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-north-west-a-little-night-music-royal-exchange-manchester-20261207</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-north-west-head-of-steam-liverpool-quiz-20261207</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-north-west-joshua-brooks-monday-quiz-20261207</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-south-west-robin-hood-free-monday-comedy-bristol-20261207</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-cambridge-cambridge-folk-club-round-the-room-golden-hind-cambridge-20261207</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-cambridge-cambridge-tap-monday-quiz-20261207</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-london-nel-s2-pembury-tavern-monday-quiz-20261207</loc></url>
@@ -2060,7 +2055,6 @@
   <url><loc>https://daylicalendar.co.uk/e/wo-midlands-derby-market-hall-karaoke-night-derby-20270122</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-north-east-arts-centre-washington-wizard-of-oz-panto-20270122</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-midlands-malt-cross-live-dj-social-20270122</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/dayli-test-venue-band-night-2</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-cambridge-ely-farmers-market-20270123</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-north-east-arts-centre-washington-wizard-of-oz-panto-20270123</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-north-east-spennymoor-town-home-matches-20270123</loc></url>
@@ -2077,6 +2071,7 @@
   <url><loc>https://daylicalendar.co.uk/e/wo-south-west-cheltenham-farmers-market-promenade-20270129</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-midlands-derby-market-hall-open-mic-night-derby-20270129</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-north-east-arts-centre-washington-wizard-of-oz-panto-20270129</loc></url>
+  <url><loc>https://daylicalendar.co.uk/e/dayli-test-bar-quiz</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-london-indie-bingo-leyton-star-20270129</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-midlands-mickleover-library-repair-cafe-derby-20270130</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-north-east-arts-centre-washington-wizard-of-oz-panto-20270130</loc></url>
@@ -2099,12 +2094,12 @@
   <url><loc>https://daylicalendar.co.uk/e/wo-south-west-truro-city-fc-home-matches-20270206</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-north-east-laing-music-mondays-pre-raphaelites-20270208</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-north-east-ne-f-star-and-shadow-fixit-cafe-20270210</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/dayli-test-venue-open-mic-2</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-cambridge-ely-farmers-market-20270213</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-midlands-derby-market-hall-free-live-music-derby-20270213</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-london-trad-band-sunday-birdcage-20270214</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-north-west-lancaster-gregson-the-wordarium-20270217</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-south-west-taking-the-mic-exeter-phoenix-20270217</loc></url>
+  <url><loc>https://daylicalendar.co.uk/e/dayli-test-bar-comedy</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-north-east-hexham-abbey-messy-church-january-20270221</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-london-earthly-paradise-curators-tour-20270223</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-midlands-derby-market-hall-open-mic-night-derby-20270226</loc></url>
