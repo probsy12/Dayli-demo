@@ -88,6 +88,44 @@
     a.textContent = label;
     return a;
   }
+  // Who sells the tickets, from the ticket link's address ("DICE"), or ''.
+  var SELLERS = [
+    ['dice.fm', 'DICE'],
+    ['skiddle.com', 'Skiddle'],
+    ['eventbrite.', 'Eventbrite'],
+    ['ticketmaster.', 'Ticketmaster'],
+    ['seetickets.', 'See Tickets'],
+    ['tickettailor.com', 'Ticket Tailor'],
+    ['buytickets.at', 'Ticket Tailor'],
+    ['fatsoma.com', 'Fatsoma'],
+    ['wegottickets.com', 'WeGotTickets'],
+    ['ticketweb.', 'TicketWeb'],
+    ['gigantic.com', 'Gigantic'],
+    ['ra.co', 'Resident Advisor'],
+    ['billetto.', 'Billetto'],
+    ['designmynight.com', 'DesignMyNight'],
+    ['universe.com', 'Universe'],
+    ['ents24.com', 'Ents24'],
+    ['gigsandtours.com', 'Gigs and Tours'],
+    ['axs.com', 'AXS'],
+    ['ticketsource.', 'TicketSource'],
+    ['trybooking.', 'TryBooking'],
+  ];
+  function sellerOf(url) {
+    var host = '';
+    try {
+      host = new URL(url).hostname.toLowerCase().replace(/^www\./, '');
+    } catch (e) {
+      return '';
+    }
+    for (var i = 0; i < SELLERS.length; i++) {
+      var d = SELLERS[i][0];
+      if (d.slice(-1) === '.' ? host.indexOf(d) === 0 || host.indexOf('.' + d) > -1 : host === d || host.slice(-d.length - 1) === '.' + d)
+        return SELLERS[i][1];
+    }
+    return '';
+  }
+
   function websiteHref(url) {
     return /^https?:\/\//i.test(url) ? url : 'https://' + url;
   }
@@ -270,7 +308,20 @@
           /* fire and forget */
         }
       });
-      el('tickets').textContent = ev.is_free ? 'Book a place' : 'Get tickets';
+      el('tickets').textContent = (ev.is_free ? 'Book a place' : 'Get tickets') + ' \u2197';
+      // Say before the tap that this leaves Dayli for someone else's site.
+      var seller = sellerOf(ev.ticket_url);
+      var who = ev.venue_name || 'the organiser';
+      var note = el('getbar-note');
+      if (note) {
+        note.textContent =
+          (ev.is_free ? 'Places are booked' : 'Tickets are sold') +
+          (seller ? ' by ' + who + ' on ' + seller : ' on ' + who + '\u2019s own website') +
+          '. You\u2019ll leave Dayli to ' +
+          (ev.is_free ? 'book.' : 'buy them.');
+        note.hidden = false;
+      }
+      el('tickets').setAttribute('aria-label', (ev.is_free ? 'Book a place' : 'Get tickets') + (seller ? ' on ' + seller : '') + ', opens another website');
       if (window.dayliShowBar) window.dayliShowBar(fmtPrice(ev).replace(/\.00$/, ''));
     }
     var add = el('add');

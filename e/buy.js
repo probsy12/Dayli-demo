@@ -427,6 +427,7 @@
       var btn = old.cloneNode(true);
       btn.removeAttribute('target');
       btn.removeAttribute('rel');
+      btn.removeAttribute('aria-label');
       btn.setAttribute('href', '#buy');
       btn.setAttribute('aria-haspopup', 'dialog');
       btn.textContent = 'Get tickets';
@@ -436,6 +437,9 @@
       });
       old.parentNode.replaceChild(btn, old);
     }
+    // Sold on Dayli: no "you'll leave Dayli" line.
+    var note = document.getElementById('getbar-note');
+    if (note) note.hidden = true;
     window.dayliShowBar(barPrice(types, currency));
     void toast;
   }

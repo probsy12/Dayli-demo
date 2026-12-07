@@ -433,7 +433,6 @@
         next.cover_image_path && next.cover_image_path !== heroPath(page)
           ? storageUrl(base, thumbPath(next.cover_image_path))
           : null;
-      var tickets = next.ticketing === 'dayli' || next.ticketing === 'external';
       h +=
         '<section class="next" data-ends="' + esc(new Date(next.ends_at).toISOString()) + '">';
       if (nextImg) {
@@ -470,7 +469,7 @@
         '</div><a class="btn primary" href="/e/' +
         esc(next.slug) +
         '">' +
-        (tickets ? 'Get tickets' : 'Details') +
+        'See event' +
         '</a></div></section>';
     } else {
       h += '<p class="empty">Nothing coming up right now.</p>';
