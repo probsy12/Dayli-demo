@@ -546,3 +546,29 @@ footer p {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* A link from a guide page to a page for a date, such as New Year's Eve. */
+.occasion {
+  margin: 0 0 16px;
+}
+.occasion a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--ink);
+  color: var(--surface);
+  text-decoration: none;
+}
+.occasion strong {
+  font: 700 20px/1.15 Georgia, 'Times New Roman', serif;
+}
+.occasion span {
+  font-size: 14px;
+  opacity: 0.85;
+}
+a.btn {
+  text-decoration: none;
+}

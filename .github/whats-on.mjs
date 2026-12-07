@@ -4,6 +4,8 @@
 //   /whats-on/                    pick your region
 //   /whats-on/<region>/           the weekend guide for a region ("London")
 //   /whats-on/<region>/<area>/    the same for one part of it ("Hackney")
+//   /whats-on/new-years-eve/      New Year's Eve across every region
+//   /whats-on/<region>/new-years-eve/   the same for one region, once it has any
 //
 // Every page is plain HTML with the events already in it, so Google reads it
 // as it is: a pick of the weekend, shelves (free, live music, with the kids…),
@@ -402,7 +404,7 @@ function shelfHtml(shelf, ctx) {
   );
 }
 
-function leadHtml(it, ctx) {
+function leadHtml(it, ctx, label = 'Pick of the weekend') {
   const { ev } = it;
   const firstPara = String(ev.description ?? '').split(/\n\s*\n/)[0];
   const line = [cardWhen(it, ctx.now, ctx.R), ev.venue_name, ctx.R.priceShort(ev)]
@@ -411,7 +413,7 @@ function leadHtml(it, ctx) {
   return (
     `<a class="lead" href="/e/${esc(ev.slug)}" style="background:${category(ev).colour}">` +
     `<span class="lt">${esc(initial(ev.title))}</span>${picture(ev, ctx.supabaseUrl, ctx.R, true)}` +
-    `<span class="in"><span class="k">Pick of the weekend</span><span class="t">${esc(ev.title)}</span>` +
+    `<span class="in"><span class="k">${esc(label)}</span><span class="t">${esc(ev.title)}</span>` +
     `<span class="why">${esc(line)}</span>` +
     (firstPara ? `<span class="why more">${esc(clip(firstPara, 130))}</span>` : '') +
     '</span></a>'
@@ -480,6 +482,29 @@ function untilWhen(it, ctx) {
     : `<small>until</small> ${esc(lastDay.replace(/^\S+ /, ''))}`;
 }
 
+/** One row of a list: time, name, where, price. On a region's page, which part of it too. */
+function rowHtml(it, ctx, scope) {
+  const { ev } = it;
+  const time =
+    it.s <= ctx.now ? untilWhen(it, ctx) : esc(ctx.R.timeShort(ev.starts_at, ev.timezone));
+  // On a region's page, which part of it: "Vortex Jazz Club · Dalston".
+  const home = scope.area ? null : it.areas[0];
+  const part = home ? (home.short ?? home.name) : null;
+  const said =
+    part &&
+    String(ev.venue_name ?? '')
+      .toLowerCase()
+      .includes(part.toLowerCase());
+  const place = [ev.venue_name, said ? null : part].filter(Boolean).join(' · ');
+  return (
+    `<a class="r" href="/e/${esc(ev.slug)}" data-s="${Math.floor(it.s / 1000)}" data-e="${Math.floor(it.e / 1000)}" data-cat="${catKey(ev)}"${isFree(ev) ? ' data-free="1"' : ''}>` +
+    `<span class="tm">${time}</span><span class="w"><span class="t">${esc(ev.title)}</span>` +
+    (place ? `<span class="m">${esc(place)}</span>` : '') +
+    (ev.ticketing === 'dayli' ? '<span class="tag green">Tickets on Dayli</span>' : '') +
+    `</span><span class="p">${esc(ctx.R.priceShort(ev))}</span></a>`
+  );
+}
+
 /** Everything for the next 60 days, by day, with the chips filter.js works. */
 function listHtml(items, win, ctx, scope) {
   const until = ctx.now + LIST_DAYS * DAY;
@@ -502,27 +527,7 @@ function listHtml(items, win, ctx, scope) {
       )
       .join('');
   const sections = [...days].map(([day, list]) => {
-    const body = list.map((it) => {
-      const { ev } = it;
-      const time =
-        it.s <= ctx.now ? untilWhen(it, ctx) : esc(ctx.R.timeShort(ev.starts_at, ev.timezone));
-      // On a region's page, which part of it: "Vortex Jazz Club · Dalston".
-      const home = scope.area ? null : it.areas[0];
-      const part = home ? (home.short ?? home.name) : null;
-      const said =
-        part &&
-        String(ev.venue_name ?? '')
-          .toLowerCase()
-          .includes(part.toLowerCase());
-      const place = [ev.venue_name, said ? null : part].filter(Boolean).join(' · ');
-      return (
-        `<a class="r" href="/e/${esc(ev.slug)}" data-s="${Math.floor(it.s / 1000)}" data-e="${Math.floor(it.e / 1000)}" data-cat="${catKey(ev)}"${isFree(ev) ? ' data-free="1"' : ''}>` +
-        `<span class="tm">${time}</span><span class="w"><span class="t">${esc(ev.title)}</span>` +
-        (place ? `<span class="m">${esc(place)}</span>` : '') +
-        (ev.ticketing === 'dayli' ? '<span class="tag green">Tickets on Dayli</span>' : '') +
-        `</span><span class="p">${esc(ctx.R.priceShort(ev))}</span></a>`
-      );
-    });
+    const body = list.map((it) => rowHtml(it, ctx, scope));
     return `<section class="day" data-day="${day}"><h3>${esc(dayHeading(day))}</h3>${body.join('')}</section>`;
   });
   return (
@@ -671,6 +676,7 @@ export function listingPage(scope, ctx) {
     // The heading says what the page is, in the words people search with.
     `<h1>What’s on in ${esc(place.in ?? place.short ?? place.name)} this weekend</h1>` +
     `<p class="m">Your weekend, sorted · ${esc(range)} · ${plural(weekend.length, 'event')} checked by Dayli</p></header>` +
+    occasionHtml(scope.nye, region) +
     (pick ? leadHtml(pick, ctx) : '') +
     (items.length ? '' : '<p class="empty">Nothing coming up here right now.</p>') +
     shelves.map((s) => shelfHtml(s, ctx)).join('') +
@@ -711,6 +717,7 @@ export function listingPage(scope, ctx) {
 
 /** /whats-on/: pick your region. regions: [{ region, total, weekend, areaStats }] */
 export function indexPage(regions, ctx) {
+  // ctx.nye: { year, count } for New Year's Eve across every region, if any.
   const win = weekendWindow(ctx.now);
   const url = `${SITE}/whats-on/`;
   const title = "What's on near you this weekend";
@@ -737,6 +744,7 @@ export function indexPage(regions, ctx) {
   const body =
     `<header class="mast"><p class="k">The Dayli guide</p><h1>What’s on near you</h1>` +
     `<p class="m">${esc(weekendLabel(win, ctx.now))} · pick your region</p></header>` +
+    occasionHtml(ctx.nye, null) +
     (cards.length
       ? `<div class="regions">${cards.join('')}</div>`
       : '<p class="empty">Nothing listed just now. Check back soon.</p>');
@@ -786,8 +794,11 @@ export function build(events, config, opts = {}) {
   const cfg = readAreas(config);
   const items = prepare(events, cfg, now);
   const win = weekendWindow(now);
+  const nyeWin = nyeWindow(now);
+  const nyeAll = onNewYearsEve(items, nyeWin);
   const out = new Map();
   const regions = [];
+  const nyeRegions = [];
   for (const region of cfg.regions) {
     const mine = items.filter((it) => it.region === region);
     if (!mine.length) continue;
@@ -808,20 +819,227 @@ export function build(events, config, opts = {}) {
       weekend: mine.filter((it) => inWindow(it, win, now)).length,
       areaStats,
     });
+    // New Year's Eve here: a page of its own, and a link to it from the guide.
+    const nyeHere = nyeAll.filter((it) => it.region === region);
+    const nye = nyeHere.length ? { year: nyeWin.year, count: nyeHere.length } : null;
+    if (nye) {
+      nyeRegions.push({ region, items: nyeHere });
+      out.set(
+        `whats-on/${region.slug}/${NYE_SLUG}/index.html`,
+        newYearsEvePage({ region, items: nyeHere, win: nyeWin }, ctx),
+      );
+    }
     out.set(
       `whats-on/${region.slug}/index.html`,
-      listingPage({ region, items: mine, areaStats }, ctx),
+      listingPage({ region, items: mine, areaStats, nye }, ctx),
     );
     for (const a of areaStats) {
       out.set(
         `whats-on/${region.slug}/${a.area.slug}/index.html`,
-        listingPage({ region, area: a.area, items: a.items, areaStats }, ctx),
+        listingPage({ region, area: a.area, items: a.items, areaStats, nye }, ctx),
       );
     }
   }
+  // The page for the whole country is always there (so its address keeps what
+  // Google knows of it from one year to the next); with too little on, noindex.
+  out.set(
+    `whats-on/${NYE_SLUG}/index.html`,
+    newYearsEvePage({ items: nyeAll, regions: nyeRegions, win: nyeWin }, ctx),
+  );
+  ctx.nye = nyeAll.length ? { year: nyeWin.year, count: nyeAll.length } : null;
   out.set('whats-on/index.html', indexPage(regions, ctx));
   return out;
 }
+
+/* --- New Year's Eve ------------------------------------------------------------ */
+
+export const NYE_SLUG = 'new-years-eve';
+
+/**
+ * The New Year's Eve the guide is for: the one still to come, or the one
+ * under way until 6am on 1 January. { year, start (31 Dec 00:00), end (1 Jan
+ * 06:00, not included), key ("2026-12-31") }, London time.
+ */
+export function nyeWindow(now = Date.now()) {
+  const year = londonParts(now - 6 * 3_600_000).y;
+  return {
+    year,
+    start: londonTime(year, 12, 31),
+    end: londonTime(year + 1, 1, 1, 6),
+    key: `${year}-12-31`,
+  };
+}
+
+/**
+ * The events for New Year's Eve: ones that start from 5pm on 31 December to
+ * the small hours after it, and ones earlier that day that say they are for
+ * it (an afternoon party, a "Noon Year's Eve" for children). A matinee that
+ * happens to fall on the 31st is not, and nor is something that started
+ * earlier and runs on (an exhibition, a month of markets).
+ */
+export function onNewYearsEve(items, win) {
+  const evening = londonTime(win.year, 12, 31, 17);
+  return items.filter(
+    (it) =>
+      it.s < win.end &&
+      (it.s >= evening ||
+        (it.s >= win.start && NYE_WORDS.test(`${it.ev.title} ${it.ev.description ?? ''}`))),
+  );
+}
+const NYE_WORDS = /new year|\bnye\b|hogmanay|noon year|countdown to (?:2|midnight)/i;
+
+/** The parts of the night, for the list on a region's page. */
+const NYE_PARTS = [
+  { title: 'In the day', until: 17 },
+  { title: 'Early evening', until: 20 },
+  { title: 'The night', until: 24 },
+];
+function nightPart(it, win) {
+  if (it.s >= londonTime(win.year + 1, 1, 1)) return 'After midnight';
+  const h = londonParts(it.s).h;
+  return NYE_PARTS.find((p) => h < p.until).title;
+}
+
+/** A link from a guide page to its New Year's Eve page. nye: { year, count } */
+function occasionHtml(nye, region) {
+  if (!nye) return '';
+  const href = region ? `/whats-on/${region.slug}/${NYE_SLUG}/` : `/whats-on/${NYE_SLUG}/`;
+  return (
+    `<p class="occasion"><a href="${esc(href)}"><strong>New Year’s Eve ${nye.year}</strong>` +
+    `<span>${plural(nye.count, 'event')}${region ? ` in ${esc(inName(region))}` : ''}, checked by Dayli</span></a></p>`
+  );
+}
+
+/**
+ * New Year's Eve: for one region (scope.region, its events by part of the
+ * night), or for every region (scope.regions, each with its first few and a
+ * link to its own page). scope: { region?, regions?, items, win }
+ */
+export function newYearsEvePage(scope, ctx) {
+  const { region, items, win } = scope;
+  const year = win.year;
+  const url = region
+    ? `${SITE}/whats-on/${region.slug}/${NYE_SLUG}/`
+    : `${SITE}/whats-on/${NYE_SLUG}/`;
+  const where = region ? inName(region) : null;
+  // The titles the Marketing team wrote for search (under 60 characters with " · Dayli").
+  const title = region
+    ? `New Year's Eve ${year} in ${where}`
+    : `New Year's Eve ${year}: what's on near you`;
+  const day = dayHeading(win.key).replace(/^(\w+) /, (_, wd) => `${FULL_DAYS[wd] ?? wd} `);
+  const nyeWindowOnly = { start: win.start, end: win.end, key: win.key };
+  const pick = pickOfWeekend(items, nyeWindowOnly, ctx.now);
+  const kinds = ctx.R.kindsOf(items).slice(0, 4);
+  const lead = pick ?? items[0];
+  const about = clip(
+    [
+      items.length
+        ? `${plural(items.length, 'event')} for New Year's Eve${where ? ` in ${where}` : ''} on ${day} ${year}` +
+          (kinds.length ? `: ${ctx.R.listWords(kinds)}` : '')
+        : `New Year's Eve ${year}${where ? ` in ${where}` : ''}: events will be listed here as they are announced`,
+      lead
+        ? `Including ${lead.ev.title}${lead.ev.venue_name ? ` at ${lead.ev.venue_name}` : ''}`
+        : null,
+      'Times, prices and tickets, checked by Dayli.',
+    ]
+      .filter(Boolean)
+      .join('. '),
+    // What Google shows of a description before it cuts it off.
+    155,
+  );
+  const kicker =
+    '<a href="/whats-on/">The Dayli guide</a> · ' +
+    (region
+      ? `<a href="/whats-on/${esc(region.slug)}/">${esc(region.name)}</a> · <span aria-current="page">New Year’s Eve</span>`
+      : '<span aria-current="page">New Year’s Eve</span>');
+  const heading = region
+    ? `New Year’s Eve in ${esc(region.in ?? region.short ?? region.name)}`
+    : 'New Year’s Eve';
+  let list = '';
+  if (region) {
+    const parts = new Map();
+    for (const it of items) {
+      const p = nightPart(it, win);
+      if (!parts.has(p)) parts.set(p, []);
+      parts.get(p).push(it);
+    }
+    list = [...parts]
+      .map(
+        ([p, rows]) =>
+          `<section class="day"><h3>${esc(p)}</h3>${rows.map((it) => rowHtml(it, ctx, { region })).join('')}</section>`,
+      )
+      .join('');
+  } else {
+    list = (scope.regions ?? [])
+      .map(
+        ({ region: r, items: rows }) =>
+          `<section class="day"><h3>${esc(r.name)}</h3>` +
+          rows
+            .slice(0, NYE_PER_REGION)
+            .map((it) => rowHtml(it, ctx, { region: r }))
+            .join('') +
+          `<p class="more-row"><a class="btn" href="/whats-on/${esc(r.slug)}/${NYE_SLUG}/">${
+            rows.length > NYE_PER_REGION
+              ? `All ${rows.length} in ${esc(inName(r))}`
+              : `New Year’s Eve in ${esc(inName(r))}`
+          }</a></p></section>`,
+      )
+      .join('');
+  }
+  const back = region
+    ? `<p class="more-row"><a href="/whats-on/${esc(region.slug)}/">Everything else on in ${esc(inName(region))}</a> · <a href="/whats-on/${NYE_SLUG}/">New Year’s Eve elsewhere</a></p>`
+    : '<p class="more-row"><a href="/whats-on/">Everything else on near you</a></p>';
+  const body =
+    `<header class="mast"><nav class="k" aria-label="Breadcrumb">${kicker}</nav>` +
+    `<h1>${heading} ${year}</h1>` +
+    `<p class="m">${esc(day)} ${year} · ${plural(items.length, 'event')} checked by Dayli</p></header>` +
+    (pick ? leadHtml(pick, ctx, 'Pick for New Year’s Eve') : '') +
+    (items.length
+      ? `<section class="all nye"><h2>${region ? 'Through the night' : 'By region'}</h2>${list}</section>`
+      : '<p class="empty">Nothing listed for New Year’s Eve yet. Check back soon.</p>') +
+    back;
+  const image =
+    pick?.ev.cover_image_path && ctx.R.storageUrl(ctx.supabaseUrl, pick.ev.cover_image_path);
+  const listed = items.slice(0, 60);
+  return shell({
+    title,
+    about,
+    url,
+    image: image || null,
+    ctx,
+    body,
+    noindex: thin(items),
+    jsonLd: guideLd({
+      url,
+      title,
+      about,
+      crumbs: [
+        { name: 'What’s on', url: `${SITE}/whats-on/` },
+        ...(region ? [{ name: region.name, url: `${SITE}/whats-on/${region.slug}/` }] : []),
+        { name: 'New Year’s Eve', url },
+      ],
+      list: {
+        numberOfItems: listed.length,
+        itemListElement: listed.map((it, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          item: itemLd(it, ctx),
+        })),
+      },
+    }),
+  });
+}
+/** How many events each region shows on the page for the whole country. */
+const NYE_PER_REGION = 6;
+const FULL_DAYS = {
+  Sun: 'Sunday',
+  Mon: 'Monday',
+  Tue: 'Tuesday',
+  Wed: 'Wednesday',
+  Thu: 'Thursday',
+  Fri: 'Friday',
+  Sat: 'Saturday',
+};
 
 /* --- the sitemap --------------------------------------------------------------- */
 
