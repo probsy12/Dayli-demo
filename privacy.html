@@ -56,6 +56,7 @@
     <tr><td>Stripe accounts of organisers, managers and hosts who take payments</td><td>So money goes straight to their own bank. Stripe asks for and keeps the identity and bank details it needs; Dayli keeps only the Stripe account's reference and whether it is ready to take payments</td></tr>
     <tr><td>A push notification token for your device, only if you allow notifications</td><td>To deliver invitations, replies and reminders</td></tr>
     <tr><td>What you type or say into Ask Dayli and smart add, and the answer</td><td>To turn it into events, and so we can fix mistakes the assistant makes. Voice is turned into text on your phone; only the text is sent. If you paste a web link, Dayli's server opens that page once to read the event from it: the website sees a visit from Dayli, not from you, and the page's text goes to the assistant with what you typed. The link is saved on the entry</td></tr>
+    <tr><td>Your Dayli Plus subscription, if you have one: the plan, monthly or yearly, which store it came from, when it renews or ends, and whether it was cancelled</td><td>To give you Plus and to show it in the app. Card details never reach Dayli; the App Store or Google Play takes the payment</td></tr>
   </table>
 
   <h2>Who else processes it</h2>
@@ -68,7 +69,8 @@
     <li><strong>postcodes.io</strong> receives a postcode you type into Discover to find where it is.</li>
     <li><strong>Resend</strong> sends Dayli's emails (sign-in links and the weekly email) and receives emails you forward to add@daylicalendar.co.uk.</li>
     <li><strong>Stripe</strong> (Stripe Payments Europe) takes card, Apple Pay and Google Pay payments and pays organisers, managers and hosts. What you type on Stripe's page is covered by Stripe's own privacy policy.</li>
-    <li><strong>Apple and Google</strong> handle sign-in with those accounts. <strong>Expo</strong> relays push notifications to Apple and Google.</li>
+    <li><strong>RevenueCat</strong> (in the United States) checks App Store and Google Play purchases of Dayli Plus. It receives your Dayli account's identifier (never your name or email address), the store's record of the purchase, and basic details of the phone and app version.</li>
+    <li><strong>Apple and Google</strong> handle sign-in with those accounts, and payments for Dayli Plus bought in their stores. <strong>Expo</strong> relays push notifications to Apple and Google.</li>
   </ul>
   <p>Dayli does not sell data and does not use third-party analytics or tracking libraries. It keeps its own note of when the app is opened (the moment, the platform and the app version, against your account) so we can see how many people use Dayli and whether it is growing; those notes are deleted after 13 months and are never shared. In an account's first week it also notes which sign-up steps were reached (for example that importing calendars was skipped), never anything you type, so we can see where sign-up loses people; those notes go when the account does and are never shared.</p>
 
