@@ -23,6 +23,8 @@
     ol { margin: 6px 0 0; padding-left: 20px; color: var(--muted); }
     li { margin: 4px 0; }
     .lang { text-align: center; margin-top: 22px; font-size: 14px; }
+    p.founders { font-size: 14px; color: var(--ink); margin-top: 4px; }
+    p.founders[hidden] { display: none; }
     .lang a { color: var(--accent); }
     [data-zh] { display: none; }
     html[lang="zh"] [data-zh] { display: block; }
@@ -37,6 +39,7 @@
     <h1 data-zh>下载 Dayli</h1>
     <p data-en>A shared calendar for family and friends.</p>
     <p data-zh>和家人朋友共享的日历，轻松约好时间。</p>
+    <p class="founders" id="founders" hidden><span data-en>Dayli’s first 500 accounts get Dayli Plus free for 12 months.</span><span data-zh>Dayli 最早的 500 个账户可免费使用 Dayli Plus 12 个月。</span></p>
   </div>
 
   <div class="card">
@@ -72,6 +75,23 @@
   <p class="lang"><a href="#" id="switch"></a></p>
 </main>
 <script src="../wechat.js"></script>
+<script src="../config.js"></script>
+<script>
+  // The "first 500" line: only while founder places are left (a yes or no
+  // from founder_places_open(), never a count). Stays hidden on any failure.
+  (function () {
+    var line = document.getElementById('founders');
+    var cfg = window.DAYLI_CONFIG || {};
+    if (!line || !cfg.supabaseUrl || !window.fetch) return;
+    fetch(cfg.supabaseUrl + '/rest/v1/rpc/founder_places_open', {
+      method: 'POST',
+      headers: { apikey: cfg.supabaseAnonKey, Authorization: 'Bearer ' + cfg.supabaseAnonKey, 'Content-Type': 'application/json' },
+      body: '{}'
+    }).then(function (r) { return r.ok ? r.json() : false; }).then(function (open) {
+      if (open === true) line.hidden = false;
+    }).catch(function () {});
+  })();
+</script>
 <script>
   (function () {
     var params = new URLSearchParams(location.search);

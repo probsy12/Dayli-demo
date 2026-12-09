@@ -150,6 +150,7 @@
         <a class="store" href="https://play.google.com/store/apps/details?id=uk.co.dayli.app" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#34A853" d="M3.6 2.3 13.4 12l-9.8 9.7c-.2-.2-.3-.6-.3-1V3.3c0-.4.1-.8.3-1z"/><path fill="#FBBC04" d="m17.2 8.2 3.2 1.8c1 .6 1 1.5 0 2.1l-3.2 1.8L13.4 12z"/><path fill="#4285F4" d="M13.4 12 3.6 21.7c.4.4 1 .4 1.7 0l11.9-6.7z"/><path fill="#EA4335" d="M3.6 2.3c.4-.4 1-.4 1.7 0l11.9 6.7L13.4 12z"/></svg><span><small>Get it on</small>Google Play</span></a>
       </div>
       <p class="fine">Free on iPhone and Android. No tracking.</p>
+      <p class="fine" id="founders" hidden>Dayli’s first 500 accounts get Dayli Plus free for 12 months.</p>
     </div>
     <div class="stage">
       <div class="phone"><img src="img/month.webp" width="780" height="1688" alt="Dayli month view with a family's shared events" fetchpriority="high" /></div>
@@ -291,6 +292,23 @@
   </footer>
 </main>
 
+<script src="config.js?v=5366dd6"></script>
+<script>
+  // The "first 500" line: only while founder places are left (a yes or no
+  // from founder_places_open(), never a count). Stays hidden on any failure.
+  (function () {
+    var line = document.getElementById('founders');
+    var cfg = window.DAYLI_CONFIG || {};
+    if (!line || !cfg.supabaseUrl || !window.fetch) return;
+    fetch(cfg.supabaseUrl + '/rest/v1/rpc/founder_places_open', {
+      method: 'POST',
+      headers: { apikey: cfg.supabaseAnonKey, Authorization: 'Bearer ' + cfg.supabaseAnonKey, 'Content-Type': 'application/json' },
+      body: '{}'
+    }).then(function (r) { return r.ok ? r.json() : false; }).then(function (open) {
+      if (open === true) line.hidden = false;
+    }).catch(function () {});
+  })();
+</script>
 <script>
   (function () {
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
