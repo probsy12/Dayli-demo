@@ -27,6 +27,8 @@ import { pathToFileURL } from 'node:url';
 
 import {
   SITE,
+  appBanner,
+  appBannerHead,
   breadcrumbLd,
   clip,
   esc,
@@ -420,6 +422,11 @@ export function fillBody(template, ev, supabaseUrl, opts = {}) {
       h = setInner(h, 'near', bits.join(' · '));
     }
   }
+  // The "Get Dayli" banner, in its place at the foot of the event: on a phone
+  // "Get tickets" has the bottom of the screen, so this one never sits there.
+  const foot = /<p class="foot"|<\/article>/;
+  if (foot.test(h))
+    h = h.replace(foot, (at) => `${appBanner('event', { inline: true })}\n        ${at}`);
   return h;
 }
 
@@ -434,8 +441,12 @@ export function pageFor(template, ev, supabaseUrl, opts = {}) {
   const at = stripped.match(/<meta\s+name="viewport"[^>]*>/);
   if (!at) throw new Error('e/index.html has no viewport meta to put the tags after');
   const i = at.index + at[0].length;
-  const withHead =
-    stripped.slice(0, i) + '\n    ' + headTags(ev, supabaseUrl, opts) + stripped.slice(i);
+  const withHead = (
+    stripped.slice(0, i) +
+    '\n    ' +
+    headTags(ev, supabaseUrl, opts) +
+    stripped.slice(i)
+  ).replace(/<\/head>/, () => `  ${appBannerHead()}\n  </head>`);
   return fillBody(withHead, ev, supabaseUrl, opts);
 }
 

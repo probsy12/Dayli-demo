@@ -318,6 +318,11 @@ main {
   background: var(--accent-soft);
   color: var(--accent);
 }
+.tag.promo {
+  background: var(--ink);
+  color: var(--bg);
+  margin-right: 4px;
+}
 
 .areas {
   display: grid;

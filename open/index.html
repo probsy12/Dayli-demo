@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Opening Dayli</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="../img/icon.svg" type="image/svg+xml" />
+  <style>
+    :root { --bg: #f6f5f1; --surface: #ffffff; --ink: #1c1a17; --muted: #847f74; --accent: #2f6b4f; --accent-ink: #fff; --border: #e6e3da; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #171613; --surface: #201f1a; --ink: #f3f1ea; --muted: #a39e92; --accent: #7fbf9a; --accent-ink: #171613; --border: #353229; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif; }
+    main { max-width: 440px; margin: 0 auto; padding: 48px 20px 64px; text-align: center; }
+    img.logo { width: 72px; height: 70px; margin: 0 auto 16px; }
+    h1 { font-family: Georgia, "Times New Roman", serif; font-size: 30px; line-height: 1.15; margin: 0 0 8px; }
+    p { color: var(--muted); margin: 0 0 24px; }
+    .btn { display: block; padding: 14px 20px; border-radius: 999px; text-decoration: none; font-weight: 600; border: 1px solid var(--border); background: var(--surface); color: var(--ink); margin-bottom: 12px; }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  </style>
+</head>
+<body>
+<main>
+  <img class="logo" src="../img/logo.svg" alt="" />
+  <h1>Opening Dayli</h1>
+  <p>If Dayli doesn't open, carry on in your browser.</p>
+  <a id="app" class="btn primary" href="dayli://">Open in the Dayli app</a>
+  <a id="web" class="btn" href="../app/">Continue in your browser</a>
+</main>
+<script>
+  // The weekly email's buttons land here (through whatson-track): on a phone
+  // with Dayli the app opens at ?to= (dayli://<to>); otherwise, or if
+  // nothing happens, the web page at ?web= (a path on this site).
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var to = q.get('to') || '';
+    var web = q.get('web') || '';
+    // A path, with at most one plain setting ("more?edit=location").
+    if (!/^([a-z0-9][a-z0-9\/_-]*)?(\?[a-z_]+=[a-z0-9_-]+)?$/i.test(to)) to = '';
+    if (!/^\/(?!\/)[A-Za-z0-9\/_.\-]*(\?[a-z_]+=[a-z0-9_-]+)?$/.test(web)) web = '/app/' + to;
+    document.getElementById('app').href = 'dayli://' + to;
+    document.getElementById('web').href = web;
+    var ua = navigator.userAgent || '';
+    var phone = /iPhone|iPad|iPod|Android/i.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
+    if (!phone) { location.replace(web); return; }
+    var left = false;
+    document.addEventListener('visibilitychange', function () { if (document.hidden) left = true; });
+    location.href = 'dayli://' + to;
+    setTimeout(function () { if (!left && !document.hidden) location.replace(web); }, 1500);
+  })();
+</script>
+</body>
+</html>

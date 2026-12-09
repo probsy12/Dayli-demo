@@ -1,6 +1,7 @@
 // What the three site generators share (event-pages.mjs, pages.mjs,
 // whats-on.mjs): the site's address, escaping, where an event is on the
-// What's On map, and the schema.org data Google reads (events, breadcrumbs).
+// What's On map, the schema.org data Google reads (events, breadcrumbs), and
+// the "Get Dayli" banner each kind of page carries.
 // No imports, so any of the three can use it. Copied to the site's own
 // repository beside them by scripts/site/publish.sh.
 
@@ -355,4 +356,79 @@ export function eventLd(ev, opts = {}) {
       url,
     },
   };
+}
+
+/* --- the "Get Dayli" banner ---------------------------------------------------------- */
+
+/** Dayli on the App Store. */
+export const APP_STORE_ID = '6767814466';
+
+/**
+ * The App Store link with a campaign, so App Store Connect counts the visits
+ * each kind of page sends (Analytics → Sources). ct is short and lowercase:
+ * it shows there as it is.
+ */
+export const appStoreUrl = (ct) =>
+  `https://apps.apple.com/app/apple-store/id${APP_STORE_ID}?pt=128885217&ct=${encodeURIComponent(ct)}&mt=8`;
+
+/** What the banner says, and which campaign it counts under, on each kind of page. */
+export const APP_BANNER = {
+  whatson: {
+    ct: 'web-whatson',
+    text: 'See what’s on near you every week. Get Dayli, free on iPhone.',
+  },
+  venue: {
+    ct: 'web-venue',
+    text: 'Follow the places you love on Dayli. Free on iPhone.',
+  },
+  event: { ct: 'web-event', text: 'Plan it with friends on Dayli. Free on iPhone.' },
+};
+
+const BANNER_CLOSED_KEY = 'dayli-app-banner-closed';
+const BANNER_CLOSED_DAYS = 14;
+
+/**
+ * For the page's <head>: the banner's look, and a few lines that run before
+ * it is drawn. They hide it on Android (the iPhone app is the one we point
+ * to; anything we can't tell shows it) and for 14 days after somebody closes
+ * it on a phone. No tracking: the only thing kept is when it was closed, in
+ * this browser.
+ */
+export function appBannerHead() {
+  const css = `.gd{display:flex;align-items:center;gap:12px;max-width:640px;margin:28px auto;padding:12px 14px;border-radius:14px;background:#2f6b4f;color:#fff;font:15px/1.35 -apple-system,'Segoe UI',Roboto,sans-serif;text-align:left}
+.gd-ic{flex:none;width:36px;height:36px;border-radius:9px}
+.gd-t{flex:1;min-width:0;margin:0}
+.gd-go{flex:none;padding:9px 16px;border-radius:999px;background:#fff;color:#2f6b4f;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+.gd-go:hover,.gd-go:focus-visible{background:#e4efe8}
+.gd-x{display:none;flex:none;align-items:center;justify-content:center;width:30px;height:30px;margin:0 -4px 0 -6px;padding:0;border:0;border-radius:50%;background:none;color:#fff;font:400 22px/1 -apple-system,'Segoe UI',Roboto,sans-serif;cursor:pointer;opacity:.8}
+.gd-android .gd,.gd-closed .gd{display:none}
+@media (max-width:640px){.gd-sticky{position:sticky;bottom:0;z-index:15;margin:28px calc(50% - 50vw) 0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-radius:0;box-shadow:0 -4px 16px rgba(20,18,15,.18);font-size:14px}.gd-sticky .gd-ic{width:32px;height:32px;border-radius:8px}.gd-sticky .gd-x{display:flex}}
+@media (max-width:420px){.gd-sticky .gd-ic{display:none}}`;
+  const js =
+    `(function(){var d=document.documentElement,k='${BANNER_CLOSED_KEY}';` +
+    `if(/android/i.test(navigator.userAgent||''))d.classList.add('gd-android');` +
+    `try{var t=Number(localStorage.getItem(k));if(t&&Date.now()-t<${BANNER_CLOSED_DAYS}*864e5)d.classList.add('gd-closed')}catch(e){}` +
+    `document.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('.gd-x'))return;d.classList.add('gd-closed');` +
+    `try{localStorage.setItem(k,String(Date.now()))}catch(e){}})})();`;
+  return `<style>${css}</style>\n    <script>${js}</script>`;
+}
+
+/**
+ * The banner itself, for the page's body (appBannerHead() goes in its head).
+ * kind: 'whatson' | 'venue' | 'event'. On a phone it is a bar kept at the
+ * bottom of the screen that can be closed, except where the page has a bar
+ * of its own there (an event's "Get tickets"): with { inline: true } it stays
+ * in its place on the page. On a wider screen it is always in its place.
+ */
+export function appBanner(kind, { inline = false } = {}) {
+  const b = APP_BANNER[kind];
+  if (!b) throw new Error(`no app banner for ${kind}`);
+  return (
+    `<aside class="gd${inline ? '' : ' gd-sticky'}" aria-label="Get the Dayli app">` +
+    '<img class="gd-ic" src="/img/icon.svg" alt="" width="36" height="36" />' +
+    `<p class="gd-t">${esc(b.text)}</p>` +
+    `<a class="gd-go" href="${esc(appStoreUrl(b.ct))}" target="_blank" rel="noopener">Get the app</a>` +
+    (inline ? '' : '<button class="gd-x" type="button" aria-label="Close">×</button>') +
+    '</aside>'
+  );
 }

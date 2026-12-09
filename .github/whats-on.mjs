@@ -37,6 +37,8 @@ import { fetchPages, pagesForSitemap, renderer } from './pages.mjs';
 import {
   MIN_AREA_EVENTS,
   SITE,
+  appBanner,
+  appBannerHead,
   areasFor,
   breadcrumbLd,
   clip,
@@ -378,6 +380,11 @@ function picture(ev, supabaseUrl, R, full = false) {
     : `<img src="${esc(src)}" alt="" width="160" height="160" loading="lazy" decoding="async" onerror="this.remove()" />`;
 }
 
+/** Paid for (a Spotlight) or a founding organiser's free promotion: always said, it's an advert. */
+export function promotedTag(ev) {
+  return ev.promoted ? '<span class="tag promo">Promoted</span>' : '';
+}
+
 function card(it, ctx) {
   const { ev } = it;
   const meta = [cardWhen(it, ctx.now, ctx.R), ctx.R.priceShort(ev)].join(' · ');
@@ -387,6 +394,7 @@ function card(it, ctx) {
     `<span class="t">${esc(ev.title)}</span>` +
     `<span class="m">${esc(meta)}</span>` +
     (ev.venue_name ? `<span class="m v">${esc(ev.venue_name)}</span>` : '') +
+    promotedTag(ev) +
     (ev.ticketing === 'dayli' ? '<span class="tag green">Tickets on Dayli</span>' : '') +
     '</a>'
   );
@@ -413,7 +421,7 @@ function leadHtml(it, ctx, label = 'Pick of the weekend') {
   return (
     `<a class="lead" href="/e/${esc(ev.slug)}" style="background:${category(ev).colour}">` +
     `<span class="lt">${esc(initial(ev.title))}</span>${picture(ev, ctx.supabaseUrl, ctx.R, true)}` +
-    `<span class="in"><span class="k">${esc(label)}</span><span class="t">${esc(ev.title)}</span>` +
+    `<span class="in"><span class="k">${esc(ev.promoted ? `Promoted · ${label}` : label)}</span><span class="t">${esc(ev.title)}</span>` +
     `<span class="why">${esc(line)}</span>` +
     (firstPara ? `<span class="why more">${esc(clip(firstPara, 130))}</span>` : '') +
     '</span></a>'
@@ -500,6 +508,7 @@ function rowHtml(it, ctx, scope) {
     `<a class="r" href="/e/${esc(ev.slug)}" data-s="${Math.floor(it.s / 1000)}" data-e="${Math.floor(it.e / 1000)}" data-cat="${catKey(ev)}"${isFree(ev) ? ' data-free="1"' : ''}>` +
     `<span class="tm">${time}</span><span class="w"><span class="t">${esc(ev.title)}</span>` +
     (place ? `<span class="m">${esc(place)}</span>` : '') +
+    promotedTag(ev) +
     (ev.ticketing === 'dayli' ? '<span class="tag green">Tickets on Dayli</span>' : '') +
     `</span><span class="p">${esc(ctx.R.priceShort(ev))}</span></a>`
   );
@@ -575,12 +584,14 @@ function shell({ title, about, url, image, jsonLd, body, ctx, noindex = false })
     <meta name="twitter:card" content="${image ? 'summary_large_image' : 'summary'}" />
     ${icons}
     ${image && origin(image) ? `<link rel="preconnect" href="${esc(origin(image))}" />\n    ` : ''}<link rel="stylesheet" href="/whats-on/whats-on.css${v}" />
+    ${appBannerHead()}
     ${ldScript(jsonLd)}
   </head>
   <body>
     <main>
       <div class="top"><a class="brand" href="/"><img src="/img/logo.svg" alt="" width="28" height="28" />Dayli</a><span class="sp"></span><a class="open" href="/app/">Open the app</a></div>
       ${body}
+      ${appBanner('whatson')}
       <footer>
         <p><a href="/whats-on/">All regions</a> · <a href="/">Get the Dayli app</a> · <a href="https://daylihq.co.uk">Run events? List them free</a></p>
         <p>${esc(url.replace(/^https:\/\//, '').replace(/\/$/, ''))}</p>

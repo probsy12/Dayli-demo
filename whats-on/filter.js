@@ -6,6 +6,8 @@
  *   Today · This weekend · Free · one chip per kind of event.
  * The choice lives in the address, so links can open the list narrowed down:
  *   #when=weekend&type=music   or   ?when=today&free=1
+ * #when=week (no chip) is today and the six days after: the weekly What's On
+ * email's "See all N things on this week" opens the page with it.
  * (type takes several: type=comedy,quiz). Events that have finished since the
  * page was written are hidden either way. Plain JavaScript, no build. */
 (function () {
@@ -59,7 +61,7 @@
       return h.get(k) != null ? h.get(k) : q.get(k);
     }
     var when = (get('when') || '').toLowerCase();
-    state.when = when === 'today' || when === 'weekend' ? when : '';
+    state.when = when === 'today' || when === 'weekend' || when === 'week' ? when : '';
     var free = (get('free') || '').toLowerCase();
     state.free = free === '1' || free === 'true' || free === 'yes';
     state.types = (get('type') || '')
@@ -92,6 +94,7 @@
     var now = Date.now() / 1000;
     var today = londonDay(new Date());
     var tomorrow = londonDay(new Date(Date.now() + 86400000));
+    var weekOn = londonDay(new Date(Date.now() + 7 * 86400000));
     var shown = 0;
     var matched = 0;
     rows.forEach(function (r) {
@@ -100,6 +103,7 @@
       var ok = e > now;
       if (ok && state.when === 'today') ok = s <= now || londonDay(new Date(s * 1000)) === today;
       if (ok && state.when === 'weekend') ok = s < weekend.end && e > Math.max(weekend.start, now);
+      if (ok && state.when === 'week') ok = londonDay(new Date(s * 1000)) < weekOn;
       if (ok && state.free) ok = r.getAttribute('data-free') === '1';
       if (ok && state.types.length) ok = state.types.indexOf(r.getAttribute('data-cat')) > -1;
       if (ok) matched++;

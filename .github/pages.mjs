@@ -28,6 +28,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { fetchEvents, readConfig, sharedFetch } from './event-pages.mjs';
 import {
   SITE,
+  appBanner,
+  appBannerHead,
   breadcrumbLd,
   clip,
   esc,
@@ -283,8 +285,12 @@ export function pageHtml(
     stripped.slice(i);
   const body = /(<main\b[^>]*\bid="page")([^>]*>)[\s\S]*?<!--page-->[\s\S]*?<!--\/page-->/;
   if (!body.test(withHead)) throw new Error('v/index.html has no <!--page--> markers');
+  // The "Get Dayli" banner: after <main>, which page.js draws again, so it stays.
+  const withBanner = withHead
+    .replace(/<\/head>/, () => `  ${appBannerHead()}\n  </head>`)
+    .replace(/<\/main>/, () => `</main>\n    ${appBanner('venue')}`);
   // A function, so "$&" and the like in someone's name are not taken as patterns.
-  return withHead.replace(
+  return withBanner.replace(
     body,
     (_all, open, rest) =>
       // data-place: page.js draws the page again when an event on it has finished,

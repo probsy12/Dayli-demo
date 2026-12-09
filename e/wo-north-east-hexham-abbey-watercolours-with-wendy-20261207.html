@@ -651,7 +651,17 @@
         cursor: pointer;
       }
     </style>
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-v2-32.png" /><link rel="icon" type="image/png" sizes="192x192" href="/favicon-v2-192.png" /><link rel="apple-touch-icon" href="/apple-touch-icon-v2.png" /></head>
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-v2-32.png" /><link rel="icon" type="image/png" sizes="192x192" href="/favicon-v2-192.png" /><link rel="apple-touch-icon" href="/apple-touch-icon-v2.png" />  <style>.gd{display:flex;align-items:center;gap:12px;max-width:640px;margin:28px auto;padding:12px 14px;border-radius:14px;background:#2f6b4f;color:#fff;font:15px/1.35 -apple-system,'Segoe UI',Roboto,sans-serif;text-align:left}
+.gd-ic{flex:none;width:36px;height:36px;border-radius:9px}
+.gd-t{flex:1;min-width:0;margin:0}
+.gd-go{flex:none;padding:9px 16px;border-radius:999px;background:#fff;color:#2f6b4f;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+.gd-go:hover,.gd-go:focus-visible{background:#e4efe8}
+.gd-x{display:none;flex:none;align-items:center;justify-content:center;width:30px;height:30px;margin:0 -4px 0 -6px;padding:0;border:0;border-radius:50%;background:none;color:#fff;font:400 22px/1 -apple-system,'Segoe UI',Roboto,sans-serif;cursor:pointer;opacity:.8}
+.gd-android .gd,.gd-closed .gd{display:none}
+@media (max-width:640px){.gd-sticky{position:sticky;bottom:0;z-index:15;margin:28px calc(50% - 50vw) 0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-radius:0;box-shadow:0 -4px 16px rgba(20,18,15,.18);font-size:14px}.gd-sticky .gd-ic{width:32px;height:32px;border-radius:8px}.gd-sticky .gd-x{display:flex}}
+@media (max-width:420px){.gd-sticky .gd-ic{display:none}}</style>
+    <script>(function(){var d=document.documentElement,k='dayli-app-banner-closed';if(/android/i.test(navigator.userAgent||''))d.classList.add('gd-android');try{var t=Number(localStorage.getItem(k));if(t&&Date.now()-t<14*864e5)d.classList.add('gd-closed')}catch(e){}document.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('.gd-x'))return;d.classList.add('gd-closed');try{localStorage.setItem(k,String(Date.now()))}catch(e){}})})();</script>
+  </head>
   <body>
     <main>
       <a class="top" href="../"><img src="../img/icon.svg" alt="" width="28" height="28" /> Dayli</a>
@@ -723,6 +733,7 @@ Free entry.</p>
         <section class="card venue" id="venue-card" aria-labelledby="venue-h"><div class="venue-top"><a class="venue-logo" href="/v/hexham-abbey" aria-hidden="true" tabindex="-1">H</a><div><p class="venue-kicker">About the venue</p><h2 class="venue-h" id="venue-h"><a href="/v/hexham-abbey">Hexham Abbey</a></h2><p class="venue-sub">Abbey church · Northumberland · 6 events coming up</p></div></div><p class="venue-about">Hexham Abbey is the Church of England parish church of Hexham in Northumberland, on a site where Bishop Wilfrid founded a Benedictine monastery in the 7th century. Its features include a Saxon crypt from 674 AD, stained glass and painted panels, and restored priory buildings house The Big Story exhibition and the Refectory Café. It hosts worship, concerts and events, and is fully accessible apart from the crypt.</p><div class="venue-actions"><a class="btn" href="https://hexhamabbey.org.uk" target="_blank" rel="noopener">Visit their website <span aria-hidden="true">↗</span></a></div></section>
         <ul class="tags" id="tags"><li>painting</li><li>social</li><li>hexham</li></ul>
         <p class="near small" id="near">Found through <a href="/whats-on/north-east/">What's On North East</a> · <a href="/whats-on/north-east/hexham/">More in Hexham</a></p>
+        <aside class="gd" aria-label="Get the Dayli app"><img class="gd-ic" src="/img/icon.svg" alt="" width="36" height="36" /><p class="gd-t">Plan it with friends on Dayli. Free on iPhone.</p><a class="gd-go" href="https://apps.apple.com/app/apple-store/id6767814466?pt=128885217&amp;ct=web-event&amp;mt=8" target="_blank" rel="noopener">Get the app</a></aside>
         <p class="foot">
           Dayli is a shared calendar for families and friends. <a href="../">Get the app</a> to keep
           this event with your plans.
@@ -749,8 +760,8 @@ Free entry.</p>
       </div>
     </div>
     <div class="toast" id="toast" aria-live="polite"></div>
-    <script src="../config.js?v=ad2ff75"></script>
-    <script src="buy.js?v=ad2ff75"></script>
-    <script src="event.js?v=ad2ff75"></script>
+    <script src="../config.js?v=3bfa7e6"></script>
+    <script src="buy.js?v=3bfa7e6"></script>
+    <script src="event.js?v=3bfa7e6"></script>
   </body>
 </html>

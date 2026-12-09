@@ -412,6 +412,8 @@
     h += '<div class="name">';
     if (kicker) h += '<div class="k">' + esc(kicker) + '</div>';
     h += '<h1>' + esc(page.name) + '</h1>';
+    // A founding organiser on Dayli (their first tickets on Dayli went on sale early on).
+    if (page.claimed && page.founding) h += '<div class="fo">Founding organiser</div>';
     if (count) h += '<div class="m">' + esc(count) + '</div>';
     h += '</div></header>';
 
