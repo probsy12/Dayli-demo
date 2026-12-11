@@ -5,7 +5,7 @@
  * An event with a page of its own (/e/<slug>, written by
  * scripts/site/event-pages.mjs) arrives with the event already in the page,
  * for Google and for a fast first look: <article data-static>. Then this adds
- * what only it knows (tickets, who is going), wires up the buttons, and leaves
+ * what only it knows (tickets), wires up the buttons, and leaves
  * the title and description in the <head> as the generator wrote them. */
 (function () {
   var cfg = window.DAYLI_CONFIG || {};
@@ -254,11 +254,6 @@
       text('access', ev.accessibility);
       show('access-row', true);
     }
-    // A small count ("1 person going") puts off people who don't know the
-    // event yet, so the row only shows once a few people are going.
-    var n = Number(ev.going_count) || 0;
-    show('going-row', n >= 5);
-    text('going', n + ' people going');
     if (ev.description) {
       // A guide listing's small print ("Run by …, checked …") goes in grey underneath.
       var note = listed ? /(^|\n|\.)[ \t]*(Run by [^\n]+)$/.exec(ev.description) : null;

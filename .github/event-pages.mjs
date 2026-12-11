@@ -180,7 +180,7 @@ export function headTags(ev, supabaseUrl, opts = {}) {
  * e/index.html is a template that e/event.js fills in. Google reads what is in
  * the HTML far more surely than what a script adds later, so the generator
  * fills the same elements in ahead of time; event.js then only adds what it
- * alone knows (tickets, who is going) and wires up the buttons. */
+ * alone knows (tickets) and wires up the buttons. */
 
 const openTag = (id) => new RegExp(`<([a-z0-9]+)\\b[^>]*\\sid="${id}"[^>]*>`);
 
