@@ -1,8 +1,8 @@
 /* Buying Dayli tickets on the event's web page, without the app or an
  * account: pick tickets, then a name and an email, then Stripe's checkout
- * (or straight to the order page for free tickets). The booking fee is shown
- * from the start, with what it would be in the app. Tickets come by email
- * (supabase/functions/ticket-checkout, guest mode). Plain browser JavaScript.
+ * (or straight to the order page for free tickets). The booking fee shows in
+ * pounds once tickets are chosen, with the app's lower fee as a quiet line.
+ * Tickets come by email (supabase/functions/ticket-checkout, guest mode). Plain browser JavaScript.
  * event.js calls window.dayliBuy(event, rpc, toast) once the event is shown. */
 (function () {
   var cfg = window.DAYLI_CONFIG || {};
@@ -98,7 +98,7 @@
           return !t.with_code && !t.pay_what_you_like;
         });
         if (!types.length) return;
-        start(ev, info, types, box, toast);
+        start(ev, info, types, box, toast, rpc);
       })
       .catch(function () {});
   };
@@ -126,7 +126,15 @@
     return many ? 'From ' + amount : amount;
   }
 
-  function start(ev, info, types, box, toast) {
+  function start(ev, info, types, box, toast, rpc) {
+    // Counted to see where buyers stop (opening the sheet, Continue); never who.
+    function record(stepName) {
+      try {
+        rpc('record_ticket_step', { p_event_id: ev.id, p_step: stepName, p_source: 'web' }).catch(function () {});
+      } catch (e) {
+        /* fire and forget */
+      }
+    }
     var qty = {};
     var currency = ev.currency || 'GBP';
     var absorbed = Boolean(info.fee_absorbed);
@@ -204,58 +212,32 @@
           ]),
         );
       });
-      if (!absorbed && (Number(info.web_fee_percent) > 0 || Number(info.web_fee_fixed_pence) > 0)) {
-        kids.push(
-          h('div', {
-            class: 'note good',
-            text:
-              sub > 0
-                ? 'Booking fee ' +
-                  money(web, currency) +
-                  ' on the web, ' +
-                  money(app, currency) +
-                  ' in the Dayli app' +
-                  (web > app ? ': save ' + money(web - app, currency) + ' with the app.' : '.')
-                : 'Booking fee on the web: ' +
-                  Number(info.web_fee_percent) +
-                  '% + ' +
-                  Number(info.web_fee_fixed_pence) +
-                  'p per order (' +
-                  Number(info.fee_percent) +
-                  '% + ' +
-                  Number(info.fee_fixed_pence) +
-                  'p in the Dayli app).',
-          }),
-        );
-      }
-      // On a phone, people with Dayli can buy there instead (a lower booking fee).
-      var phone = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
-      if (phone && !absorbed && (Number(info.fee_percent) < Number(info.web_fee_percent) || Number(info.fee_fixed_pence) < Number(info.web_fee_fixed_pence))) {
-        var inApp = h('a', {
-          class: 'btn app-buy',
-          href: 'dayli://public-events/' + encodeURIComponent(ev.id),
-          text: sub > 0 && web > app ? 'Got Dayli? Buy in the app and save ' + money(web - app, currency) : 'Got Dayli? Buy in the app for a lower booking fee',
-        });
-        inApp.addEventListener('click', function () {
-          // Without the app nothing opens: say so, and offer it.
-          setTimeout(function () {
-            if (!document.hidden) {
-              toast('Don’t have Dayli yet? Get the app, or carry on here.');
-              inApp.textContent = 'Get the Dayli app';
-              inApp.href = cfg.appStoreUrl || '../';
-            }
-          }, 1500);
-        });
-        kids.push(inApp);
-      }
       var n = count();
+      // Before any tickets are chosen, just say a booking fee is added. Once
+      // they are, it shows in pounds in the total: no percentages to work out.
+      var paidTypes = types.some(function (t) {
+        return t.price_pence > 0;
+      });
+      if (!n && paidTypes && !absorbed && (Number(info.web_fee_percent) > 0 || Number(info.web_fee_fixed_pence) > 0)) {
+        kids.push(h('div', { class: 'small fee-hint', text: 'Plus a booking fee, shown before you pay.' }));
+      }
+      if (n) {
+        var lines = h('div', { class: 'lines' });
+        lines.appendChild(
+          h('div', {}, [h('span', { text: n + (n === 1 ? ' ticket' : ' tickets') }), h('span', { text: money(sub, currency) })]),
+        );
+        if (web) {
+          lines.appendChild(
+            h('div', { class: 'muted' }, [h('span', { text: 'Booking fee' }), h('span', { text: money(web, currency) })]),
+          );
+        }
+        kids.push(lines);
+      }
       var foot = h('div', { class: 'pay-foot' });
       kids.push(foot);
       foot.appendChild(
         h('div', { class: 'sum' }, [
-          h('span', {
-            text: n ? n + (n === 1 ? ' ticket' : ' tickets') + (web ? ', booking fee included' : '') : 'Choose your tickets',
-          }),
+          h('span', { text: n ? 'Total' : 'Choose your tickets' }),
           h('b', { text: n ? money(sub + web, currency) : '' }),
         ]),
       );
@@ -263,10 +245,34 @@
       go.disabled = !n;
       go.addEventListener('click', function () {
         step = 'details';
+        record('continue');
         render();
         sheet.querySelector('.sheet').scrollTop = 0;
       });
       foot.appendChild(go);
+      // On a phone, people who already have Dayli can buy there for less: one
+      // quiet line under Continue, once there's a fee to compare.
+      var phone = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+      if (n && phone && web > app) {
+        var inApp = h('a', { href: 'dayli://public-events/' + encodeURIComponent(ev.id), text: 'Buy there' });
+        inApp.addEventListener('click', function () {
+          // Without the app nothing opens: say so, and offer it.
+          setTimeout(function () {
+            if (!document.hidden) {
+              toast('Don’t have Dayli yet? Get the app, or carry on here.');
+              inApp.textContent = 'Get the app';
+              inApp.href = cfg.appStoreUrl || '../';
+            }
+          }, 1500);
+        });
+        foot.appendChild(
+          h('div', { class: 'small' }, [
+            document.createTextNode('Have the Dayli app? '),
+            inApp,
+            document.createTextNode(' for a ' + money(app, currency) + ' fee.'),
+          ]),
+        );
+      }
       foot.appendChild(h('div', { class: 'small', text: 'No account needed · tickets by email' }));
       return kids;
     }
@@ -433,6 +439,7 @@
       btn.textContent = 'Get tickets';
       btn.addEventListener('click', function (e) {
         e.preventDefault();
+        if (sheet && sheet.hidden) record('sheet');
         openSheet();
       });
       old.parentNode.replaceChild(btn, old);

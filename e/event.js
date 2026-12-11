@@ -254,16 +254,11 @@
       text('access', ev.accessibility);
       show('access-row', true);
     }
+    // A small count ("1 person going") puts off people who don't know the
+    // event yet, so the row only shows once a few people are going.
     var n = Number(ev.going_count) || 0;
-    show('going-row', true);
-    text(
-      'going',
-      n === 0
-        ? 'Be the first to say you’re going'
-        : n === 1
-          ? '1 person going'
-          : n + ' people going',
-    );
+    show('going-row', n >= 5);
+    text('going', n + ' people going');
     if (ev.description) {
       // A guide listing's small print ("Run by …, checked …") goes in grey underneath.
       var note = listed ? /(^|\n|\.)[ \t]*(Run by [^\n]+)$/.exec(ev.description) : null;
