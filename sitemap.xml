@@ -1,72 +1,71 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://daylicalendar.co.uk/</loc></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/cambridge/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/cambridge/city/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/cambridge/ely/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/cambridge/new-years-eve/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/london/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/london/bethnal-green/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/london/central/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/london/dalston/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/london/forest-gate/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/london/hackney/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/london/ilford/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/london/leytonstone/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/london/new-years-eve/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/london/stratford/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/london/tottenham/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/london/walthamstow/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/london/wanstead/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/midlands/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/midlands/birmingham/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/midlands/coventry/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/midlands/derby/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/midlands/leicester/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/midlands/new-years-eve/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/midlands/nottingham/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/midlands/stoke-on-trent/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/midlands/worcester/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/new-years-eve/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/north-east/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/north-east/darlington/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/north-east/durham/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/north-east/gateshead/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/north-east/hexham/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/north-east/new-years-eve/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/north-east/newcastle/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/north-east/sunderland/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/north-east/tynemouth/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/north-west/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/north-west/blackpool/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/north-west/chester/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/north-west/lancaster/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/north-west/liverpool/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/north-west/manchester/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/north-west/new-years-eve/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/north-west/preston/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/north-west/stockport/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/north-west/wirral/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/south-west/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/south-west/bath/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/south-west/bristol/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/south-west/cheltenham/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/south-west/exeter/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/south-west/falmouth/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/south-west/gloucester/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/south-west/new-years-eve/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/south-west/plymouth/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/south-west/taunton/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/south-west/torquay/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/whats-on/south-west/truro/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/cambridge/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/cambridge/city/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/cambridge/ely/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/cambridge/new-years-eve/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/london/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/london/bethnal-green/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/london/central/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/london/dalston/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/london/forest-gate/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/london/hackney/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/london/ilford/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/london/leytonstone/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/london/new-years-eve/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/london/stratford/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/london/tottenham/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/london/walthamstow/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/london/wanstead/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/midlands/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/midlands/birmingham/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/midlands/coventry/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/midlands/derby/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/midlands/leicester/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/midlands/new-years-eve/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/midlands/nottingham/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/midlands/stoke-on-trent/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/midlands/worcester/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/new-years-eve/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/north-east/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/north-east/darlington/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/north-east/durham/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/north-east/gateshead/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/north-east/hexham/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/north-east/new-years-eve/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/north-east/newcastle/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/north-east/sunderland/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/north-east/tynemouth/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/north-west/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/north-west/blackpool/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/north-west/chester/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/north-west/lancaster/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/north-west/liverpool/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/north-west/manchester/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/north-west/new-years-eve/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/north-west/preston/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/north-west/stockport/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/north-west/wirral/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/south-west/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/south-west/bath/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/south-west/bristol/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/south-west/cheltenham/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/south-west/exeter/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/south-west/falmouth/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/south-west/gloucester/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/south-west/new-years-eve/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/south-west/plymouth/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/south-west/taunton/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/south-west/torquay/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://daylicalendar.co.uk/whats-on/south-west/truro/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/53two-xs-malarkey</loc><lastmod>2026-12-06T19:41:33+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/abingdon-street-market</loc><lastmod>2026-12-05T16:47:15+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/adc-theatre</loc><lastmod>2026-12-06T21:13:29+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/allendale-market-place</loc><lastmod>2026-12-07T08:20:55+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/aln-valley-railway-lionheart-station</loc><lastmod>2026-12-05T16:46:45+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/alphabetti-theatre</loc><lastmod>2026-12-05T16:46:40+00:00</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/v/altar</loc><lastmod>2026-12-05T16:47:04+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/anarchy-brew-co</loc><lastmod>2026-12-05T16:46:43+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/arnolfini</loc><lastmod>2026-12-05T16:47:38+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/arts-centre-washington</loc><lastmod>2026-12-05T16:46:40+00:00</lastmod></url>
@@ -146,7 +145,6 @@
   <url><loc>https://daylicalendar.co.uk/v/gosforth-civic-theatre</loc><lastmod>2026-12-05T16:46:43+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/great-malvern-priory-grounds</loc><lastmod>2026-12-05T16:47:29+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/great-north-museum-hancock</loc><lastmod>2026-12-06T18:29:57+00:00</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/v/great-wilbraham-recreation-ground</loc><lastmod>2026-12-06T21:13:29+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/greenhead-village-hall</loc><lastmod>2026-12-05T16:46:39+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/greens-windmill</loc><lastmod>2026-12-05T16:47:26+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/greys-monument</loc><lastmod>2026-12-05T16:46:33+00:00</lastmod></url>
@@ -328,7 +326,6 @@
   <url><loc>https://daylicalendar.co.uk/v/the-glee-club-birmingham</loc><lastmod>2026-12-06T20:13:40+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/the-globe</loc><lastmod>2026-12-05T16:46:42+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/the-gold-exchange-stadium-damson-park</loc><lastmod>2026-12-06T20:13:42+00:00</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/v/the-golden-hind-cambridge-folk-club</loc><lastmod>2026-12-06T21:13:26+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/the-grain-and-hop-store</loc><lastmod>2026-12-05T16:47:50+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/the-grapes</loc><lastmod>2026-12-05T16:47:42+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/the-gregson</loc><lastmod>2026-12-06T19:41:32+00:00</lastmod></url>
@@ -418,47 +415,21 @@
   <url><loc>https://daylicalendar.co.uk/v/wylam-brewery</loc><lastmod>2026-12-05T16:46:40+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/ye-olde-rose-and-crown-theatre-pub</loc><lastmod>2026-12-05T16:47:04+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/young-v-and-a</loc><lastmod>2026-12-05T16:46:56+00:00</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-north-east-king-ink-poetry-open-mic-pop-recs-20261211</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-midlands-derby-theatre-railway-children-derby-20261211</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-north-west-a-little-night-music-royal-exchange-manchester-20261211</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-cambridge-adc-theatre-much-ado-about-nothing-20261211</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-cambridge-cambridge-folk-club-kyson-point-kelly-woolley-golden-hind-cambridge-20261211</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-london-nel-s1-altar-car-live-dec-11-20261211</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-midlands-everards-beer-hall-live-music-leicester-20261211</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-midlands-nick-parker-false-alarms-marrs-bar-worcester-20261211</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-north-east-ne-f-bridge-hotel-durham-live-bands-20261211</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-london-nel-s1-rose-crown-ese-vooduu-people-dec-11-20261211</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-south-west-canteen-friday-live-music-djs-bristol-20261211</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-north-east-ne-s2-independent-good-grief-dec-11-20261211</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-london-walthamstow-market-20261212</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-north-west-chester-market-northgate-20261212</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-cambridge-ely-farmers-market-20261212</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-cambridge-cambridge-parkrun-milton-country-park-20261212</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-london-borough-market-saturday-20261212</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-london-broadway-market-saturday-20261212</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-london-hackney-marshes-parkrun-20261212</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-london-walthamstow-parkrun-20261212</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-midlands-cannon-hill-parkrun-birmingham-20261212</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-midlands-coventry-parkrun-war-memorial-park-20261212</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-midlands-stafford-christmas-farmers-artisans-market-20261212</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-north-east-gateshead-parkrun-20261212</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-north-east-hexham-farmers-market-20261212</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-north-east-newcastle-parkrun-20261212</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-north-east-tynemouth-market-weekend-20261212</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-north-west-birkenhead-parkrun-birkenhead-20261212</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-north-west-horrockses-fashions-exhibition-the-harris-preston-20261212</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-north-west-lancaster-charter-market-20261212</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-north-west-peel-parkrun-salford-20261212</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-north-west-stockport-covered-market-hall-20261212</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-north-west-wirral-farmers-market-new-ferry-20261212</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-south-west-cheltenham-parkrun-pittville-park-cheltenham-20261212</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-south-west-exeter-riverside-parkrun-exeter-quay-exeter-20261212</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-south-west-stroud-farmers-market-cornhill-stroud-20261212</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-south-west-truro-farmers-market-lemon-quay-20261212</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-south-west-wells-christmas-market-market-place-wells-20261212</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-cambridge-wilbrahams-farmers-market-great-wilbraham-20261212</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-north-east-hexham-christmas-market-20261212</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-north-west-lego-club-the-harris-preston-20261212</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-south-west-st-nicholas-indoor-market-bristol-20261212</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-cambridge-cambridge-market-saturday-20261212</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-cambridge-christmas-in-cambridge-parkers-piece-20261212</loc></url>
@@ -475,11 +446,7 @@
   <url><loc>https://daylicalendar.co.uk/e/wo-london-wood-street-indoor-market-20261212</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-london-young-va-festive-lights-20261212</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-midlands-birmingham-frankfurt-christmas-market-victoria-square-20261212</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-midlands-brums-christmas-reindeer-trail-birmingham-20261212</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-midlands-derby-museum-portrait-award-2026-derby-20261212</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-midlands-greens-windmill-science-centre-nottingham-20261212</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-midlands-herbert-british-art-show-10-coventry-20261212</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-midlands-santas-special-delivery-trail-worcester-20261212</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-north-east-baltic-winter-20261212</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-north-east-bowes-museum-winter-market-20261212</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-north-east-culture-house-postcards-from-wearside-20261212</loc></url>
@@ -487,26 +454,16 @@
   <url><loc>https://daylicalendar.co.uk/e/wo-north-east-hatton-gallery-the-potters-canvas-20261212</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-north-east-ne-f-glasshouse-christmas-market-dec-12-20261212</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-north-east-ne-s1-gosforth-civic-theatre-yuletide-market-dec-12-20261212</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-north-east-ne-s2-hullabaloo-little-red-riding-hood-20261212</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-north-east-newcastle-christmas-market-20261212</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-north-east-ngca-audrey-amiss-kitchen-sink-realism-20261212</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-north-west-father-christmas-staircase-house-stockport-20261212</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-north-west-marc-davenant-rebellion-williamson-art-gallery-birkenhead-20261212</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-north-west-winter-animals-trail-manchester-museum-manchester-20261212</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-south-west-art-collection-highlights-the-box-plymouth-20261212</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-south-west-bath-christmas-market-city-centre-20261212</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-south-west-charlie-duck-and-the-earth-becomes-a-ball-falmouth-art-gallery-falmouth-2026</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-south-west-festive-family-day-hesters-way-library-cheltenham-20261212</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-south-west-festive-fun-at-the-gallery-falmouth-art-gallery-falmouth-20261212</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-south-west-santa-in-the-caves-kents-cavern-torquay-20261212</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-south-west-st-petrocs-christmas-tree-festival-bodmin-20261212</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-south-west-the-wilson-museum-and-art-of-looking-cheltenham-20261212</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-cambridge-ely-museum-father-christmas-20261212</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-midlands-worcester-art-gallery-festive-foliage-table-centres-worcester-20261212</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-north-west-worst-record-covers-grosvenor-museum-chester-20261212</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-south-west-father-christmas-at-the-museum-cornwall-museum-truro-20261212</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-south-west-mayor-of-bath-guides-free-walking-tour-bath-20261212</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-south-west-rhyme-and-storytime-bristol-central-library-bristol-20261212</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-cambridge-cb1-christmas-market-station-square-20261212</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-london-foraging-quipu-whitechapel-20261212</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-london-southbank-winter-market-20261212</loc></url>
