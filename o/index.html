@@ -186,6 +186,44 @@
       .small {
         font-size: 13px;
       }
+      .email p {
+        margin: 0 0 8px;
+        overflow-wrap: anywhere;
+      }
+      .warn {
+        color: var(--danger);
+      }
+      .ok-note {
+        color: var(--accent);
+        font-weight: 700;
+        font-size: 14px;
+      }
+      .linkish {
+        background: none;
+        border: 0;
+        padding: 0;
+        color: var(--accent);
+        font-weight: 700;
+        font-size: 14px;
+        cursor: pointer;
+      }
+      .field label {
+        display: block;
+        font-size: 14px;
+        font-weight: 700;
+        margin: 4px 0 5px;
+      }
+      .field input {
+        width: 100%;
+        box-sizing: border-box;
+        font: inherit;
+        font-size: 16px;
+        padding: 12px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--surface);
+        color: var(--ink);
+      }
       [hidden] {
         display: none !important;
       }
@@ -203,8 +241,9 @@
       </div>
       <div id="order" hidden></div>
     </main>
-    <script src="../config.js?v=b6ad3cb"></script>
-    <script src="qrcode.js?v=b6ad3cb"></script>
-    <script src="order.js?v=b6ad3cb"></script>
+    <script src="../config.js?v=ee17d18"></script>
+    <script src="qrcode.js?v=ee17d18"></script>
+    <script src="../e/email-check.js?v=ee17d18"></script>
+    <script src="order.js?v=ee17d18"></script>
   </body>
 </html>

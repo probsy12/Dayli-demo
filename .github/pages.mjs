@@ -73,6 +73,23 @@ export const goodPage = (p) =>
   !!p && goodSlug(p.slug) && typeof p.name === 'string' && p.name.trim() !== '';
 
 /**
+ * v/find.json: every page's slug, name and area, and whether it's claimed, for
+ * "Find your venue" on the Dayli HQ home page (daylihq.co.uk fetches it from
+ * here, so it stays as fresh as the site). Small on purpose: no events, no bios.
+ */
+export function findList(pages) {
+  return pages
+    .filter(goodPage)
+    .map((p) => ({
+      s: p.slug,
+      n: p.name.trim(),
+      a: typeof p.area === 'string' ? p.area : '',
+      c: p.claimed === true,
+    }))
+    .sort((x, y) => x.n.localeCompare(y.n, 'en-GB'));
+}
+
+/**
  * A page worth Google's while: something coming up, or its owner's own words.
  * A venue nobody has claimed, with nothing on, is a name and an address and
  * the same note as every other such page; it keeps its page (the link still
@@ -421,6 +438,7 @@ async function main() {
       written++;
     }
   }
+  fs.writeFileSync(path.join(vDir, 'find.json'), JSON.stringify(findList(pages)));
   // Pages that have gone (hidden, removed, or handed to another address).
   let removed = 0;
   for (const f of fs.readdirSync(vDir)) {

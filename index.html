@@ -4,10 +4,10 @@
   <script>try { document.documentElement.className += ' js'; } catch (e) {}</script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Dayli: a calendar you share</title>
-  <meta name="description" content="Dayli is a shared calendar for families and friends: one place for plans, with an assistant that understands plain English." />
-  <meta property="og:title" content="Dayli: a calendar you share" />
-  <meta property="og:description" content="One calendar for the people in your life. Say it, ask it, find a time, plan the big ones." />
+  <title>Dayli: see who's free, see what's on, make plans</title>
+  <meta name="description" content="Dayli is the shared calendar for whoever does the organising. See who's free, see what's on near you, and make the plan, all in one place." />
+  <meta property="og:title" content="Dayli: see who's free, see what's on, make plans" />
+  <meta property="og:description" content="The shared calendar for whoever does the organising: family, friends, the club. See who's free, see what's on, make plans." />
   <meta property="og:image" content="https://daylicalendar.co.uk/img/month.webp" />
   <link rel="canonical" href="https://daylicalendar.co.uk/" />
   <meta property="og:url" content="https://daylicalendar.co.uk/" />
@@ -18,281 +18,201 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://daylicalendar.co.uk/#organisation","name":"Dayli","url":"https://daylicalendar.co.uk/","logo":"https://daylicalendar.co.uk/apple-touch-icon.png","email":"admin@daylihq.co.uk","sameAs":["https://daylihq.co.uk"]},{"@type":"WebSite","@id":"https://daylicalendar.co.uk/#website","name":"Dayli","url":"https://daylicalendar.co.uk/","inLanguage":"en-GB","publisher":{"@id":"https://daylicalendar.co.uk/#organisation"}}]}</script>
   <style>
     :root {
-      --bg: #f6f5f1; --surface: #ffffff; --alt: #edebe4; --ink: #1c1a17; --muted: #847f74;
-      --accent: #2f6b4f; --accent-ink: #ffffff; --border: #e6e3da; --shadow: 0 30px 60px rgba(28, 26, 23, 0.18);
+      --bg: #f6f5f1; --surface: #ffffff; --alt: #edebe4; --ink: #1c1a17; --muted: #6f6a60;
+      --accent: #2f6b4f; --accent-ink: #ffffff; --soft: #eef5f0; --border: #e6e3da;
     }
     @media (prefers-color-scheme: dark) {
-      :root { --bg: #171613; --surface: #201f1a; --alt: #2a2823; --ink: #f3f1ea; --muted: #a39e92; --accent: #7fbf9a; --accent-ink: #171613; --border: #353229; --shadow: 0 30px 60px rgba(0, 0, 0, 0.5); }
+      :root { --bg: #171613; --surface: #201f1a; --alt: #2a2823; --ink: #f3f1ea; --muted: #a39e92; --accent: #7fbf9a; --accent-ink: #171613; --soft: #22352b; --border: #353229; }
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 -apple-system, "Segoe UI", Roboto, sans-serif; overflow-x: hidden; }
+    h1, h2, h3, h4, p { margin: 0; }
     a { color: inherit; }
     img { display: block; max-width: 100%; height: auto; }
-    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
-    .serif { font-family: Georgia, "Times New Roman", serif; letter-spacing: -0.3px; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    .serif { font-family: Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: -0.3px; }
+    .muted { color: var(--muted); }
+    .eyebrow { font-size: 14px; font-weight: 700; color: var(--accent); }
+    h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.12; }
+    section { padding: clamp(40px, 6vw, 72px) 0; }
+    .btn { display: inline-block; border: 0; cursor: pointer; background: var(--accent); color: var(--accent-ink); border-radius: 999px; padding: 14px 24px; font: 600 16px/1 inherit; font-family: inherit; text-decoration: none; }
+    .btn:disabled { opacity: 0.35; cursor: default; }
+    .btn.ghost { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); }
 
-    header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
-    .nav { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
-    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: Georgia, serif; font-size: 22px; font-weight: 700; }
+    /* Hero: the photo fills a phone screen; on wide screens it sits beside the words */
+    .hero { position: relative; color: #fff; background: #1c1a17; }
+    .hero-photo { position: absolute; inset: 0; background: #2b2420 url(img/hero-party.webp) center 25% / cover; }
+    .hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.08) 38%, rgba(0,0,0,0.85)); }
+    .hero-in { position: relative; min-height: min(92svh, 760px); display: flex; flex-direction: column; }
+    .top { display: flex; justify-content: space-between; align-items: center; padding-top: 14px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: Georgia, serif; font-size: 22px; font-weight: 700; color: #fff; }
     .brand img { width: 32px; height: 32px; }
-    .nav nav { display: none; gap: 22px; font-size: 15px; color: var(--muted); }
-    .nav nav a { text-decoration: none; }
-    .nav nav a:hover { color: var(--ink); }
-    @media (min-width: 720px) { .nav nav { display: flex; } }
-
-    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; text-decoration: none; font-weight: 600; border: 1px solid var(--border); background: var(--surface); color: var(--ink); transition: transform 0.15s ease, box-shadow 0.15s ease; }
-    .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(28, 26, 23, 0.12); }
-    .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-    .btn.small { padding: 8px 14px; font-size: 14px; }
-
-    .stores { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 18px; }
-    .stores.centre { justify-content: center; margin: 0 0 20px; }
-    .store { display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px 9px 14px; border-radius: 12px; background: #000; color: #fff; text-decoration: none; border: 1px solid #000; transition: transform 0.15s ease, box-shadow 0.15s ease; }
-    .store:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(28, 26, 23, 0.18); }
-    .store span { display: flex; flex-direction: column; font-size: 18px; font-weight: 600; line-height: 1.1; }
-    .store small { font-size: 11px; font-weight: 500; opacity: 0.85; }
-    .cta .store { border-color: color-mix(in srgb, var(--accent-ink) 30%, transparent); }
-    .hero { padding: 56px 0 24px; display: grid; gap: 40px; align-items: center; }
-    @media (min-width: 860px) { .hero { grid-template-columns: 1.1fr 0.9fr; padding: 72px 0 40px; } }
-    .hero h1 { font-size: clamp(40px, 7vw, 64px); line-height: 1.02; margin: 0 0 16px; }
-    .hero h1 em { font-style: normal; color: var(--accent); }
-    .hero p.lead { font-size: 20px; color: var(--muted); margin: 0 0 28px; max-width: 480px; }
-    .row { display: flex; gap: 12px; flex-wrap: wrap; }
-    .fine { color: var(--muted); font-size: 14px; margin-top: 14px; }
-
-    .stage { position: relative; display: flex; justify-content: center; min-height: 560px; }
-    .phone { width: 280px; border-radius: 40px; border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow); overflow: hidden; }
-    .phone img { width: 100%; }
-    .stage .phone { animation: float 7s ease-in-out infinite; }
-    .bubble { position: absolute; left: 50%; bottom: 36px; transform: translateX(-50%); width: 290px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 12px 14px; box-shadow: 0 18px 40px rgba(28, 26, 23, 0.16); font-size: 15px; animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.6s both; }
-    .bubble .q { color: var(--muted); font-size: 13px; margin-bottom: 4px; }
-    .bubble .a { display: flex; gap: 8px; align-items: flex-start; }
-    .bubble .a::before { content: "✦"; color: var(--accent); }
-    .cursor { display: inline-block; width: 2px; height: 1em; background: var(--ink); vertical-align: -0.15em; margin-left: 1px; animation: blink 1s steps(2) infinite; }
-    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-    @keyframes rise { from { opacity: 0; transform: translate(-50%, 16px); } to { opacity: 1; transform: translate(-50%, 0); } }
-    @keyframes blink { to { visibility: hidden; } }
-
-    .marquee { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 14px 0; margin: 24px 0 0; overflow: hidden; white-space: nowrap; color: var(--muted); font-size: 15px; }
-    .marquee span { display: inline-block; padding-right: 48px; animation: slide 28s linear infinite; }
-    @keyframes slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-
-    section.features { padding: 48px 0 0; }
-    .feature { display: grid; gap: 28px; align-items: center; padding: 40px 0; border-bottom: 1px solid var(--border); }
-    .feature:last-child { border-bottom: 0; }
-    @media (min-width: 860px) { .feature { grid-template-columns: 1fr 1fr; gap: 56px; padding: 56px 0; } .feature.flip .text { order: 2; } }
-    .feature h2 { font-size: clamp(28px, 4vw, 38px); line-height: 1.1; margin: 0 0 12px; }
-    .feature p { color: var(--muted); font-size: 18px; margin: 0 0 14px; }
-    .feature .tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
-    .feature .shot { display: flex; justify-content: center; }
-    .feature .phone { width: 260px; }
-    /* The content is visible as plain HTML; only with scripts running does it fade in. */
-    html.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
-    html.js .reveal.in { opacity: 1; transform: none; }
-    html.js .reveal.delay { transition-delay: 0.15s; }
-
-    .organisers { display: grid; gap: 28px; align-items: center; padding: 48px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    @media (min-width: 860px) { .organisers { grid-template-columns: 0.9fr 1.1fr; gap: 56px; padding: 64px 0; } }
-    .organisers h2 { font-size: clamp(28px, 4vw, 38px); line-height: 1.1; margin: 0 0 12px; }
-    .organisers p { color: var(--muted); font-size: 18px; margin: 0 0 18px; }
-    .organisers .tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
-    .wide img { width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--border); box-shadow: 0 18px 40px rgba(28, 26, 23, 0.14); }
-    .steps { padding: 56px 0; }
-    .steps h2 { text-align: center; font-size: clamp(28px, 4vw, 38px); margin: 0 0 32px; }
-    .grid3 { display: grid; gap: 16px; }
-    @media (min-width: 720px) { .grid3 { grid-template-columns: repeat(3, 1fr); } }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 22px; }
-    .card .n { width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-weight: 700; margin-bottom: 12px; }
-    .card h3 { margin: 0 0 6px; font-size: 19px; }
-    .card p { margin: 0; color: var(--muted); font-size: 16px; }
-
-    .cta { margin: 24px 0 56px; background: var(--accent); color: var(--accent-ink); border-radius: 28px; padding: 44px 24px; text-align: center; }
-    .cta h2 { font-size: clamp(30px, 5vw, 44px); margin: 0 0 10px; }
-    .cta p { margin: 0 auto 24px; max-width: 520px; opacity: 0.9; font-size: 18px; }
-    .cta .btn { background: var(--bg); color: var(--ink); border-color: transparent; }
-    .cta .btn.ghost { background: transparent; color: var(--accent-ink); border-color: color-mix(in srgb, var(--accent-ink) 40%, transparent); }
-
-    footer { padding: 0 0 48px; color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
-    footer a { color: var(--muted); }
-
-    @media (prefers-reduced-motion: reduce) {
-      .stage .phone, .bubble, .marquee span, .cursor { animation: none; }
-      html.js .reveal { opacity: 1; transform: none; transition: none; }
+    .menu { display: flex; gap: 22px; font-size: 15px; font-weight: 600; }
+    .menu a { color: #fff; text-decoration: none; opacity: 0.88; }
+    .menu a:hover { opacity: 1; }
+    .copy { margin-top: auto; padding: 0 0 clamp(32px, 6vw, 64px); }
+    .hero h1 { font-size: clamp(38px, 6vw, 64px); line-height: 1.05; max-width: 12em; }
+    .hero .lead { margin-top: 14px; font-size: 18px; max-width: 30em; opacity: 0.92; }
+    .hero .btn { margin-top: 22px; background: #2f6b4f; color: #fff; }
+    .hero .fine { font-size: 14px; opacity: 0.75; margin-top: 12px; }
+    @media (min-width: 900px) {
+      .hero-photo { left: 50%; }
+      .hero-photo::after { background: linear-gradient(90deg, #1c1a17 0%, rgba(28,26,23,0) 28%); }
+      .copy { max-width: 46%; margin-top: 0; margin-bottom: auto; padding-top: 12vh; }
     }
+    @media (max-width: 640px) { .menu a:not(.keep) { display: none; } }
+
+    /* Screenshot strip */
+    .strip { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; margin-top: 22px; padding-bottom: 8px; }
+    .shot { flex: none; width: min(46vw, 220px); scroll-snap-align: start; }
+    .phone { border-radius: 26px; overflow: hidden; border: 5px solid #1c1a17; background: #fff; }
+    .shot p { font-size: 15px; font-weight: 600; margin-top: 10px; }
+
+    /* Quiz */
+    .quizband { background: var(--alt); }
+    .qgrid { display: grid; gap: 28px; align-items: start; }
+    @media (min-width: 860px) { .qgrid { grid-template-columns: 1fr 1.1fr; gap: 48px; } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 20px; }
+    .qhead { display: flex; justify-content: space-between; font-size: 14px; }
+    .linkbtn { background: none; border: 0; color: var(--muted); font: 600 15px inherit; font-family: inherit; cursor: pointer; padding: 8px 0; }
+    .bar { height: 6px; background: var(--alt); border-radius: 9px; margin: 12px 0 16px; overflow: hidden; }
+    .bar i { display: block; height: 100%; background: var(--accent); transition: width 0.3s; }
+    .qtitle { font-family: Georgia, serif; font-weight: 400; font-size: 25px; line-height: 1.15; }
+    .opt { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; background: var(--surface); color: var(--ink); border: 1.5px solid var(--border); border-radius: 14px; padding: 12px 14px; margin-top: 9px; font: 500 16px/1.3 inherit; font-family: inherit; cursor: pointer; min-height: 52px; }
+    .opt:hover { border-color: var(--accent); }
+    .opt .ic { flex: none; width: 30px; height: 30px; border-radius: 9px; background: var(--alt); display: grid; place-items: center; font-size: 11px; font-weight: 700; color: var(--accent); }
+    .opt[aria-pressed="true"] { border-color: var(--accent); background: var(--soft); }
+    .opt[aria-pressed="true"] .ic { background: var(--accent); color: var(--accent-ink); }
+    .qnav { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; }
+    .feat { display: grid; grid-template-columns: 72px 1fr; gap: 14px; align-items: center; border: 1px solid var(--border); border-radius: 16px; padding: 10px; margin-top: 10px; }
+    .feat .phone { border-width: 3px; border-radius: 11px; }
+    .feat h4 { font-size: 16px; }
+    .feat p { font-size: 14px; color: var(--muted); }
+    .feat .why { font-size: 13px; font-weight: 600; color: var(--accent); margin-top: 3px; }
+    .ticks p { margin-top: 12px; }
+    .ticks b { color: var(--accent); margin-right: 8px; }
+
+    /* Three things, steps, stores, organisers */
+    .two { display: grid; gap: 32px; align-items: start; }
+    @media (min-width: 860px) { .two { grid-template-columns: 1fr 1fr; gap: 48px; } }
+    .steps { display: grid; gap: 12px; margin-top: 18px; }
+    .step { display: flex; gap: 14px; align-items: flex-start; }
+    .step .n { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-weight: 700; display: grid; place-items: center; }
+    .step p { color: var(--muted); font-size: 16px; }
+    .stores { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+    .store { display: inline-flex; align-items: center; gap: 10px; background: #1c1a17; color: #fff; border-radius: 12px; padding: 9px 16px; text-decoration: none; font-weight: 600; font-size: 16px; line-height: 1.1; box-shadow: inset 0 0 0 1px #3a3731; }
+    .store small { display: block; font-size: 10px; font-weight: 400; opacity: 0.8; }
+    .fine { font-size: 14px; }
+    .org { background: var(--accent); color: var(--accent-ink); border-radius: 22px; padding: 28px; }
+    .org .btn { background: var(--accent-ink); color: var(--accent); margin-top: 16px; }
+    footer { background: #1c1a17; color: #d9d5ca; padding: 36px 0; font-size: 15px; }
+    footer .brand { margin-bottom: 10px; }
+    footer a { color: #d9d5ca; text-decoration: none; display: inline-block; margin: 8px 20px 0 0; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .bar i { transition: none; } }
   </style>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-v2-32.png" /><link rel="icon" type="image/png" sizes="192x192" href="/favicon-v2-192.png" /><link rel="apple-touch-icon" href="/apple-touch-icon-v2.png" /></head>
 <body>
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="#"><img src="img/logo.svg" alt="" width="32" height="32" />Dayli</a>
-    <nav>
-      <a href="#features">Features</a>
-      <a href="whats-on/">What's on</a>
-      <a href="#hq">Dayli HQ</a>
-      <a href="support.html">Support</a>
-      <a href="https://apps.apple.com/gb/app/dayli/id6767814466">App Store</a>
-      <a href="https://play.google.com/store/apps/details?id=uk.co.dayli.app">Google Play</a>
-    </nav>
-    <div class="row" style="gap: 8px">
-      <a class="btn primary small" href="https://daylihq.co.uk">Dayli HQ</a>
+<header class="hero">
+  <div class="hero-photo" role="img" aria-label="Friends laughing together at a party"></div>
+  <div class="wrap hero-in">
+    <div class="top">
+      <a class="brand" href="./"><img src="img/logo.svg" alt="" width="32" height="32" />Dayli</a>
+      <nav class="menu"><a class="keep" href="#quiz">Find your Dayli</a><a href="#how">How it works</a><a href="whats-on/">What's on</a><a href="https://daylihq.co.uk">Organisers</a></nav>
+    </div>
+    <div class="copy">
+      <h1 class="serif">More nights like this. Less &ldquo;when are you free?&rdquo;</h1>
+      <p class="lead">Dayli is the shared calendar that finds the time, shows what's on, and sends the plan. For family, friends and the club.</p>
+      <a class="btn" href="#quiz">Find your Dayli</a>
+      <p class="fine">Free on iPhone and Android. No tracking.</p>
+      <p class="fine" id="founders" hidden>Dayli&rsquo;s first 500 accounts get Dayli Plus free for 12 months.</p>
     </div>
   </div>
 </header>
 
-<main class="wrap">
-  <section class="hero">
-    <div>
-      <h1 class="serif">One calendar for the <em>people in your life</em>.</h1>
-      <p class="lead">Dayli is a shared calendar for your household, your friends, your club. Everyone sees the same plans, and you can just ask it things.</p>
-      <div class="stores">
+<main>
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">See it in action</div>
+      <h2 class="serif" style="margin-top: 6px">From group chat to plan in a minute</h2>
+      <div class="strip">
+        <div class="shot"><div class="phone"><img src="img/month.webp" width="780" height="1688" alt="A family's shared month calendar" fetchpriority="high" /></div><p>Everyone's plans in one place</p></div>
+        <div class="shot"><div class="phone"><img loading="lazy" src="img/ask.webp" width="780" height="1688" alt="Ask Dayli finding a dinner slot that suits everyone" /></div><p>Ask when you're all free</p></div>
+        <div class="shot"><div class="phone"><img loading="lazy" src="img/public_event.webp" width="780" height="1688" alt="A comedy night with friends going and a Get tickets button" /></div><p>See what's on near you</p></div>
+        <div class="shot"><div class="phone"><img loading="lazy" src="img/poll.webp" width="780" height="1688" alt="A date poll with everyone's answers" /></div><p>Let everyone vote on a date</p></div>
+        <div class="shot"><div class="phone"><img loading="lazy" src="img/memory.webp" width="780" height="1688" alt="A memory from Sam, a night out with friends" /></div><p>Share the night's photos</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="quizband" id="quiz">
+    <div class="wrap qgrid">
+      <div>
+        <div class="eyebrow">5 quick questions</div>
+        <h2 class="serif" style="margin-top: 6px">What would Dayli do for you?</h2>
+        <p class="muted" style="margin-top: 10px">Tell us how you plan and we'll show you the three things in Dayli that would help most. Takes 30 seconds.</p>
+      </div>
+      <div class="card" id="quizcard" aria-live="polite">
+        <noscript>Get Dayli free on the App Store or Google Play.</noscript>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap two">
+      <div>
+        <h2 class="serif">Three things Dayli does</h2>
+        <div class="ticks">
+          <p><b>1</b><strong>Finds the time.</strong> <span class="muted">Ask, and it checks everyone's calendar.</span></p>
+          <p><b>2</b><strong>Shows what's on.</strong> <span class="muted">Events near you, and which friends are going.</span></p>
+          <p><b>3</b><strong>Sends the plan.</strong> <span class="muted">An invite or a date poll, straight into everyone's calendar.</span></p>
+        </div>
+      </div>
+      <div>
+        <h2 class="serif">Up and running in a minute</h2>
+        <div class="steps">
+          <div class="step"><div class="n">1</div><div><h3>Sign in with your email</h3><p>A six-digit code, no password. Sign in with Apple on iPhone.</p></div></div>
+          <div class="step"><div class="n">2</div><div><h3>Start a calendar</h3><p>Name it and share the join code with the people in it. Or join one you've been sent.</p></div></div>
+          <div class="step"><div class="n">3</div><div><h3>Say what's happening</h3><p>Type or speak a sentence. Dayli makes the event and tells the others.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="get" style="padding-top: 0">
+    <div class="wrap two">
+      <div>
+        <h2 class="serif">Try it with the people you plan with.</h2>
+        <div class="stores">
         <a class="store" href="https://apps.apple.com/gb/app/dayli/id6767814466" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-2.99-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.89 1.15 9.14.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.39-.92-2.4-3.66zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.66 1.37-.58.67-1.09 1.75-.96 2.79 1.02.08 2.05-.52 2.68-1.27z"/></svg><span><small>Download on the</small>App Store</span></a>
         <a class="store" href="https://play.google.com/store/apps/details?id=uk.co.dayli.app" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#34A853" d="M3.6 2.3 13.4 12l-9.8 9.7c-.2-.2-.3-.6-.3-1V3.3c0-.4.1-.8.3-1z"/><path fill="#FBBC04" d="m17.2 8.2 3.2 1.8c1 .6 1 1.5 0 2.1l-3.2 1.8L13.4 12z"/><path fill="#4285F4" d="M13.4 12 3.6 21.7c.4.4 1 .4 1.7 0l11.9-6.7z"/><path fill="#EA4335" d="M3.6 2.3c.4-.4 1-.4 1.7 0l11.9 6.7L13.4 12z"/></svg><span><small>Get it on</small>Google Play</span></a>
+        </div>
+        <p class="fine muted" style="margin-top: 12px">Free on iPhone and Android. No tracking.</p>
       </div>
-      <p class="fine">Free on iPhone and Android. No tracking.</p>
-      <p class="fine" id="founders" hidden>Dayli’s first 500 accounts get Dayli Plus free for 12 months.</p>
-    </div>
-    <div class="stage">
-      <div class="phone"><img src="img/month.webp" width="780" height="1688" alt="Dayli month view with a family's shared events" fetchpriority="high" /></div>
-      <div class="bubble">
-        <div class="q">You: <span id="typed"></span><span class="cursor"></span></div>
-        <div class="a"><span id="answer">Tomorrow: Sam's work trip, and you're free after 2.</span></div>
+      <div class="org">
+        <h2 class="serif" style="font-size: 26px">Run a team, a game or an event?</h2>
+        <p style="margin-top: 8px">List events and sell tickets, run fixtures and the team sheet, and see who's going, with Dayli HQ.</p>
+        <a class="btn" href="https://daylihq.co.uk">Go to Dayli HQ</a>
       </div>
     </div>
   </section>
-
-  <div class="marquee" aria-hidden="true"><span>Shared calendars · Say it, it's in · Memories · Events near you · Ask Dayli · Find a time · Date polls · Invitation pages · Photo frames · Weather on your day · Shared calendars · Say it, it's in · Memories · Events near you · Ask Dayli · Find a time · Date polls · Invitation pages · Photo frames · Weather on your day ·</span></div>
-
-  <section class="features" id="features">
-    <div class="feature">
-      <div class="text reveal">
-        <span class="tag">Shared</span>
-        <h2 class="serif">Everyone sees the same plans.</h2>
-        <p>One calendar per household or group. Colours per person, a merged view across all your calendars, and changes appear on everyone's phone the moment they're made.</p>
-      </div>
-      <div class="shot reveal delay"><div class="phone"><img loading="lazy" src="img/month.webp" width="780" height="1688" alt="Month view with a family's shared calendar entries and the Memories row" /></div></div>
-    </div>
-
-    <div class="feature flip">
-      <div class="text reveal">
-        <span class="tag">Memories</span>
-        <h2 class="serif">Share the day's memories.</h2>
-        <p>Snap a photo in the app and it sits at the top of your friends' calendars for 24 hours, then stays on that day for everyone in the calendar, and on your photo frame.</p>
-      </div>
-      <div class="shot reveal delay"><div class="phone"><img loading="lazy" src="img/memory.webp" width="780" height="1688" alt="A memory from Sam, a walk in the woods, with a heart to send" /></div></div>
-    </div>
-
-    <div class="feature">
-      <div class="text reveal">
-        <span class="tag">Your day</span>
-        <h2 class="serif">A brief, not a list.</h2>
-        <p>Tap a day and Dayli tells you what matters: who's waiting on an answer, what clashes, what the weather's doing. Then the timeline, and the photos from that day.</p>
-      </div>
-      <div class="shot reveal delay"><div class="phone"><img loading="lazy" src="img/day.webp" width="780" height="1688" alt="Day view with a Today brief and the photos on that day" /></div></div>
-    </div>
-
-    <div class="feature flip">
-      <div class="text reveal">
-        <span class="tag">Ask Dayli</span>
-        <h2 class="serif">Just ask.</h2>
-        <p>"When are Sam and I both free for dinner next week?" and Dayli finds the evening that works, then invites them. "What's on tomorrow?" and "Move gym to 8" work too, typed or spoken.</p>
-      </div>
-      <div class="shot reveal delay"><div class="phone"><img loading="lazy" src="img/ask.webp" width="780" height="1688" alt="Ask Dayli finding a dinner slot that suits everyone" /></div></div>
-    </div>
-
-    <div class="feature">
-      <div class="text reveal">
-        <span class="tag">Say it, it's in</span>
-        <h2 class="serif">Type it once.</h2>
-        <p>"Archery every Tuesday at 6pm and football every Saturday at 10am" becomes two repeating calendar entries. Photograph a letter or a poster and the dates come out of it.</p>
-      </div>
-      <div class="shot reveal delay"><div class="phone"><img loading="lazy" src="img/smartadd.webp" width="780" height="1688" alt="Smart add making two repeating entries from one sentence" /></div></div>
-    </div>
-
-    <div class="feature flip">
-      <div class="text reveal">
-        <span class="tag">Events near you</span>
-        <h2 class="serif">Find something to do.</h2>
-        <p>Gigs, classes, markets and quiz nights near you, from organisers who list on Dayli. Filter by when, what, price and distance, or by when you're free. Tap I'm going and it's in your calendar with the ticket link.</p>
-        <p><a class="btn" href="whats-on/">What's on near you</a></p>
-      </div>
-      <div class="shot reveal delay"><div class="phone"><img loading="lazy" src="img/events.webp" width="780" height="1688" alt="Discover: public events near Hackney with filters" /></div></div>
-    </div>
-
-    <div class="feature">
-      <div class="text reveal">
-        <span class="tag">Friends going</span>
-        <h2 class="serif">See who else is up for it.</h2>
-        <p>Every event shows which of your friends are going. Share it, add it to the family calendar, and get your tickets from the organiser's own page.</p>
-      </div>
-      <div class="shot reveal delay"><div class="phone"><img loading="lazy" src="img/public_event.webp" width="780" height="1688" alt="A public event with friends going and a Get tickets button" /></div></div>
-    </div>
-
-    <div class="feature flip">
-      <div class="text reveal">
-        <span class="tag">The big ones</span>
-        <h2 class="serif">Plan it properly.</h2>
-        <p>Give an event an invitation page with a cover photo, the details and a guest list. Invite people who aren't on Dayli with a link. Add the photos afterwards.</p>
-      </div>
-      <div class="shot reveal delay"><div class="phone"><img loading="lazy" src="img/event.webp" width="780" height="1688" alt="An invitation page with Going, Maybe and Can't go" /></div></div>
-    </div>
-
-    <div class="feature">
-      <div class="text reveal">
-        <span class="tag">Date polls</span>
-        <h2 class="serif">Pick a date together.</h2>
-        <p>Offer a few dates, everyone taps yes, no or maybe, and when you close the poll the event is made and everyone is invited.</p>
-      </div>
-      <div class="shot reveal delay"><div class="phone"><img loading="lazy" src="img/poll.webp" width="780" height="1688" alt="A date poll with everyone's answers" /></div></div>
-    </div>
-
-  </section>
-
-  <section class="organisers" id="hq">
-    <div class="text reveal">
-      <span class="tag">Dayli HQ</span>
-      <h2 class="serif">Run a team, a game or an event?</h2>
-      <p>Dayli HQ is where organisers run things: sports teams with fixtures, the squad and match fees; weekly games like five-a-side with the team sheet and who's paid; and events with tickets. Everything you set up lands in your players' and guests' Dayli calendars.</p>
-      <div class="row" style="gap: 12px; flex-wrap: wrap">
-        <a class="btn primary" href="https://daylihq.co.uk">Go to Dayli HQ</a>
-        <a class="btn" href="https://daylihq.co.uk/app/">Sign in</a>
-      </div>
-    </div>
-    <div class="wide reveal delay"><img loading="lazy" src="img/hq-teams.webp" width="1600" height="1000" alt="Dayli HQ: a five-a-side team sheet with who has paid" /></div>
-  </section>
-
-  <section class="steps">
-    <h2 class="serif reveal">Up and running in a minute</h2>
-    <div class="grid3">
-      <div class="card reveal"><div class="n">1</div><h3>Sign in with your email</h3><p>A six-digit code, no password. Sign in with Apple on iPhone.</p></div>
-      <div class="card reveal delay"><div class="n">2</div><h3>Start a calendar</h3><p>Name it, share the join code with the people in it. Or join one you've been sent.</p></div>
-      <div class="card reveal delay"><div class="n">3</div><h3>Say what's happening</h3><p>Type or speak a sentence. Dayli makes the event and tells the others.</p></div>
-    </div>
-  </section>
-
-  <section class="cta reveal">
-    <h2 class="serif">Try it with the people you plan with.</h2>
-    <p>Get Dayli for iPhone or Android.</p>
-    <div class="stores centre">
-        <a class="store" href="https://apps.apple.com/gb/app/dayli/id6767814466" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-2.99-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.89 1.15 9.14.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.39-.92-2.4-3.66zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.66 1.37-.58.67-1.09 1.75-.96 2.79 1.02.08 2.05-.52 2.68-1.27z"/></svg><span><small>Download on the</small>App Store</span></a>
-        <a class="store" href="https://play.google.com/store/apps/details?id=uk.co.dayli.app" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#34A853" d="M3.6 2.3 13.4 12l-9.8 9.7c-.2-.2-.3-.6-.3-1V3.3c0-.4.1-.8.3-1z"/><path fill="#FBBC04" d="m17.2 8.2 3.2 1.8c1 .6 1 1.5 0 2.1l-3.2 1.8L13.4 12z"/><path fill="#4285F4" d="M13.4 12 3.6 21.7c.4.4 1 .4 1.7 0l11.9-6.7z"/><path fill="#EA4335" d="M3.6 2.3c.4-.4 1-.4 1.7 0l11.9 6.7L13.4 12z"/></svg><span><small>Get it on</small>Google Play</span></a>
-      </div>
-    <div class="row" style="justify-content: center">
-      <a class="btn" href="https://daylihq.co.uk">Run a team or events? Dayli HQ</a>
-    </div>
-  </section>
-
-  <footer>
-    <span>© Dayli</span>
-    <a href="whats-on/">What's on near you</a>
-    <a href="privacy.html">Privacy policy</a>
-    <a href="terms.html">Terms of use</a>
-    <a href="support.html">Support</a>
-    <a href="mailto:admin@daylihq.co.uk">admin@daylihq.co.uk</a>
-  </footer>
 </main>
 
-<script src="config.js?v=b6ad3cb"></script>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="./"><img src="img/logo.svg" alt="" width="32" height="32" />Dayli</a>
+    <p>The shared calendar for the people you plan with.</p>
+    <a href="whats-on/">What's on near you</a>
+    <a href="https://daylihq.co.uk">Dayli HQ for organisers</a>
+    <a href="support.html">Support</a>
+    <a href="privacy.html">Privacy policy</a>
+    <a href="terms.html">Terms of use</a>
+    <a href="mailto:admin@daylihq.co.uk">admin@daylihq.co.uk</a>
+    <p class="fine" style="margin-top: 14px; opacity: 0.7">&copy; Dayli</p>
+  </div>
+</footer>
+
+<script src="config.js?v=ee17d18"></script>
 <script>
   // The "first 500" line: only while founder places are left (a yes or no
   // from founder_places_open(), never a count). Stays hidden on any failure.
@@ -310,44 +230,142 @@
   })();
 </script>
 <script>
+  // "Find your Dayli": five questions, then the three features that fit.
+  // Each answer adds points to features; the top three are shown with the
+  // answer that counted most as the reason. Organisers go to Dayli HQ.
   (function () {
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    // Scroll reveals
-    var items = document.querySelectorAll('.reveal');
-    // Belt and braces: whatever happens below, everything is visible after a moment.
-    setTimeout(function () { items.forEach(function (el) { el.classList.add('in'); }); }, 1500);
-    if (reduce || !('IntersectionObserver' in window)) {
-      items.forEach(function (el) { el.classList.add('in'); });
-    } else {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-      }, { rootMargin: '0px 0px -10% 0px', threshold: 0.1 });
-      items.forEach(function (el) { io.observe(el); });
-    }
-    // Typed questions in the hero bubble
-    var pairs = [
-      ["what's on tomorrow?", "Tomorrow: Sam's work trip, and you're free after 2."],
-      ['move gym to 8', 'Gym moved to 08:00 on Tuesday. Want me to tell Sam?'],
-      ['when are Jo and I both free?', 'Thursday 7 to 9pm, or Saturday afternoon.'],
-      ['dinner with mum friday at 7', "Added: Dinner with mum, Fri 19:00. Mum's invited."]
+    var card = document.getElementById('quizcard');
+    if (!card) return;
+    var ua = navigator.userAgent || '';
+    var getUrl = /iPhone|iPad|iPod/.test(ua) ? 'https://apps.apple.com/gb/app/dayli/id6767814466'
+      : /Android/.test(ua) ? 'https://play.google.com/store/apps/details?id=uk.co.dayli.app' : '#get';
+    var F = {
+      shared: { img: 'month', t: 'A shared calendar', d: 'Everyone sees the same plans, each in their own colour.' },
+      ask: { img: 'ask', t: 'Ask Dayli to find a time', d: '“When are we all free on Sunday?” and it picks the slot.' },
+      poll: { img: 'poll', t: 'Date polls', d: 'Everyone taps the dates that suit. No chasing replies.' },
+      brief: { img: 'day', t: 'The morning brief', d: 'Each day starts with birthdays, plans and who’s waiting on you.' },
+      smart: { img: 'smartadd', t: 'Say it, it’s in', d: '“Football every Saturday 10am” becomes a weekly entry.' },
+      events: { img: 'public_event', t: 'Events near you', d: 'Gigs, comedy and markets nearby, and which friends are going.' },
+      memories: { img: 'memory', t: 'The day’s memories', d: 'Share photos from the night with the people who were there.' }
+    };
+    var Q = [
+      { q: 'Who do you plan with?', o: [
+        ['FA', 'My family', { shared: 3 }, 'you plan with family', 'family', 'your family'],
+        ['FR', 'Friends', { events: 2, poll: 2 }, 'you plan with friends', 'group of friends', 'your friends'],
+        ['PA', 'My partner', { shared: 2, events: 2 }, 'you plan as a couple', 'couple', 'the two of you'],
+        ['TM', 'A team or club', { poll: 3, smart: 2 }, 'you run a team or club', 'team or club', 'your team or club'],
+        ['EV', 'I run events or a venue', {}, '', 'organiser', '']] },
+      { q: 'What’s the hardest part?', o: [
+        ['1', 'Finding a time everyone is free', { ask: 4 }, 'finding a time is hard'],
+        ['2', 'Getting people to reply', { poll: 4 }, 'getting replies is hard'],
+        ['3', 'Remembering who’s doing what', { shared: 2, brief: 3 }, 'remembering who’s doing what'],
+        ['4', 'Finding things to do', { events: 4 }, 'you want things to do'],
+        ['5', 'Keeping it all in my head', { brief: 3, smart: 2 }, 'you keep it all in your head']] },
+      { q: 'How do you plan now?', o: [
+        ['GC', 'Group chat', { ask: 2, poll: 1 }, 'you plan in the group chat', 'plans in the group chat'],
+        ['PH', 'My phone calendar', { shared: 2 }, 'you already use a calendar', 'uses a phone calendar'],
+        ['FC', 'Paper or the fridge', { shared: 3 }, 'it’s on the fridge now', 'keeps it on the fridge'],
+        ['HD', 'In my head', { brief: 2, smart: 2 }, 'it’s all in your head', 'keeps it all in their head'],
+        ['NO', 'Someone else does', { shared: 2, brief: 1 }, 'someone else organises', 'lets someone else organise']] },
+      { q: 'How busy is a normal week?', o: [
+        ['1', 'Pretty calm', { events: 1, memories: 1 }, ''],
+        ['2', 'Busy', { brief: 1, smart: 1 }, ''],
+        ['3', 'Chaos', { brief: 2, smart: 2 }, 'your weeks are chaos']] },
+      { q: 'What would you love Dayli to do?', o: [
+        ['BR', 'Tell me what’s on each morning', { brief: 4 }, 'you want a morning brief'],
+        ['SA', 'Add things when I just say them', { smart: 4 }, 'you want to just say it'],
+        ['EV', 'Show me things to do nearby', { events: 4 }, 'you want things to do'],
+        ['PH', 'Keep photos of our days', { memories: 4 }, 'you want to keep the memories'],
+        ['PO', 'Sort the date for me', { ask: 2, poll: 2 }, 'you want the date sorted']] }
     ];
-    var typed = document.getElementById('typed'), answer = document.getElementById('answer');
-    if (!typed || !answer) return;
-    if (reduce) { typed.textContent = pairs[0][0]; answer.textContent = pairs[0][1]; return; }
-    var i = 0;
-    function run() {
-      var q = pairs[i][0], a = pairs[i][1], n = 0;
-      typed.textContent = ''; answer.style.opacity = '0';
-      var t = setInterval(function () {
-        typed.textContent = q.slice(0, ++n);
-        if (n >= q.length) {
-          clearInterval(t);
-          setTimeout(function () { answer.textContent = a; answer.style.transition = 'opacity 0.4s'; answer.style.opacity = '1'; }, 350);
-          setTimeout(function () { i = (i + 1) % pairs.length; run(); }, 4200);
-        }
-      }, 45);
+    // Every question takes as many answers as fit.
+    var step = 0, ans = Q.map(function () { return []; });
+    function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    function opts(q, sel) {
+      return q.o.map(function (o, i) {
+        return '<button type="button" class="opt" data-i="' + i + '" aria-pressed="' + (sel.indexOf(i) >= 0) + '"><span class="ic">' + o[0] + '</span>' + esc(o[1]) + '</button>';
+      }).join('');
     }
-    run();
+    function again() { ans = Q.map(function () { return []; }); step = 0; render(); }
+    // Only "I run events or a venue" on the first question: Dayli HQ instead.
+    function onlyOrganiser() { return ans[0].length === 1 && ans[0][0] === 4; }
+    function qView() {
+      var q = Q[step], sel = ans[step];
+      card.innerHTML = '<div class="qhead"><b>Question ' + (step + 1) + ' of 5</b><button type="button" class="linkbtn" id="qskip" style="padding:0">Skip</button></div>' +
+        '<div class="bar"><i style="width:' + (step + 1) * 20 + '%"></i></div>' +
+        '<h3 class="qtitle">' + esc(q.q) + '</h3><p class="muted" style="font-size:14px;margin-top:4px">Pick all that fit.</p>' +
+        opts(q, sel) +
+        '<div class="qnav">' + (step > 0 ? '<button type="button" class="linkbtn" id="qback">&larr; Back</button>' : '<span></span>') +
+        '<button type="button" class="btn" id="qnext"' + (sel.length ? '' : ' disabled') + '>' + (step === 4 ? 'See my Dayli' : 'Next') + '</button></div>';
+      function forward() {
+        if (step === 0 && onlyOrganiser()) step = 'org';
+        else step = step < 4 ? step + 1 : 'result';
+        render();
+        var top = card.getBoundingClientRect().top;
+        if (top < 0) card.scrollIntoView({ block: 'start' });
+      }
+      card.querySelectorAll('.opt').forEach(function (b) {
+        b.onclick = function () {
+          var i = +b.dataset.i;
+          ans[step] = sel.indexOf(i) >= 0 ? sel.filter(function (x) { return x !== i; }) : sel.concat([i]).sort();
+          render();
+          var same = card.querySelector('.opt[data-i="' + i + '"]');
+          if (same) same.focus();
+        };
+      });
+      if (step > 0) document.getElementById('qback').onclick = function () { step -= 1; render(); };
+      document.getElementById('qnext').onclick = forward;
+      document.getElementById('qskip').onclick = forward;
+    }
+    function list(words) {
+      return words.length < 2 ? words.join('') : words.slice(0, -1).join(', ') + ' and ' + words[words.length - 1];
+    }
+    function resultView() {
+      var score = {}, why = {}, order = Object.keys(F);
+      ans.forEach(function (a, qi) {
+        a.forEach(function (i) {
+          var o = Q[qi].o[i];
+          Object.keys(o[2]).forEach(function (k) {
+            score[k] = (score[k] || 0) + o[2][k];
+            if (o[3] && (!why[k] || o[2][k] >= 3)) why[k] = o[3];
+          });
+        });
+      });
+      var top = order.filter(function (k) { return score[k]; }).sort(function (a, b) { return score[b] - score[a] || order.indexOf(a) - order.indexOf(b); }).slice(0, 3);
+      order.forEach(function (k) { if (top.length < 3 && top.indexOf(k) < 0) top.push(k); });
+      var whos = ans[0].filter(function (i) { return i !== 4; });
+      var busy = ans[3].indexOf(2) >= 0 ? 'busy ' : '';
+      var name = 'Your three to start with';
+      if (whos.length === 1) {
+        name = 'For a ' + busy + Q[0].o[whos[0]][4] + (ans[2].length === 1 ? ' that ' + Q[2].o[ans[2][0]][4] : '');
+      } else if (whos.length > 1) {
+        name = 'For ' + list(whos.map(function (i) { return Q[0].o[i][5]; }));
+      }
+      var alsoOrg = ans[0].indexOf(4) >= 0;
+      card.innerHTML = '<div class="eyebrow">Your Dayli</div><h3 class="qtitle" style="margin-top:6px">' + esc(name) + '</h3>' +
+        '<p class="muted" style="font-size:15px;margin-top:6px">These three would save you the most back-and-forth.</p>' +
+        top.map(function (k) {
+          return '<div class="feat"><div class="phone"><img src="img/' + F[k].img + '.webp" width="780" height="1688" alt="" /></div><div><h4>' + esc(F[k].t) + '</h4><p>' + esc(F[k].d) + '</p>' +
+            (why[k] ? '<p class="why">Because ' + esc(why[k]) + '</p>' : '') + '</div></div>';
+        }).join('') +
+        '<a class="btn" style="display:block;text-align:center;margin-top:16px" href="' + getUrl + '">Get Dayli, free</a>' +
+        (alsoOrg ? '<p class="muted" style="font-size:14px;text-align:center;margin-top:10px">Running events too? <a href="https://daylihq.co.uk">Dayli HQ</a> is for that.</p>' : '') +
+        '<div style="text-align:center;margin-top:6px"><button type="button" class="linkbtn" id="qagain">Start again</button></div>';
+      document.getElementById('qagain').onclick = again;
+    }
+    function orgView() {
+      card.innerHTML = '<div class="eyebrow">Dayli HQ is for you</div><h3 class="qtitle" style="margin-top:6px">You run events or a venue</h3>' +
+        '<div class="ticks"><p><b>&#10003;</b>Make an event in one short form, with a poster made for you</p>' +
+        '<p><b>&#10003;</b>Free or paid tickets, early bird and codes</p>' +
+        '<p><b>&#10003;</b>See who’s going and check them in at the door</p></div>' +
+        '<a class="btn" style="display:block;text-align:center;margin-top:18px" href="https://daylihq.co.uk">Go to Dayli HQ</a>' +
+        '<div style="text-align:center;margin-top:6px"><button type="button" class="linkbtn" id="qagain">Start again</button></div>';
+      document.getElementById('qagain').onclick = again;
+    }
+    function render() {
+      if (step === 'result') resultView(); else if (step === 'org') orgView(); else qView();
+    }
+    render();
   })();
 </script>
 </body>

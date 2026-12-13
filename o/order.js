@@ -2,7 +2,10 @@
  * the tickets email (daylicalendar.co.uk/o/?k=<token>). Shows the tickets'
  * QR codes, adds the event to a calendar, cancels free tickets (paid ones
  * are refunded by the organiser), and points to the app. Just after paying,
- * it waits a moment for the payment to be confirmed. Plain browser JavaScript. */
+ * it waits a moment for the payment to be confirmed. A buyer who typed the
+ * wrong email can change it here: the tickets are emailed to the new address
+ * and this page gets a new link (ticket-resend, guest_order_email_change).
+ * Plain browser JavaScript. */
 (function () {
   var cfg = window.DAYLI_CONFIG || {};
   var params = new URLSearchParams(location.search);
@@ -111,6 +114,7 @@
         (o.event.venue_name || o.event.address || '') + (o.name ? ' · ' + o.name : ''),
       ]),
     );
+    if (o.email && !refunded) box.appendChild(emailCard(o));
     if (o.event.status === 'cancelled') {
       box.appendChild(
         h('div', { class: 'card center', text: 'This event has been cancelled. Paid tickets are refunded to your card.' }),
@@ -190,6 +194,91 @@
       box.appendChild(h('p', { class: 'muted center small', text: 'Refunds follow the organiser’s policy.' }));
     }
     box.hidden = false;
+  }
+
+  // Where the tickets were emailed, and a way to put a wrong address right.
+  var notice = '';
+  function emailCard(o) {
+    var card = h('div', { class: 'card email' });
+    var check = window.dayliEmailCheck;
+    var better = check ? check.suggest(o.email) : null;
+    function show() {
+      card.textContent = '';
+      if (notice) card.appendChild(h('p', { class: 'ok-note', text: notice }));
+      card.appendChild(
+        h('p', { class: 'small' }, [
+          'Tickets emailed to ',
+          h('b', { text: o.email }),
+          better ? h('span', { class: 'warn', text: ' (did you mean ' + better + '?)' }) : null,
+        ]),
+      );
+      var open = h('button', { type: 'button', class: 'linkish', text: 'Wrong email? Change it' });
+      open.addEventListener('click', edit);
+      card.appendChild(open);
+    }
+    function edit() {
+      card.textContent = '';
+      var label = h('label', { for: 'new-email', text: 'Your email' });
+      var field = h('input', { id: 'new-email', type: 'email', autocomplete: 'email' });
+      field.value = better || o.email;
+      var msg = h('p', { class: 'small warn', role: 'alert' });
+      var save = h('button', { type: 'button', class: 'btn primary', text: 'Send my tickets there' });
+      var cancel = h('button', { type: 'button', class: 'btn', text: 'Cancel' });
+      cancel.addEventListener('click', show);
+      save.addEventListener('click', function () {
+        var email = field.value.trim();
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+          msg.textContent = 'Please check the email address.';
+          return;
+        }
+        save.disabled = true;
+        save.textContent = 'Sending…';
+        msg.textContent = '';
+        changeEmail(email).then(function (r) {
+          if (r && r.token) {
+            token = r.token;
+            history.replaceState(null, '', location.pathname + '?k=' + encodeURIComponent(token));
+            notice = r.sent
+              ? 'Done. Your tickets are on their way to ' + r.email + '. This page has a new link, so the old email’s link no longer works.'
+              : 'Changed to ' + r.email + '. The email didn’t send just now; this page has your tickets, so keep it open or save it.';
+            return load();
+          }
+          var why = {
+            same: 'That’s the email we already have.',
+            bad_email: 'Please check the email address.',
+            limit: 'The email on these tickets has been changed too many times. Contact the organiser.',
+            ended: 'This event is over, so the email can’t be changed.',
+            in_app: 'These tickets are already in a Dayli account. Sign in to the app to see them.',
+          };
+          msg.textContent = (r && why[r.error]) || 'That didn’t work. Please try again.';
+          save.disabled = false;
+          save.textContent = 'Send my tickets there';
+        });
+      });
+      card.appendChild(h('div', { class: 'field' }, [label, field]));
+      card.appendChild(msg);
+      card.appendChild(h('div', { class: 'btns' }, [cancel, save]));
+      field.focus();
+    }
+    show();
+    return card;
+  }
+  function changeEmail(email) {
+    return fetch(cfg.supabaseUrl + '/functions/v1/ticket-resend', {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        apikey: cfg.supabaseAnonKey,
+        authorization: 'Bearer ' + cfg.supabaseAnonKey,
+      },
+      body: JSON.stringify({ token: token, email: email }),
+    })
+      .then(function (r) {
+        return r.json();
+      })
+      .catch(function () {
+        return null;
+      });
   }
 
   function load() {

@@ -37,6 +37,7 @@
     too_many: 'That’s more than one order can have.',
     rate_limited: 'Too many tries. Please wait a while and try again.',
     bad_email: 'Please check your email address.',
+    typo: 'Is your email right? Tap the suggestion above, or press again to keep it as it is.',
     bad_name: 'Please add the name for the tickets.',
     stripe_not_configured: 'This organiser can’t take payments yet.',
   };
@@ -124,6 +125,68 @@
       return p !== low;
     });
     return many ? 'From ' + amount : amount;
+  }
+
+  // "1 Jan": the last day of a sale that ends at midnight is the day before.
+  function lastDay(iso) {
+    var d = new Date(new Date(iso).getTime() - 60000);
+    return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'Europe/London' });
+  }
+
+  // The Tickets box on the page: each ticket, its price and until when; the
+  // cheapest one on sale picked out. Any of them opens the sheet.
+  function showTickets(types, currency, open) {
+    var tix = document.getElementById('tix');
+    var list = document.getElementById('tix-list');
+    if (!tix || !list) return;
+    list.textContent = '';
+    var onSale = types.filter(function (t) {
+      return t.on_sale && t.left !== 0;
+    });
+    var best = onSale.slice().sort(function (a, b) {
+      return a.price_pence - b.price_pence;
+    })[0];
+    types.forEach(function (t) {
+      var sold = t.left === 0;
+      var soon = !t.on_sale && t.sales_start && new Date(t.sales_start) > new Date();
+      var sub = sold
+        ? 'Sold out'
+        : soon
+          ? 'On sale from ' + new Date(t.sales_start).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
+          : !t.on_sale
+            ? 'Not on sale'
+            : t.sales_end
+              ? 'Until ' + lastDay(t.sales_end)
+              : t.left != null && t.left <= 20
+                ? t.left + ' left'
+                : '';
+      var row = h('button', { type: 'button', class: 'opt' + (t === best ? ' best' : '') + (t.on_sale && !sold ? '' : ' off') }, [
+        h('div', {}, [h('b', { text: t.name }), t.description ? h('small', { text: t.description }) : null, sub ? h('small', { text: sub }) : null]),
+        h('span', { class: 'pr', text: t.price_pence === 0 ? 'Free' : money(t.price_pence, currency).replace(/\.00$/, '') }),
+      ]);
+      if (t.on_sale && !sold) row.addEventListener('click', open);
+      else row.disabled = true;
+      list.appendChild(row);
+    });
+    var cta = document.getElementById('tix-cta');
+    if (cta) {
+      cta.removeAttribute('target');
+      cta.removeAttribute('rel');
+      cta.setAttribute('href', '#buy');
+      cta.setAttribute('aria-haspopup', 'dialog');
+      cta.textContent = onSale.length ? 'Get tickets' : 'Sold out';
+      cta.hidden = !onSale.length;
+      cta.addEventListener('click', function (e) {
+        e.preventDefault();
+        open();
+      });
+    }
+    var note = document.getElementById('tix-note');
+    if (note) note.textContent = onSale.length ? 'Secure checkout · Tickets come by email' : '';
+    // The bar says when the best price ends: "Early bird · until 1 Jan".
+    var barWhen = document.getElementById('getbar-when');
+    if (barWhen && best && best.sales_end) barWhen.textContent = best.name + ' · until ' + lastDay(best.sales_end);
+    tix.hidden = false;
   }
 
   function start(ev, info, types, box, toast, rpc) {
@@ -277,13 +340,45 @@
       return kids;
     }
 
-    function input(id, labelText, type, key, auto) {
+    function input(id, labelText, type, key, auto, onInput) {
       var i = h('input', { id: id, type: type, autocomplete: auto });
       i.value = details[key];
       i.addEventListener('input', function () {
         details[key] = i.value;
+        if (onInput) onInput();
       });
       return h('div', { class: 'field' }, [h('label', { for: id, text: labelText }), i]);
+    }
+
+    // Under the email box: where the tickets go, or "Did you mean …?" for a likely typo.
+    var hint = h('div', { class: 'email-hint', 'aria-live': 'polite' });
+    var checkedEmail = '';
+    function typo() {
+      var check = window.dayliEmailCheck;
+      return check ? check.suggest(details.email) : null;
+    }
+    function showHint() {
+      hint.textContent = '';
+      var email = details.email.trim();
+      var better = typo();
+      if (better) {
+        var use = h('button', { type: 'button', class: 'linkish', text: better });
+        use.addEventListener('click', function () {
+          details.email = better;
+          var box = document.getElementById('buy-email');
+          if (box) box.value = better;
+          if (error === ERRORS.typo) error = '';
+          render();
+        });
+        hint.className = 'email-hint warn';
+        hint.appendChild(document.createTextNode('Did you mean '));
+        hint.appendChild(use);
+        hint.appendChild(document.createTextNode('?'));
+      } else if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+        hint.className = 'email-hint';
+        hint.appendChild(document.createTextNode('Tickets go to '));
+        hint.appendChild(h('b', { text: email }));
+      }
     }
 
     function form() {
@@ -294,8 +389,10 @@
         h('h2', { text: 'Your details' }),
         h('p', { class: 'muted', text: 'We’ll email your tickets. No account or password needed.' }),
         input('buy-name', 'Name for the tickets', 'text', 'name', 'name'),
-        input('buy-email', 'Email', 'email', 'email', 'email'),
+        input('buy-email', 'Email', 'email', 'email', 'email', showHint),
+        hint,
       ];
+      showHint();
       var box2 = h('input', { type: 'checkbox', id: 'buy-news' });
       box2.checked = details.marketing;
       box2.addEventListener('change', function () {
@@ -376,6 +473,12 @@
         error = ERRORS.bad_email;
         return render();
       }
+      // A likely typo: stop once so they can look. Pressing again keeps what they typed.
+      if (typo() && checkedEmail !== details.email) {
+        checkedEmail = details.email;
+        error = ERRORS.typo;
+        return render();
+      }
       busy = true;
       error = '';
       render();
@@ -448,6 +551,10 @@
     var note = document.getElementById('getbar-note');
     if (note) note.hidden = true;
     window.dayliShowBar(barPrice(types, currency));
+    showTickets(types, currency, function () {
+      if (sheet && sheet.hidden) record('sheet');
+      openSheet();
+    });
     void toast;
   }
 })();

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Ese &amp; The Vooduu People at Ye Olde Rose and Crown at Ye Olde Rose and Crown Theatre Pub, Fri 11 Dec · Dayli</title>
     <meta name="description" content="Fri 11 Dec · 21:00–23:00 · Ye Olde Rose and Crown Theatre Pub, Walthamstow · Free. Free live music in the main bar of Walthamstow's award-winning theatre pub, with Ese &amp; The Vooduu People playing on a Friday night. Free entry. Run by Ye Olde…" />
+    <meta name="robots" content="noindex, follow" />
     <link rel="canonical" href="https://daylicalendar.co.uk/e/wo-london-nel-s1-rose-crown-ese-vooduu-people-dec-11-20261211" />
     <meta property="og:title" content="Ese &amp; The Vooduu People at Ye Olde Rose and Crown" />
     <meta property="og:description" content="Fri 11 Dec · 21:00–23:00 · Ye Olde Rose and Crown Theatre Pub · Free" />
@@ -26,9 +27,11 @@
         --surface: #ffffff;
         --alt: #edebe4;
         --ink: #1c1a17;
+        --soft: #3d3a34;
         --muted: #847f74;
         --accent: #2f6b4f;
         --accent-ink: #ffffff;
+        --accent-bg: #eef5f0;
         --border: #e6e3da;
         --danger: #b4432f;
         --danger-bg: #fbeae6;
@@ -39,9 +42,11 @@
           --surface: #201f1a;
           --alt: #2a2823;
           --ink: #f3f1ea;
+          --soft: #d9d5ca;
           --muted: #a39e92;
           --accent: #7fbf9a;
           --accent-ink: #171613;
+          --accent-bg: #1f2b24;
           --border: #353229;
           --danger: #f08a78;
           --danger-bg: #3a221d;
@@ -66,27 +71,40 @@
       main {
         max-width: 600px;
         margin: 0 auto;
-        padding: 16px 16px 48px;
+        padding: 0 16px 48px;
+      }
+      .ic {
+        flex: none;
       }
       .top {
         display: flex;
         align-items: center;
-        gap: 10px;
+        justify-content: space-between;
+        padding: 12px 0;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 9px;
         text-decoration: none;
         color: var(--ink);
         font-family: Georgia, 'Times New Roman', serif;
         font-size: 20px;
         font-weight: 700;
-        margin: 4px 0 16px;
       }
-      .top img {
+      .logo img {
         width: 28px;
         height: 28px;
+      }
+      .top-link {
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
       }
       .crumbs {
         font-size: 13px;
         color: var(--muted);
-        margin: -6px 0 12px;
+        margin: 0 0 10px;
         overflow-wrap: anywhere;
       }
       .crumbs a {
@@ -95,20 +113,26 @@
       .crumbs span {
         margin: 0 5px;
       }
-      .hero {
+      /* The picture with the name on it. */
+      .hero-wrap {
         position: relative;
-        height: 240px;
-        border-radius: 18px;
-        background: var(--accent);
-        color: var(--accent-ink);
-        display: grid;
-        place-items: center;
-        font-family: Georgia, 'Times New Roman', serif;
-        font-size: 84px;
-        font-weight: 700;
+        margin: 0 -16px;
+        min-height: 420px;
+        background: linear-gradient(140deg, var(--accent), #1d4532);
+        color: #fff;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+      }
+      .hero-wrap.no-pic {
+        min-height: 230px;
+      }
+      .hero {
+        position: absolute;
+        inset: 0;
         background-size: cover;
         background-position: center;
-        overflow: hidden;
       }
       .hero img {
         position: absolute;
@@ -116,6 +140,50 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
+      }
+      .hero-wrap:not(.no-pic)::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0) 35%, rgba(0, 0, 0, 0.78));
+      }
+      .hero-text {
+        position: relative;
+        z-index: 1;
+        padding: 0 18px 20px;
+      }
+      .badge {
+        display: inline-block;
+        background: #fff;
+        color: #1c1a17;
+        font-size: 13px;
+        font-weight: 700;
+        padding: 5px 11px;
+        border-radius: 999px;
+        margin-bottom: 10px;
+      }
+      h1,
+      .h1 {
+        font-family: Georgia, 'Times New Roman', serif;
+        font-weight: 400;
+        margin: 0 0 8px;
+        font-size: 38px;
+        line-height: 1.05;
+        letter-spacing: -0.3px;
+        overflow-wrap: anywhere;
+      }
+      .when {
+        font-size: 15px;
+        opacity: 0.94;
+      }
+      @media (min-width: 632px) {
+        main {
+          padding-top: 4px;
+        }
+        .hero-wrap {
+          margin: 0;
+          border-radius: 20px;
+        }
       }
       .banner {
         background: var(--danger-bg);
@@ -132,34 +200,84 @@
       .banner a {
         color: inherit;
       }
-      .when {
-        color: var(--accent);
-        font-weight: 700;
-        letter-spacing: 0.04em;
-        margin: 20px 0 6px;
-        text-transform: uppercase;
-        font-size: 13px;
-      }
-      h1,
-      .h1 {
-        font-family: Georgia, 'Times New Roman', serif;
-        margin: 0 0 6px;
-        font-size: 32px;
-        line-height: 1.15;
-        letter-spacing: -0.3px;
-      }
       .by {
         color: var(--muted);
-        margin: 0 0 16px;
+        margin: 14px 0 0;
+        font-size: 15px;
+      }
+      .by:empty {
+        display: none;
       }
       .by a {
         color: var(--muted);
       }
-      .actions {
+      /* Tickets */
+      .tix {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 18px;
+        margin-top: 16px;
+      }
+      .tix h2,
+      .sh {
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        margin: 0 0 12px;
+      }
+      .sh {
+        margin: 30px 0 12px;
+        font-family: Georgia, 'Times New Roman', serif;
+        font-size: 26px;
+        font-weight: 400;
+        text-transform: none;
+        letter-spacing: 0;
+        color: var(--ink);
+      }
+      .opt {
         display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin: 16px 0;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        text-align: left;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--ink);
+        border-radius: 14px;
+        padding: 13px 14px;
+        font: inherit;
+        cursor: pointer;
+        text-decoration: none;
+      }
+      .opt + .opt {
+        margin-top: 10px;
+      }
+      .opt.best {
+        border: 2px solid var(--accent);
+        background: var(--accent-bg);
+      }
+      .opt.off {
+        opacity: 0.6;
+        cursor: default;
+      }
+      .opt b {
+        display: block;
+        font-size: 16px;
+        line-height: 1.3;
+      }
+      .opt small {
+        display: block;
+        color: var(--muted);
+        font-size: 13.5px;
+        margin-top: 2px;
+      }
+      .opt .pr {
+        font-size: 22px;
+        font-weight: 800;
+        white-space: nowrap;
       }
       .btn {
         display: inline-flex;
@@ -169,7 +287,6 @@
         padding: 12px 20px;
         border-radius: 999px;
         text-decoration: none;
-        font-weight: 600;
         border: 1px solid var(--border);
         background: var(--surface);
         color: var(--ink);
@@ -178,56 +295,165 @@
         cursor: pointer;
         flex: 1 1 auto;
       }
+      .btn.primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--accent-ink);
+      }
+      .btn.big {
+        display: flex;
+        width: 100%;
+        margin-top: 14px;
+        padding: 15px;
+        font-size: 17px;
+      }
+      .tix-note {
+        color: var(--muted);
+        font-size: 13px;
+        text-align: center;
+        margin: 8px 0 0;
+      }
+      .tix-note:empty {
+        display: none;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 14px 0 0;
+      }
+      .actions .btn {
+        font-size: 15px;
+        padding: 11px 14px;
+      }
       .btn.wa {
         background: #25d366;
         border-color: #25d366;
         color: #0b2e17;
       }
       .share-with {
-        margin-top: -6px;
+        margin-top: 10px;
       }
-      .btn.primary {
-        background: var(--accent);
-        border-color: var(--accent);
-        color: var(--accent-ink);
-      }
-      .card {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 16px;
-        padding: 6px 16px;
-        margin-top: 14px;
+      /* When, where, price */
+      .facts {
+        margin-top: 18px;
       }
       .row {
         display: flex;
-        gap: 12px;
+        gap: 14px;
         align-items: flex-start;
-        padding: 10px 0;
+        padding: 13px 0;
         border-bottom: 1px solid var(--border);
       }
-      .row:last-child {
-        border-bottom: 0;
-      }
       .row .ic {
-        width: 24px;
-        text-align: center;
-        flex: none;
+        color: var(--accent);
+        margin-top: 2px;
       }
       .row .lbl {
         display: block;
         color: var(--muted);
         font-size: 13px;
       }
+      .row > span:last-child {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      /* What's on */
+      .hl {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .hl-i {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 14px;
+        min-width: 0;
+      }
+      .hl-i .ic {
+        color: var(--accent);
+      }
+      .hl-i b {
+        display: block;
+        font-size: 15px;
+        line-height: 1.25;
+        margin-top: 8px;
+        overflow-wrap: anywhere;
+      }
+      .hl-i span {
+        display: block;
+        font-size: 13.5px;
+        color: var(--muted);
+        line-height: 1.35;
+        margin-top: 2px;
+      }
       .desc {
         white-space: pre-wrap;
         margin: 0;
-        padding: 12px 0;
+        color: var(--soft);
+        line-height: 1.6;
+      }
+      .checked {
+        margin: 12px 0 0;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .map {
+        height: 190px;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        background: var(--alt);
+      }
+      .map iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+      .addr {
+        margin: 10px 0 0;
+        font-size: 15px;
+      }
+      .addr a {
+        font-weight: 600;
+      }
+      .faq details {
+        border-top: 1px solid var(--border);
+        padding: 14px 0;
+      }
+      .faq details:last-child {
+        border-bottom: 1px solid var(--border);
+      }
+      .faq summary {
+        list-style: none;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .faq summary::-webkit-details-marker {
+        display: none;
+      }
+      .faq summary .ic {
+        color: var(--muted);
+        transition: transform 0.2s;
+      }
+      .faq details[open] summary .ic {
+        transform: rotate(180deg);
+      }
+      .faq p {
+        margin: 8px 0 0;
+        color: var(--soft);
+        font-size: 15.5px;
+        white-space: pre-wrap;
       }
       .tags {
         display: flex;
         flex-wrap: wrap;
         gap: 8px;
-        margin: 14px 0 0;
+        margin: 22px 0 0;
         padding: 0;
         list-style: none;
       }
@@ -261,13 +487,16 @@
         text-decoration-color: var(--border);
         text-underline-offset: 3px;
       }
-      .checked {
-        margin: 0 0 12px;
-        font-size: 14px;
-        color: var(--muted);
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 6px 16px;
+        margin-top: 14px;
       }
       .card.venue {
         padding: 20px;
+        margin-top: 24px;
       }
       .venue-top {
         display: flex;
@@ -349,6 +578,7 @@
         opacity: 0;
         transition: opacity 0.2s;
         pointer-events: none;
+        z-index: 40;
       }
       .toast.on {
         opacity: 1;
@@ -635,6 +865,22 @@
       .lines .muted {
         font-size: 14px;
       }
+      .email-hint {
+        font-size: 14px;
+        color: var(--muted);
+        margin: 6px 0 4px;
+        overflow-wrap: anywhere;
+      }
+      .email-hint b {
+        color: var(--ink);
+      }
+      .email-hint.warn {
+        color: var(--danger);
+      }
+      .email-hint .linkish {
+        font-size: 14px;
+        text-decoration: underline;
+      }
       .err {
         color: var(--danger);
         font-size: 14px;
@@ -663,7 +909,10 @@
   </head>
   <body>
     <main>
-      <a class="top" href="../"><img src="../img/icon.svg" alt="" width="28" height="28" /> Dayli</a>
+      <header class="top">
+        <a class="logo" href="../"><img src="../img/icon.svg" alt="" width="28" height="28" /> Dayli</a>
+        <a class="top-link" href="/whats-on/">What’s on</a>
+      </header>
       <div id="loading" class="muted" hidden>Loading…</div>
       <div id="missing" hidden>
         <h2 class="h1">This event isn't available</h2>
@@ -674,16 +923,28 @@
       </div>
       <article id="event" data-static="wo-london-nel-s1-rose-crown-ese-vooduu-people-dec-11-20261211">
         <nav class="crumbs" id="crumbs" aria-label="Breadcrumb"><a href="/whats-on/">What’s on</a><span aria-hidden="true">›</span><a href="/whats-on/london/">London</a><span aria-hidden="true">›</span><a href="/whats-on/london/walthamstow/">Walthamstow</a><span aria-hidden="true">›</span><a href="/v/ye-olde-rose-and-crown-theatre-pub">Ye Olde Rose and Crown Theatre Pub</a></nav>
-        <div class="hero" id="hero"><img src="https://huucwvcprojciwcniafz.supabase.co/storage/v1/object/public/hero/c6a5ec05-f929-495d-960e-44dd7a02127e/public-events/guide-music.jpg" alt="Ese &amp; The Vooduu People at Ye Olde Rose and Crown" fetchpriority="high" decoding="async" onerror="this.remove()" /></div>
+        <div class="hero-wrap" id="hero-wrap">
+          <div class="hero" id="hero"><img src="https://huucwvcprojciwcniafz.supabase.co/storage/v1/object/public/hero/c6a5ec05-f929-495d-960e-44dd7a02127e/public-events/guide-music.jpg" alt="Ese &amp; The Vooduu People at Ye Olde Rose and Crown" fetchpriority="high" decoding="async" onerror="this.remove()" /></div>
+          <div class="hero-text">
+            <span class="badge" id="tagline" hidden></span>
+            <h1 id="title">Ese &amp; The Vooduu People at Ye Olde Rose and Crown</h1>
+            <div class="when" id="when">Fri 11 Dec · 21:00–23:00</div>
+          </div>
+        </div>
         <div class="banner" id="cancelled" hidden>This event has been cancelled.</div>
-        <div class="banner over" id="ended" hidden>This event has finished.</div>
-        <div class="when" id="when">Fri 11 Dec · 21:00–23:00</div>
-        <h1 id="title">Ese &amp; The Vooduu People at Ye Olde Rose and Crown</h1>
-        <p class="by" id="by" data-listed="1">At <a href="/v/ye-olde-rose-and-crown-theatre-pub">Ye Olde Rose and Crown Theatre Pub</a></p>
+        <div class="banner over" id="ended">This event has finished. <a href="/v/ye-olde-rose-and-crown-theatre-pub">See what’s next from Ye Olde Rose and Crown Theatre Pub</a></div>
+        <p class="by" id="by" data-listed="1">At <a href="/v/ye-olde-rose-and-crown-theatre-pub">Ye Olde Rose and Crown Theatre Pub</a>, Waltham Forest</p>
+        <!-- Tickets: Dayli's own (buy.js) or a link to where they're sold (event.js). -->
+        <section class="tix" id="tix" aria-labelledby="tix-h" hidden>
+          <h2 id="tix-h">Tickets</h2>
+          <div id="tix-list"></div>
+          <a class="btn primary big" id="tix-cta" href="#">Get tickets</a>
+          <p class="tix-note" id="tix-note"></p>
+        </section>
         <div class="actions">
-          <a class="btn" id="add" href="#">Add to Dayli</a>
+          <a class="btn" id="add" href="#"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add to Dayli</span></a>
           <button class="btn" id="share" type="button" aria-expanded="false" aria-controls="share-with">
-            Share with friends
+            <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M7 8l5-5 5 5M5 13v7h14v-7"/></svg><span>Share with friends</span>
           </button>
           <a class="btn" id="venue-btn" href="/v/ye-olde-rose-and-crown-theatre-pub">Visit the venue on Dayli</a>
         </div>
@@ -692,13 +953,13 @@
           <a class="btn" id="share-dayli" href="#">Send in Dayli</a>
           <button class="btn" id="share-more" type="button">More ways</button>
         </div>
-        <div class="card">
+        <div class="facts">
           <div class="row">
-            <span class="ic">🗓</span>
+            <svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
             <span><span class="lbl">When</span><span id="when-long"><time datetime="2026-12-11T21:00:00+00:00">Friday, 11 December 2026 · 21:00–23:00</time></span></span>
           </div>
           <div class="row" id="where-row">
-            <span class="ic">📍</span>
+            <svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
             <span
               ><span class="lbl">Where</span><span id="venue"><a class="venue-link" href="/v/ye-olde-rose-and-crown-theatre-pub">Ye Olde Rose and Crown Theatre Pub</a></span><br /><a
                 id="address"
@@ -707,29 +968,39 @@
             ></span>
           </div>
           <div class="row">
-            <span class="ic">🎟</span>
+            <svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 0 0 4v0a2 2 0 0 1 0 4v2h18v-2a2 2 0 0 1 0-4 2 2 0 0 0 0-4V6H3z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg>
             <span><span class="lbl">Price</span><span id="price" data-static="1">Free</span></span>
           </div>
           <div class="row" id="age-row" hidden>
-            <span class="ic">🔞</span>
+            <svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>
             <span><span class="lbl">Minimum age</span><span id="age"></span></span>
           </div>
           <div class="row" id="access-row" hidden>
-            <span class="ic">♿️</span>
+            <svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M6 8.5l6 1 6-1M12 9.5v5l-3 6M12 14.5l3 6"/></svg>
             <span><span class="lbl">Accessibility</span><span id="access"></span></span>
           </div>
-          <div class="row" id="going-row" hidden>
-            <span class="ic">👥</span>
-            <span id="going"></span>
-          </div>
         </div>
-        <div class="card" id="desc-card">
+        <section id="hl-sec" aria-labelledby="hl-h" hidden>
+          <h2 class="sh" id="hl-h">What’s on</h2>
+          <div class="hl" id="hl"></div>
+        </section>
+        <section id="desc-card" aria-labelledby="desc-h">
+          <h2 class="sh" id="desc-h">About</h2>
           <p class="desc" id="desc">Free live music in the main bar of Walthamstow's award-winning theatre pub, with Ese &amp; The Vooduu People playing on a Friday night.
 
 Free entry.</p>
           <p class="checked" id="desc-note">Run by Ye Olde Rose and Crown Theatre Pub, listed by What's On London. Details from Ye Olde Rose and Crown Theatre Pub, checked 6 Dec 2026. Please check with them before you go.</p>
-        </div>
-        <section class="card venue" id="venue-card" aria-labelledby="venue-h" hidden></section>
+        </section>
+        <section class="card venue" id="venue-card" aria-labelledby="venue-h"><div class="venue-top"><a class="venue-logo" href="/v/ye-olde-rose-and-crown-theatre-pub" aria-hidden="true" tabindex="-1">Y</a><div><p class="venue-kicker">About the venue</p><h2 class="venue-h" id="venue-h"><a href="/v/ye-olde-rose-and-crown-theatre-pub">Ye Olde Rose and Crown Theatre Pub</a></h2><p class="venue-sub">Theatre pub · Waltham Forest · 1 event coming up</p></div></div><p class="venue-about">Ye Olde Rose and Crown is a theatre pub on Hoe Street in Walthamstow, with a studio theatre upstairs and live music. The bar offers fixed and rotating taps of local and other beers, and the kitchen serves home-cooked food using local suppliers where possible.</p><div class="venue-actions"><a class="btn" href="https://yeolderoseandcrowntheatrepub.co.uk" target="_blank" rel="noopener">Visit their website <span aria-hidden="true">↗</span></a></div></section>
+        <section id="map-sec" aria-labelledby="map-h">
+          <h2 class="sh" id="map-h">Getting there</h2>
+          <div class="map" id="map"><iframe title="Map of Ye Olde Rose and Crown Theatre Pub" loading="lazy" referrerpolicy="no-referrer" src="https://www.openstreetmap.org/export/embed.html?bbox=-0.02633%2C51.58348%2C-0.01433%2C51.59048&amp;layer=mapnik&amp;marker=51.58698%2C-0.02033"></iframe></div>
+          <p class="addr" id="map-addr"><b>Ye Olde Rose and Crown Theatre Pub</b><br />53 Hoe Street, Walthamstow, London E17 4SA<br /><a href="https://maps.google.com/?q=53%20Hoe%20Street%2C%20Walthamstow%2C%20London%20E17%204SA" target="_blank" rel="noopener">Open in Maps</a></p>
+        </section>
+        <section id="faq-sec" aria-labelledby="faq-h" hidden>
+          <h2 class="sh" id="faq-h">Good to know</h2>
+          <div class="faq" id="faq"></div>
+        </section>
         <ul class="tags" id="tags"><li>live music</li><li>pub</li><li>free</li></ul>
         <p class="near small" id="near">Found through <a href="/whats-on/london/">What's On London</a> · <a href="/whats-on/london/walthamstow/">More in Walthamstow</a></p>
         <aside class="gd" aria-label="Get the Dayli app"><img class="gd-ic" src="/img/icon.svg" alt="" width="36" height="36" /><p class="gd-t">Plan it with friends on Dayli. Free on iPhone.</p><a class="gd-go" href="https://apps.apple.com/app/apple-store/id6767814466?pt=128885217&amp;ct=web-event&amp;mt=8" target="_blank" rel="noopener">Get the app</a></aside>
@@ -759,8 +1030,12 @@ Free entry.</p>
       </div>
     </div>
     <div class="toast" id="toast" aria-live="polite"></div>
-    <script src="../config.js?v=b6ad3cb"></script>
-    <script src="buy.js?v=b6ad3cb"></script>
-    <script src="event.js?v=b6ad3cb"></script>
+    <script src="../config.js?v=ee17d18"></script>
+    <script src="icons.js?v=ee17d18"></script>
+    <script src="email-check.js?v=ee17d18"></script>
+    <script src="buy.js?v=ee17d18"></script>
+    <script src="event.js?v=ee17d18"></script>
+    <script src="../ref.js?v=ee17d18"></script>
+    <script src="../claim-box.js?v=ee17d18"></script>
   </body>
 </html>
