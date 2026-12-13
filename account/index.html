@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your Dayli account</title>
+  <meta name="robots" content="noindex" />
+  <meta name="referrer" content="no-referrer" />
+  <link rel="icon" href="../img/icon.svg" type="image/svg+xml" />
+  <style>
+    :root { --bg: #f6f5f1; --surface: #ffffff; --ink: #1c1a17; --muted: #847f74; --accent: #2f6b4f; --accent-ink: #fff; --border: #e6e3da; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #171613; --surface: #201f1a; --ink: #f3f1ea; --muted: #a39e92; --accent: #7fbf9a; --accent-ink: #171613; --border: #353229; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif; }
+    main { max-width: 440px; margin: 0 auto; padding: 48px 16px 64px; text-align: center; }
+    img.logo { width: 72px; height: 70px; margin: 0 auto 16px; }
+    h1 { font-family: Georgia, "Times New Roman", serif; font-size: 30px; line-height: 1.15; margin: 0 0 8px; }
+    p { color: var(--muted); margin: 0 0 24px; }
+    .btn { display: block; padding: 14px 20px; border-radius: 999px; text-decoration: none; font-weight: 600; border: 1px solid var(--border); background: var(--surface); color: var(--ink); margin-bottom: 12px; }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+    .small { font-size: 14px; margin-top: 20px; }
+    .small a, .small button { color: var(--muted); background: none; border: 0; font: inherit; text-decoration: underline; cursor: pointer; padding: 0; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+<main>
+  <img class="logo" src="../img/logo.svg" alt="" />
+  <h1 id="title">Making your account…</h1>
+  <p id="text">One moment.</p>
+  <div id="buttons" hidden>
+    <a id="open" class="btn primary" href="dayli://">Open Dayli</a>
+    <a id="ios" class="btn" href="https://apps.apple.com/app/id6767814466" rel="noopener">Get Dayli for iPhone</a>
+    <a id="android" class="btn" href="https://play.google.com/store/apps/details?id=uk.co.dayli.app" rel="noopener">Get Dayli for Android</a>
+    <a id="web" class="btn" href="../app/">Open Dayli in your browser</a>
+  </div>
+  <p class="small" id="undoRow" hidden>Not you? <button type="button" id="undo">Undo</button></p>
+</main>
+<script src="../config.js"></script>
+<script>
+  // The "Create my free account" link in a tickets email lands here
+  // (?o=<order>&s=<signature>). The account is made once this page has
+  // loaded (the guest-account function), so mail scanners that only fetch
+  // the link don't make accounts. "Open Dayli" signs the app straight in.
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var o = q.get('o') || '';
+    var s = q.get('s') || '';
+    var cfg = window.DAYLI_CONFIG || {};
+    var $ = function (id) { return document.getElementById(id); };
+    function show(title, text) { $('title').textContent = title; $('text').textContent = text; }
+    var ua = navigator.userAgent || '';
+    var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
+    var android = /Android/i.test(ua);
+    function buttons(th) {
+      var path = th ? 'signin-link?th=' + encodeURIComponent(th) : '';
+      $('open').href = 'dayli://' + path;
+      $('web').href = '../app/' + path;
+      $('open').hidden = !(ios || android);
+      $('ios').hidden = android;
+      $('android').hidden = ios;
+      $('web').hidden = ios || android;
+      $('buttons').hidden = false;
+    }
+    function call(extra) {
+      var body = { o: o, s: s };
+      for (var k in extra) body[k] = extra[k];
+      return fetch(cfg.supabaseUrl + '/functions/v1/guest-account', {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          apikey: cfg.supabaseAnonKey,
+          authorization: 'Bearer ' + cfg.supabaseAnonKey,
+        },
+        body: JSON.stringify(body),
+      }).then(function (r) {
+        return r.json().then(function (j) { return { ok: r.ok, j: j }; });
+      });
+    }
+    if (!/^[0-9a-f-]{36}$/i.test(o) || !/^[A-Za-z0-9_-]{20,}$/.test(s) || !cfg.supabaseUrl) {
+      show('This link is not complete', 'Please tap the button in your tickets email again.');
+      return;
+    }
+    call({}).then(function (r) {
+      var st = r.j && r.j.state;
+      if (st === 'created') {
+        var first = String((r.j.name || '').split(/\s+/)[0] || '');
+        show(
+          'Your Dayli account is ready' + (first ? ', ' + first : ''),
+          'Your tickets are already in it. Open Dayli to see them, add the event to your calendar and see which friends are going.',
+        );
+        buttons(r.j.th);
+        $('undoRow').hidden = false;
+      } else if (st === 'exists') {
+        show(
+          'You already have a Dayli account',
+          'Your tickets are in it. Sign in with the email your tickets went to.',
+        );
+        buttons(null);
+      } else {
+        show('This link doesn’t work', 'It may be from an older email. Your tickets still work from the email.');
+      }
+    }).catch(function () {
+      show('Something went wrong', 'Please try the link again in a minute.');
+    });
+    $('undo').addEventListener('click', function () {
+      $('undo').disabled = true;
+      call({ undo: true }).then(function (r) {
+        var st = r.j && r.j.state;
+        $('buttons').hidden = true;
+        $('undoRow').hidden = true;
+        if (st === 'undone') show('Done, we’ve removed it', 'No Dayli account was kept. Your tickets still work from the email.');
+        else show('That account has been used', 'To delete it, open Dayli and go to More, then Delete account.');
+      }).catch(function () {
+        $('undo').disabled = false;
+        show('Something went wrong', 'Please try again in a minute.');
+      });
+    });
+  })();
+</script>
+</body>
+</html>
