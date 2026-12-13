@@ -35,7 +35,10 @@ body{background:#F6F5F1;color:#1d1d1b}
 <script>
 const EV=JSON.parse(decodeURIComponent(location.hash.slice(1)||'%7B%7D'));
 if(EV.fmt==='45')document.body.classList.add('f45');
-document.querySelectorAll('[data-k]').forEach(el=>{const v=EV[el.dataset.k];if(v){el.innerHTML=v}else{el.style.visibility='hidden';el.dataset.empty=1}});
+// The values come from the link, which anyone can write. Only the plain tags
+// build.js makes (<br>, <span>, <b>, <i>, with nothing inside them) are kept as tags.
+const plain=s=>String(s).replace(/<(?!\/?(?:br|span|b|i)>)/g,'&lt;');
+document.querySelectorAll('[data-k]').forEach(el=>{const v=EV[el.dataset.k];if(v){el.innerHTML=plain(v)}else{el.style.visibility='hidden';el.dataset.empty=1}});
 if(EV.photo){const u='url("'+String(EV.photo).replace(/["\\\n\r()]/g,'')+'")';document.querySelectorAll('#img,#full,#card .ph').forEach(el=>el.style.backgroundImage=u)}
 </script><script src="common.js"></script><script>
 const g=$('grid');['M','T','W','T','F','S','S'].forEach(h=>{const d=document.createElement('div');d.className='h';d.textContent=h;g.appendChild(d)});
