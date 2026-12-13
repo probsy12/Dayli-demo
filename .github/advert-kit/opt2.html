@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
-#img{inset:-4%;background:url(photo.jpg) center/cover}
+#img{inset:-4%;background:center/cover}
 #shade{inset:0;background:linear-gradient(180deg,rgba(10,20,15,.15),rgba(10,20,15,.35) 40%,rgba(10,20,15,.85) 100%)}
 #logo{left:80px;top:140px;font-size:70px}
 #hk{left:80px;right:80px;top:260px;font-size:104px;font-weight:900;line-height:1.02;letter-spacing:-2px;text-shadow:0 4px 30px rgba(0,0,0,.5)}
@@ -41,11 +41,11 @@ window.setT=function(t){
  $('img').style.transform=`scale(${1.12-0.08*t/12})`;
  inout('hk',t,.2,null,50);
  const k=back(seg(t,1.4,2.1));$('tk').style.opacity=cl(seg(t,1.4,1.6));$('tk').style.transform=`translateY(${(1-k)*900}px) rotate(${(1-k)*-6}deg)`;
- // stub tears at 5.2 and drops a little, voucher pops
- const tr=e(seg(t,5.2,5.8));$('stub').style.transform=`translate(${tr*30}px,${tr*40}px) rotate(${tr*8}deg)`;
- pop('vou',t,5.6,7.6,4);
- inout('c1',t,7.6,null,30);inout('c2',t,7.9,null,30);inout('c3',t,8.2,null,30);
- inout('cta',t,9.0,null);const p=t>9.5?1+0.04*Math.sin((t-9.5)*7):1;$('cta').style.transform+=` scale(${p})`;
+ // stub tears at 2.7 and drops a little, voucher pops
+ const tr=e(seg(t,2.7,3.2));$('stub').style.transform=`translate(${tr*30}px,${tr*40}px) rotate(${tr*8}deg)`;
+ pop('vou',t,3.1,5.6,4);
+ inout('c1',t,5.6,null,30);inout('c2',t,5.9,null,30);inout('c3',t,6.2,null,30);
+ inout('cta',t,7.0,null);const p=t>7.5?1+0.04*Math.sin((t-7.5)*7):1;$('cta').style.transform+=` scale(${p})`;
  $('logo').style.opacity=e(seg(t,.1,.6));
 };setT(0);
 // Dayli HQ plays it from outside (the iframe is sandboxed): {t: seconds}.
