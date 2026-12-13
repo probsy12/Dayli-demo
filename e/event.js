@@ -448,14 +448,14 @@
       // Say before the tap that this leaves Dayli for someone else's site.
       var seller = sellerOf(ev.ticket_url);
       var who = ev.venue_name || 'the organiser';
-      var note = el('getbar-note');
-      if (note) {
-        note.textContent =
+      var barNote = el('getbar-note');
+      if (barNote) {
+        barNote.textContent =
           (ev.is_free ? 'Places are booked' : 'Tickets are sold') +
           (seller ? ' by ' + who + ' on ' + seller : ' on ' + who + '\u2019s own website') +
           '. You\u2019ll leave Dayli to ' +
           (ev.is_free ? 'book.' : 'buy them.');
-        note.hidden = false;
+        barNote.hidden = false;
       }
       el('tickets').setAttribute('aria-label', (ev.is_free ? 'Book a place' : 'Get tickets') + (seller ? ' on ' + seller : '') + ', opens another website');
       if (window.dayliShowBar) window.dayliShowBar(fmtPrice(ev).replace(/\.00$/, ''));
