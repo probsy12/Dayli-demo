@@ -37,6 +37,7 @@
     too_many: 'That’s more than one order can have.',
     rate_limited: 'Too many tries. Please wait a while and try again.',
     bad_email: 'Please check your email address.',
+    typo: 'Is your email right? Tap the suggestion above, or press again to keep it as it is.',
     bad_name: 'Please add the name for the tickets.',
     stripe_not_configured: 'This organiser can’t take payments yet.',
   };
@@ -339,13 +340,45 @@
       return kids;
     }
 
-    function input(id, labelText, type, key, auto) {
+    function input(id, labelText, type, key, auto, onInput) {
       var i = h('input', { id: id, type: type, autocomplete: auto });
       i.value = details[key];
       i.addEventListener('input', function () {
         details[key] = i.value;
+        if (onInput) onInput();
       });
       return h('div', { class: 'field' }, [h('label', { for: id, text: labelText }), i]);
+    }
+
+    // Under the email box: where the tickets go, or "Did you mean …?" for a likely typo.
+    var hint = h('div', { class: 'email-hint', 'aria-live': 'polite' });
+    var checkedEmail = '';
+    function typo() {
+      var check = window.dayliEmailCheck;
+      return check ? check.suggest(details.email) : null;
+    }
+    function showHint() {
+      hint.textContent = '';
+      var email = details.email.trim();
+      var better = typo();
+      if (better) {
+        var use = h('button', { type: 'button', class: 'linkish', text: better });
+        use.addEventListener('click', function () {
+          details.email = better;
+          var box = document.getElementById('buy-email');
+          if (box) box.value = better;
+          if (error === ERRORS.typo) error = '';
+          render();
+        });
+        hint.className = 'email-hint warn';
+        hint.appendChild(document.createTextNode('Did you mean '));
+        hint.appendChild(use);
+        hint.appendChild(document.createTextNode('?'));
+      } else if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+        hint.className = 'email-hint';
+        hint.appendChild(document.createTextNode('Tickets go to '));
+        hint.appendChild(h('b', { text: email }));
+      }
     }
 
     function form() {
@@ -356,8 +389,10 @@
         h('h2', { text: 'Your details' }),
         h('p', { class: 'muted', text: 'We’ll email your tickets. No account or password needed.' }),
         input('buy-name', 'Name for the tickets', 'text', 'name', 'name'),
-        input('buy-email', 'Email', 'email', 'email', 'email'),
+        input('buy-email', 'Email', 'email', 'email', 'email', showHint),
+        hint,
       ];
+      showHint();
       var box2 = h('input', { type: 'checkbox', id: 'buy-news' });
       box2.checked = details.marketing;
       box2.addEventListener('change', function () {
@@ -436,6 +471,12 @@
       }
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(details.email)) {
         error = ERRORS.bad_email;
+        return render();
+      }
+      // A likely typo: stop once so they can look. Pressing again keeps what they typed.
+      if (typo() && checkedEmail !== details.email) {
+        checkedEmail = details.email;
+        error = ERRORS.typo;
         return render();
       }
       busy = true;
