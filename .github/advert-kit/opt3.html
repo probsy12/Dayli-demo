@@ -1,0 +1,55 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+body{background:#F6F5F1;color:#1d1d1b}
+#logo{left:80px;top:140px;font-size:70px;color:#2F6B4F}
+#hk{left:80px;right:80px;top:250px;font-size:96px;font-weight:900;line-height:1.02;letter-spacing:-2px}
+#hk span{color:#2F6B4F}
+#cal{left:80px;right:80px;top:560px;background:#fff;border-radius:40px;padding:36px 34px;box-shadow:0 20px 60px rgba(0,0,0,.12)}
+#cal .m{font-size:52px;font-weight:900;margin:0 10px 18px}
+#grid{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;text-align:center}
+#grid div{font-size:38px;font-weight:600;padding:14px 0;border-radius:18px;color:#45433d}
+#grid .h{font-size:28px;color:#9a978f;font-weight:700;padding:0}
+#grid .d13{position:relative;color:#fff;font-weight:900}
+#ring{background:#2F6B4F;border-radius:22px}
+#card{left:80px;right:80px;top:1240px;background:#fff;border-radius:34px;overflow:hidden;display:flex;box-shadow:0 20px 60px rgba(0,0,0,.18);border-left:14px solid #2F6B4F}
+#card .ph{width:300px;background:url(photo.jpg) center/cover}
+#card .tx{padding:30px 34px;flex:1}
+#card .t{font-size:52px;font-weight:900;line-height:1.05}
+#card .s{font-size:36px;font-weight:600;color:#6b6860;margin-top:10px;line-height:1.35}
+#card .p{display:inline-block;margin-top:14px;background:#FFD54A;font-size:34px;font-weight:900;padding:8px 20px;border-radius:999px}
+#full{inset:0;background:url(photo.jpg) center/cover}
+#fshade{inset:0;background:linear-gradient(180deg,rgba(10,20,15,.3),rgba(10,20,15,.9) 75%)}
+.fl{left:80px;right:80px;color:#fff;font-weight:900}
+#l1{top:980px;font-size:110px;line-height:1;letter-spacing:-2px}
+#l2{top:1230px;font-size:52px;font-weight:700;line-height:1.4;color:#e7f1ec}
+#l2 span{color:#FFD54A}
+#cta{left:80px;right:80px;top:1660px;text-align:center;background:#2F6B4F;border:4px solid #fff;color:#fff;font-size:60px;font-weight:800;padding:28px 0;border-radius:999px}
+</style></head><body>
+<div id="logo" class="abs logo">Dayli</div>
+<div id="hk" class="abs" data-k="hook3"></div>
+<div id="cal" class="abs"><div class="m" data-k="monthYear"></div><div id="grid"></div></div>
+<div id="card" class="abs"><div class="ph"></div><div class="tx"><div class="t" data-k="title"></div><div class="s" data-k="cardS"></div><div class="p" data-k="cardP"></div></div></div>
+<div id="full" class="abs"></div><div id="fshade" class="abs"></div>
+<div id="l1" class="abs fl">Now you do.</div>
+<div id="l2" class="abs fl" data-k="l2"></div>
+<div id="cta" class="abs" data-k="cta"></div>
+<script>
+const EV=JSON.parse(decodeURIComponent(location.hash.slice(1)||'%7B%7D'));
+if(EV.fmt==='45')document.body.classList.add('f45');
+document.querySelectorAll('[data-k]').forEach(el=>{const v=EV[el.dataset.k];if(v){el.innerHTML=v}else{el.style.visibility='hidden';el.dataset.empty=1}});
+if(EV.photo){const u='url("'+String(EV.photo).replace(/["\\\n\r()]/g,'')+'")';document.querySelectorAll('#img,#full,#card .ph').forEach(el=>el.style.backgroundImage=u)}
+</script><script src="common.js"></script><script>
+const g=$('grid');['M','T','W','T','F','S','S'].forEach(h=>{const d=document.createElement('div');d.className='h';d.textContent=h;g.appendChild(d)});
+for(let i=0;i<EV.dow1;i++)g.appendChild(document.createElement('div'));
+for(let d=1;d<=EV.dim;d++){const c=document.createElement('div');c.textContent=d;if(d===EV.day){c.className='d13';c.id='ring'}g.appendChild(c)}
+window.setT=function(t){
+ inout('hk',t,.15,null,40);
+ inout('cal',t,.6,null,120);
+ const r=e(seg(t,2.2,2.6));$('ring').style.background=`rgba(47,107,79,${r})`;$('ring').style.color=r>.5?'#fff':'#45433d';$('ring').style.transform=`scale(${1+0.25*Math.sin(Math.PI*cl(seg(t,2.2,2.8)))})`;
+ const k=back(seg(t,3.0,3.6));$('card').style.opacity=cl(seg(t,3.0,3.2));$('card').style.transform=`translateY(${(1-k)*-500}px) scale(${.6+.4*k})`;
+ const f=e(seg(t,6.0,6.6));$('full').style.opacity=f;$('fshade').style.opacity=f;$('full').style.transform=`scale(${1.15-0.1*cl(seg(t,6,12))})`;
+ inout('l1',t,6.5,null,60);inout('l2',t,7.2,null,40);
+ inout('cta',t,8.4,null);const p=t>8.9?1+0.04*Math.sin((t-8.9)*7):1;$('cta').style.transform+=` scale(${p})`;
+ $('logo').style.color=f>.5?'#fff':'#2F6B4F';
+};setT(0);
+// Dayli HQ plays it from outside (the iframe is sandboxed): {t: seconds}.
+addEventListener('message',m=>{if(m.data&&typeof m.data.t==='number')setT(m.data.t)});</script></body></html>

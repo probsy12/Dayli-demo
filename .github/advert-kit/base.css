@@ -1,0 +1,3 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=block');
+html,body{margin:0}body{width:1080px;height:1920px;overflow:hidden;font-family:'Inter Display','Inter',sans-serif;position:relative;color:#fff;background:#0f1a15}
+.abs{position:absolute}.logo{font-family:Georgia,serif;font-weight:bold}

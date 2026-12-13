@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+#img{inset:-4%;background:url(photo.jpg) center/cover}
+#shade{inset:0;background:linear-gradient(180deg,rgba(10,20,15,.15),rgba(10,20,15,.35) 40%,rgba(10,20,15,.85) 100%)}
+#logo{left:80px;top:140px;font-size:70px}
+#hk{left:80px;right:80px;top:260px;font-size:104px;font-weight:900;line-height:1.02;letter-spacing:-2px;text-shadow:0 4px 30px rgba(0,0,0,.5)}
+#tk{left:60px;right:60px;top:820px;height:560px;display:flex;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+#main{flex:1;background:#fffdf6;color:#1d1d1b;border-radius:34px 0 0 34px;padding:44px 40px;position:relative}
+#main .k{font-size:30px;font-weight:800;letter-spacing:3px;color:#2F6B4F;text-transform:uppercase}
+#main .t{font-size:78px;font-weight:900;line-height:1;margin:16px 0 24px;letter-spacing:-1px}
+#main .r{font-size:38px;font-weight:600;line-height:1.5;color:#45433d}
+#main .r b{color:#1d1d1b}
+#stub{width:270px;background:#FFD54A;color:#1d1d1b;border-radius:0 34px 34px 0;border-left:6px dashed #1d1d1b33;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transform-origin:left center}
+#stub .f{font-size:36px;font-weight:800}#stub .p{font-size:120px;font-weight:900;line-height:1}#stub .s{font-size:30px;font-weight:700;margin-top:6px}
+#vou{right:90px;top:1420px;width:330px;background:#2F6B4F;border:4px solid #FFD54A;border-radius:28px;padding:26px;text-align:center;font-weight:900;font-size:44px;line-height:1.1}
+#vou small{display:block;font-size:30px;font-weight:700;color:#FFD54A;margin-top:8px}
+.ck{left:90px;font-size:48px;font-weight:700}.ck:before{content:'✓ ';color:#FFD54A;font-weight:900}
+#c1{top:1430px}#c2{top:1500px}#c3{top:1570px}
+#cta{left:80px;right:80px;top:1700px;text-align:center;background:#2F6B4F;border:4px solid #fff;font-size:60px;font-weight:800;padding:28px 0;border-radius:999px}
+#stub .p.sm{font-size:84px}#main .t.sm{font-size:62px}
+</style></head><body>
+<div id="img" class="abs"></div><div id="shade" class="abs"></div>
+<div id="logo" class="abs logo">Dayli</div>
+<div id="hk" class="abs" data-k="hook2"></div>
+<div id="tk" class="abs"><div id="main"><div class="k" data-k="admit"></div><div class="t" data-k="title"></div>
+<div class="r" data-k="details"></div></div>
+<div id="stub"><div class="f" data-k="stubF"></div><div class="p" data-k="stubP"></div><div class="s" data-k="stubS"></div></div></div>
+<div id="vou" class="abs" data-k="vou"></div>
+<div id="c1" class="abs ck" data-k="c1"></div><div id="c2" class="abs ck" data-k="c2"></div><div id="c3" class="abs ck" data-k="c3"></div>
+<div id="cta" class="abs" data-k="cta"></div>
+<script>
+const EV=JSON.parse(decodeURIComponent(location.hash.slice(1)||'%7B%7D'));
+if(EV.fmt==='45')document.body.classList.add('f45');
+document.querySelectorAll('[data-k]').forEach(el=>{const v=EV[el.dataset.k];if(v){el.innerHTML=v}else{el.style.visibility='hidden';el.dataset.empty=1}});
+if(EV.photo){const u='url("'+String(EV.photo).replace(/["\\\n\r()]/g,'')+'")';document.querySelectorAll('#img,#full,#card .ph').forEach(el=>el.style.backgroundImage=u)}
+</script><script src="common.js"></script><script>
+if(EV.stubSmall)document.querySelector('#stub .p').classList.add('sm');if((EV.title||'').length>26)document.querySelector('#main .t').classList.add('sm');
+window.setT=function(t){
+ $('img').style.transform=`scale(${1.12-0.08*t/12})`;
+ inout('hk',t,.2,null,50);
+ const k=back(seg(t,1.4,2.1));$('tk').style.opacity=cl(seg(t,1.4,1.6));$('tk').style.transform=`translateY(${(1-k)*900}px) rotate(${(1-k)*-6}deg)`;
+ // stub tears at 5.2 and drops a little, voucher pops
+ const tr=e(seg(t,5.2,5.8));$('stub').style.transform=`translate(${tr*30}px,${tr*40}px) rotate(${tr*8}deg)`;
+ pop('vou',t,5.6,7.6,4);
+ inout('c1',t,7.6,null,30);inout('c2',t,7.9,null,30);inout('c3',t,8.2,null,30);
+ inout('cta',t,9.0,null);const p=t>9.5?1+0.04*Math.sin((t-9.5)*7):1;$('cta').style.transform+=` scale(${p})`;
+ $('logo').style.opacity=e(seg(t,.1,.6));
+};setT(0);
+// Dayli HQ plays it from outside (the iframe is sandboxed): {t: seconds}.
+addEventListener('message',m=>{if(m.data&&typeof m.data.t==='number')setT(m.data.t)});</script></body></html>
