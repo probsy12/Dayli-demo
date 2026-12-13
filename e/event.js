@@ -133,6 +133,147 @@
   // Written into the page already by the generator (see the top of this file).
   var isStatic = !!el('event') && el('event').hasAttribute('data-static');
 
+  var icons = window.dayliIcons || null;
+  function icon(name, size) {
+    return icons ? icons.svg(name, size) : '';
+  }
+
+  // The line under the title, the highlights and the questions: written by
+  // the organiser in Dayli HQ. Each part shows only when it's there.
+  function renderExtras(ev) {
+    // An answer from before the extras existed: keep what the page has.
+    if (!('tagline' in ev) && isStatic) return;
+    var tag = el('tagline');
+    if (tag) {
+      tag.textContent = ev.tagline || '';
+      tag.hidden = !ev.tagline;
+    }
+    var high = Array.isArray(ev.highlights) ? ev.highlights : [];
+    var hl = el('hl');
+    if (hl) {
+      hl.textContent = '';
+      high.forEach(function (h) {
+        if (!h || !h.title) return;
+        var box = document.createElement('div');
+        box.className = 'hl-i';
+        box.innerHTML = icon(icons ? icons.iconFor(h.title, h.detail) : 'star');
+        var b = document.createElement('b');
+        b.textContent = h.title;
+        box.appendChild(b);
+        if (h.detail) {
+          var d = document.createElement('span');
+          d.textContent = h.detail;
+          box.appendChild(d);
+        }
+        hl.appendChild(box);
+      });
+      show('hl-sec', hl.children.length > 0);
+    }
+    var faqs = Array.isArray(ev.faqs) ? ev.faqs : [];
+    var faq = el('faq');
+    if (faq) {
+      faq.textContent = '';
+      faqs.forEach(function (f) {
+        if (!f || !f.q || !f.a) return;
+        var det = document.createElement('details');
+        var sum = document.createElement('summary');
+        var q = document.createElement('span');
+        q.textContent = f.q;
+        sum.appendChild(q);
+        sum.insertAdjacentHTML('beforeend', icon('chev', 18));
+        var a = document.createElement('p');
+        a.textContent = f.a;
+        det.appendChild(sum);
+        det.appendChild(a);
+        faq.appendChild(det);
+      });
+      show('faq-sec', faq.children.length > 0);
+    }
+  }
+
+  // A map of where it is, when Dayli knows where; then the address and a link.
+  function renderMap(ev) {
+    var box = el('map');
+    if (!box || typeof ev.lat !== 'number' || typeof ev.lon !== 'number') return;
+    if (!box.querySelector('iframe')) {
+      var dx = 0.006;
+      var dy = 0.0035;
+      var f = document.createElement('iframe');
+      f.title = 'Map of ' + (ev.venue_name || 'where it is');
+      f.loading = 'lazy';
+      f.referrerPolicy = 'no-referrer';
+      f.src =
+        'https://www.openstreetmap.org/export/embed.html?bbox=' +
+        [ev.lon - dx, ev.lat - dy, ev.lon + dx, ev.lat + dy].map(function (n) {
+          return n.toFixed(5);
+        }).join('%2C') +
+        '&layer=mapnik&marker=' + ev.lat.toFixed(5) + '%2C' + ev.lon.toFixed(5);
+      box.appendChild(f);
+    }
+    var addr = el('map-addr');
+    if (addr) {
+      addr.textContent = '';
+      if (ev.venue_name) {
+        var b = document.createElement('b');
+        b.textContent = ev.venue_name;
+        addr.appendChild(b);
+        addr.appendChild(document.createElement('br'));
+      }
+      if (ev.address) {
+        addr.appendChild(document.createTextNode(ev.address));
+        addr.appendChild(document.createElement('br'));
+      }
+      addr.appendChild(
+        link(
+          ev.address
+            ? 'https://maps.google.com/?q=' + encodeURIComponent(ev.address)
+            : 'https://maps.google.com/?q=' + ev.lat + ',' + ev.lon,
+          'Open in Maps',
+        ),
+      );
+    }
+    show('map-sec', true);
+  }
+
+  // Tickets sold on another website: the box says the price and where.
+  function outsideTickets(ev, seller) {
+    var tix = el('tix');
+    if (!tix) return;
+    var list = el('tix-list');
+    list.textContent = '';
+    var row = document.createElement('div');
+    row.className = 'opt best';
+    var left = document.createElement('div');
+    var b = document.createElement('b');
+    b.textContent = ev.is_free ? 'Book a place' : 'Tickets';
+    var sm = document.createElement('small');
+    sm.textContent = seller ? 'Sold on ' + seller : 'Sold on the organiser’s website';
+    left.appendChild(b);
+    left.appendChild(sm);
+    var pr = document.createElement('span');
+    pr.className = 'pr';
+    pr.textContent = fmtPrice(ev).replace(/\.00$/, '');
+    row.appendChild(left);
+    row.appendChild(pr);
+    list.appendChild(row);
+    var cta = el('tix-cta');
+    var bar = el('tickets');
+    cta.href = bar.href;
+    cta.target = '_blank';
+    cta.rel = 'noopener';
+    cta.textContent = bar.textContent;
+    cta.setAttribute('aria-label', bar.getAttribute('aria-label') || '');
+    cta.addEventListener('click', function () {
+      try {
+        rpc('record_public_event_ticket_click', { p_event_id: ev.id, p_source: 'web' }).catch(function () {});
+      } catch (e) {
+        /* fire and forget */
+      }
+    });
+    text('tix-note', el('getbar-note') ? el('getbar-note').textContent : '');
+    tix.hidden = false;
+  }
+
   function render(ev) {
     show('loading', false);
     if (!ev || !ev.id) {
@@ -167,8 +308,13 @@
       full.src = img;
       if (!isStatic) setMeta('og:image', img);
     } else {
-      hero.textContent = (ev.title || '?').trim().charAt(0).toUpperCase();
+      // No picture: the name on a coloured panel.
+      hero.textContent = '';
+      el('hero-wrap').classList.add('no-pic');
     }
+    if (ev.cover_image_path) el('hero-wrap').classList.remove('no-pic');
+    renderExtras(ev);
+    renderMap(ev);
     show('cancelled', ev.status === 'cancelled');
     show('ended', ev.status !== 'cancelled' && new Date(ev.ends_at).getTime() <= Date.now());
     text('when', fmtWhen(ev, false));
@@ -313,6 +459,7 @@
       }
       el('tickets').setAttribute('aria-label', (ev.is_free ? 'Book a place' : 'Get tickets') + (seller ? ' on ' + seller : '') + ', opens another website');
       if (window.dayliShowBar) window.dayliShowBar(fmtPrice(ev).replace(/\.00$/, ''));
+      outsideTickets(ev, seller);
     }
     var add = el('add');
     add.href = 'dayli://public-events/' + encodeURIComponent(ev.id);

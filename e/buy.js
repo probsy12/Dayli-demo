@@ -126,6 +126,68 @@
     return many ? 'From ' + amount : amount;
   }
 
+  // "1 Jan": the last day of a sale that ends at midnight is the day before.
+  function lastDay(iso) {
+    var d = new Date(new Date(iso).getTime() - 60000);
+    return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'Europe/London' });
+  }
+
+  // The Tickets box on the page: each ticket, its price and until when; the
+  // cheapest one on sale picked out. Any of them opens the sheet.
+  function showTickets(types, currency, open) {
+    var tix = document.getElementById('tix');
+    var list = document.getElementById('tix-list');
+    if (!tix || !list) return;
+    list.textContent = '';
+    var onSale = types.filter(function (t) {
+      return t.on_sale && t.left !== 0;
+    });
+    var best = onSale.slice().sort(function (a, b) {
+      return a.price_pence - b.price_pence;
+    })[0];
+    types.forEach(function (t) {
+      var sold = t.left === 0;
+      var soon = !t.on_sale && t.sales_start && new Date(t.sales_start) > new Date();
+      var sub = sold
+        ? 'Sold out'
+        : soon
+          ? 'On sale from ' + new Date(t.sales_start).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
+          : !t.on_sale
+            ? 'Not on sale'
+            : t.sales_end
+              ? 'Until ' + lastDay(t.sales_end)
+              : t.left != null && t.left <= 20
+                ? t.left + ' left'
+                : '';
+      var row = h('button', { type: 'button', class: 'opt' + (t === best ? ' best' : '') + (t.on_sale && !sold ? '' : ' off') }, [
+        h('div', {}, [h('b', { text: t.name }), t.description ? h('small', { text: t.description }) : null, sub ? h('small', { text: sub }) : null]),
+        h('span', { class: 'pr', text: t.price_pence === 0 ? 'Free' : money(t.price_pence, currency).replace(/\.00$/, '') }),
+      ]);
+      if (t.on_sale && !sold) row.addEventListener('click', open);
+      else row.disabled = true;
+      list.appendChild(row);
+    });
+    var cta = document.getElementById('tix-cta');
+    if (cta) {
+      cta.removeAttribute('target');
+      cta.removeAttribute('rel');
+      cta.setAttribute('href', '#buy');
+      cta.setAttribute('aria-haspopup', 'dialog');
+      cta.textContent = onSale.length ? 'Get tickets' : 'Sold out';
+      cta.hidden = !onSale.length;
+      cta.addEventListener('click', function (e) {
+        e.preventDefault();
+        open();
+      });
+    }
+    var note = document.getElementById('tix-note');
+    if (note) note.textContent = onSale.length ? 'Secure checkout · Tickets come by email' : '';
+    // The bar says when the best price ends: "Early bird · until 1 Jan".
+    var barWhen = document.getElementById('getbar-when');
+    if (barWhen && best && best.sales_end) barWhen.textContent = best.name + ' · until ' + lastDay(best.sales_end);
+    tix.hidden = false;
+  }
+
   function start(ev, info, types, box, toast, rpc) {
     // Counted to see where buyers stop (opening the sheet, Continue); never who.
     function record(stepName) {
@@ -448,6 +510,10 @@
     var note = document.getElementById('getbar-note');
     if (note) note.hidden = true;
     window.dayliShowBar(barPrice(types, currency));
+    showTickets(types, currency, function () {
+      if (sheet && sheet.hidden) record('sheet');
+      openSheet();
+    });
     void toast;
   }
 })();

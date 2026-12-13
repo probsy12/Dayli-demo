@@ -293,7 +293,44 @@ function byHtml(ev, venue) {
   return bits.join(' · ');
 }
 
-/** The template with the event written into its body. opts: { place, now, venue } */
+/**
+ * The line icons (e/icons.js in the site, also what the browser uses), or
+ * null when the site has none: the page then goes without icons.
+ */
+export function loadIcons(eDir) {
+  try {
+    const src = fs.readFileSync(path.join(eDir, 'icons.js'), 'utf8');
+    const m = { exports: {} };
+    new Function('module', 'exports', src)(m, m.exports);
+    return typeof m.exports.svg === 'function' && typeof m.exports.iconFor === 'function'
+      ? m.exports
+      : null;
+  } catch {
+    return null;
+  }
+}
+const NO_ICONS = { svg: () => '', iconFor: () => 'star' };
+
+/** [{a, b}] from an event's highlights or questions, with the empty ones left out. */
+function pairs(list, a, b) {
+  return (Array.isArray(list) ? list : [])
+    .filter((x) => x && typeof x[a] === 'string' && x[a].trim())
+    .map((x) => ({ [a]: x[a].trim(), [b]: typeof x[b] === 'string' ? x[b].trim() : '' }));
+}
+
+/** The map of where it is (OpenStreetMap, loaded when scrolled to), or null with no place. */
+export function mapHtml(ev) {
+  if (typeof ev.lat !== 'number' || typeof ev.lon !== 'number') return null;
+  const dx = 0.006;
+  const dy = 0.0035;
+  const bbox = [ev.lon - dx, ev.lat - dy, ev.lon + dx, ev.lat + dy]
+    .map((n) => n.toFixed(5))
+    .join('%2C');
+  const src = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${ev.lat.toFixed(5)}%2C${ev.lon.toFixed(5)}`;
+  return `<iframe title="${esc(`Map of ${ev.venue_name || 'where it is'}`)}" loading="lazy" referrerpolicy="no-referrer" src="${esc(src)}"></iframe>`;
+}
+
+/** The template with the event written into its body. opts: { place, now, venue, icons } */
 export function fillBody(template, ev, supabaseUrl, opts = {}) {
   // An older template, or one somebody has rearranged: leave the body to event.js.
   if (
@@ -319,13 +356,70 @@ export function fillBody(template, ev, supabaseUrl, opts = {}) {
       crumbs.map((c) => `<a href="${esc(c.path)}">${esc(c.name)}</a>`).join(SEP),
     );
   }
+  const ic = opts.icons || NO_ICONS;
+  const wrapped = openTag('hero-wrap').test(h);
   h = setInner(
     h,
     'hero',
     image
       ? `<img src="${esc(image)}" alt="${esc(ev.title)}" fetchpriority="high" decoding="async" onerror="this.remove()" />`
-      : esc(initial(ev.title)),
+      : wrapped
+        ? ''
+        : esc(initial(ev.title)),
   );
+  // No picture: the name on a coloured panel.
+  if (!image && wrapped) h = setTag(h, 'hero-wrap', withAttr('class', 'hero-wrap no-pic'));
+  if (ev.tagline && openTag('tagline').test(h)) {
+    h = setTag(h, 'tagline', shown);
+    h = setInner(h, 'tagline', esc(ev.tagline));
+  }
+  const high = pairs(ev.highlights, 'title', 'detail');
+  if (high.length && openTag('hl').test(h)) {
+    h = setTag(h, 'hl-sec', shown);
+    h = setInner(
+      h,
+      'hl',
+      high
+        .map(
+          (x) =>
+            `<div class="hl-i">${ic.svg(ic.iconFor(x.title, x.detail))}<b>${esc(x.title)}</b>${x.detail ? `<span>${esc(x.detail)}</span>` : ''}</div>`,
+        )
+        .join(''),
+    );
+  }
+  const faqs = pairs(ev.faqs, 'q', 'a').filter((x) => x.a);
+  if (faqs.length && openTag('faq').test(h)) {
+    h = setTag(h, 'faq-sec', shown);
+    h = setInner(
+      h,
+      'faq',
+      faqs
+        .map(
+          (x) =>
+            `<details><summary><span>${esc(x.q)}</span>${ic.svg('chev', 18)}</summary><p>${esc(x.a)}</p></details>`,
+        )
+        .join(''),
+    );
+  }
+  const map = mapHtml(ev);
+  if (map && openTag('map').test(h)) {
+    h = setTag(h, 'map-sec', shown);
+    h = setInner(h, 'map', map);
+    const q = ev.address ? encodeURIComponent(ev.address) : `${ev.lat},${ev.lon}`;
+    h = setInner(
+      h,
+      'map-addr',
+      [
+        ev.venue_name ? `<b>${esc(ev.venue_name)}</b><br />` : '',
+        ev.address ? `${esc(ev.address)}<br />` : '',
+        `<a href="https://maps.google.com/?q=${esc(q)}" target="_blank" rel="noopener">Open in Maps</a>`,
+      ].join(''),
+    );
+  }
+  if (ev.accessibility && openTag('access-row').test(h)) {
+    h = setTag(h, 'access-row', shown);
+    h = setInner(h, 'access', esc(ev.accessibility));
+  }
   if (cancelled(ev)) h = setTag(h, 'cancelled', shown);
   else if (ended(ev, opts.now)) {
     h = setTag(h, 'ended', shown);
@@ -562,7 +656,7 @@ export function placesOnDisk(dir, config) {
  * events is what public_event_pages_for() gave for slugs; a slug it left out
  * is no longer public, so its page goes. Dayli's guide listings are left to
  * the full build, which draws them with their venue box. Nothing else in e/
- * is touched. opts: { now, places } (places: placesOnDisk()).
+ * is touched. opts: { now, places, icons } (places: placesOnDisk(); icons: loadIcons()).
  */
 export function buildOnly(eDir, template, events, slugs, supabaseUrl, opts = {}) {
   const { now = Date.now(), places = { at: () => null } } = opts;
@@ -583,7 +677,12 @@ export function buildOnly(eDir, template, events, slugs, supabaseUrl, opts = {})
       out.left++;
       continue;
     }
-    const html = pageFor(template, ev, supabaseUrl, { place: places.at(ev), now, venue: null });
+    const html = pageFor(template, ev, supabaseUrl, {
+      place: places.at(ev),
+      now,
+      venue: null,
+      icons: opts.icons,
+    });
     if (fs.existsSync(full) && fs.readFileSync(full, 'utf8') === html) {
       out.same++;
       continue;
@@ -635,7 +734,7 @@ async function main() {
     } catch (e) {
       console.log(`event pages: no What's On map (${e.message}); pages go without guide links.`);
     }
-    const r = buildOnly(eDir, template, found, slugs, url, { places });
+    const r = buildOnly(eDir, template, found, slugs, url, { places, icons: loadIcons(eDir) });
     console.log(
       `event pages: ${slugs.join(', ')} (${r.written} written, ${r.removed} removed, ${r.same} unchanged${r.left ? `, ${r.left} left to the daily build as Dayli guide listings` : ''}).`,
     );
@@ -653,6 +752,7 @@ async function main() {
   }
   const eDir = path.join(dir, 'e');
   const template = fs.readFileSync(path.join(eDir, 'index.html'), 'utf8');
+  const icons = loadIcons(eDir);
   const now = Date.now();
   // Where each event is in the What's On guide, for its breadcrumbs and
   // "More to do nearby". Without the map the pages simply go without.
@@ -681,6 +781,7 @@ async function main() {
       place: places.at(ev),
       now,
       venue: ev.page_slug ? (venues.get(ev.page_slug) ?? null) : null,
+      icons,
     });
     const full = path.join(eDir, file);
     if (!fs.existsSync(full) || fs.readFileSync(full, 'utf8') !== html) {
