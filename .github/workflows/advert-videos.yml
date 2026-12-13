@@ -1,0 +1,48 @@
+name: Advert videos
+
+# Lives in probsy12/Dayli-demo, copied there by scripts/site/publish.sh from
+# the dayli repository. Makes an organiser's three free advert videos
+# ("Make my free adverts" in Dayli HQ): Dayli's ad-videos function starts it
+# with the job's id, and this renders the advert styles (.github/advert-kit)
+# from the event's details as 12-second MP4s with their soundtrack and hands
+# them back to ad-videos (.github/advert-job.cjs). Needs no secrets: it
+# proves who it is to ad-videos with GitHub's OIDC token.
+on:
+  workflow_dispatch:
+    inputs:
+      job:
+        description: Advert video job id (from Dayli HQ)
+        type: string
+        required: true
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: advert-videos-${{ inputs.job }}
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github
+            config.js
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Chromium and ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+          npm install --no-save --no-audit --no-fund playwright@1.49.1
+          npx playwright install --with-deps chromium
+      - name: Make the videos
+        env:
+          JOB: ${{ inputs.job }}
+        run: node .github/advert-job.cjs .
