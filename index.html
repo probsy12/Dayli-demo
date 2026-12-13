@@ -212,7 +212,7 @@
   </div>
 </footer>
 
-<script src="config.js?v=1140c9e"></script>
+<script src="config.js?v=2d463df"></script>
 <script>
   // The "first 500" line: only while founder places are left (a yes or no
   // from founder_places_open(), never a count). Stays hidden on any failure.
@@ -249,68 +249,76 @@
       memories: { img: 'memory', t: 'The day’s memories', d: 'Share photos from the night with the people who were there.' }
     };
     var Q = [
-      { q: 'Who do you plan with most?', sub: 'Pick the one that fits best.', max: 1, o: [
-        ['FA', 'My family', { shared: 3 }, 'you plan with family', 'family'],
-        ['FR', 'Friends', { events: 2, poll: 2 }, 'you plan with friends', 'group of friends'],
-        ['PA', 'My partner', { shared: 2, events: 2 }, 'you plan as a couple', 'couple'],
-        ['TM', 'A team or club', { poll: 3, smart: 2 }, 'you run a team or club', 'team or club'],
-        ['EV', 'I run events or a venue', {}, '', 'organiser']] },
-      { q: 'What’s the hardest part?', sub: 'Pick up to two.', max: 2, o: [
+      { q: 'Who do you plan with?', o: [
+        ['FA', 'My family', { shared: 3 }, 'you plan with family', 'family', 'your family'],
+        ['FR', 'Friends', { events: 2, poll: 2 }, 'you plan with friends', 'group of friends', 'your friends'],
+        ['PA', 'My partner', { shared: 2, events: 2 }, 'you plan as a couple', 'couple', 'the two of you'],
+        ['TM', 'A team or club', { poll: 3, smart: 2 }, 'you run a team or club', 'team or club', 'your team or club'],
+        ['EV', 'I run events or a venue', {}, '', 'organiser', '']] },
+      { q: 'What’s the hardest part?', o: [
         ['1', 'Finding a time everyone is free', { ask: 4 }, 'finding a time is hard'],
         ['2', 'Getting people to reply', { poll: 4 }, 'getting replies is hard'],
         ['3', 'Remembering who’s doing what', { shared: 2, brief: 3 }, 'remembering who’s doing what'],
         ['4', 'Finding things to do', { events: 4 }, 'you want things to do'],
         ['5', 'Keeping it all in my head', { brief: 3, smart: 2 }, 'you keep it all in your head']] },
-      { q: 'How do you plan now?', sub: '', max: 1, o: [
+      { q: 'How do you plan now?', o: [
         ['GC', 'Group chat', { ask: 2, poll: 1 }, 'you plan in the group chat', 'plans in the group chat'],
         ['PH', 'My phone calendar', { shared: 2 }, 'you already use a calendar', 'uses a phone calendar'],
         ['FC', 'Paper or the fridge', { shared: 3 }, 'it’s on the fridge now', 'keeps it on the fridge'],
         ['HD', 'In my head', { brief: 2, smart: 2 }, 'it’s all in your head', 'keeps it all in their head'],
         ['NO', 'Someone else does', { shared: 2, brief: 1 }, 'someone else organises', 'lets someone else organise']] },
-      { q: 'How busy is a normal week?', sub: '', max: 1, o: [
+      { q: 'How busy is a normal week?', o: [
         ['1', 'Pretty calm', { events: 1, memories: 1 }, ''],
         ['2', 'Busy', { brief: 1, smart: 1 }, ''],
         ['3', 'Chaos', { brief: 2, smart: 2 }, 'your weeks are chaos']] },
-      { q: 'What would you love Dayli to do?', sub: 'Pick one.', max: 1, o: [
+      { q: 'What would you love Dayli to do?', o: [
         ['BR', 'Tell me what’s on each morning', { brief: 4 }, 'you want a morning brief'],
         ['SA', 'Add things when I just say them', { smart: 4 }, 'you want to just say it'],
         ['EV', 'Show me things to do nearby', { events: 4 }, 'you want things to do'],
         ['PH', 'Keep photos of our days', { memories: 4 }, 'you want to keep the memories'],
         ['PO', 'Sort the date for me', { ask: 2, poll: 2 }, 'you want the date sorted']] }
     ];
-    var step = -1, ans = Q.map(function () { return []; });
+    // Every question takes as many answers as fit.
+    var step = 0, ans = Q.map(function () { return []; });
     function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
     function opts(q, sel) {
       return q.o.map(function (o, i) {
         return '<button type="button" class="opt" data-i="' + i + '" aria-pressed="' + (sel.indexOf(i) >= 0) + '"><span class="ic">' + o[0] + '</span>' + esc(o[1]) + '</button>';
       }).join('');
     }
-    function again() { ans = Q.map(function () { return []; }); step = -1; render(); }
-    function startView() {
-      card.innerHTML = '<h3 class="qtitle">' + esc(Q[0].q) + '</h3><p class="muted" style="font-size:14px;margin-top:4px">Tap one to start.</p>' + opts(Q[0], []);
-      card.querySelectorAll('.opt').forEach(function (b) {
-        b.onclick = function () { var i = +b.dataset.i; ans[0] = [i]; step = i === 4 ? 'org' : 1; render(); };
-      });
-    }
+    function again() { ans = Q.map(function () { return []; }); step = 0; render(); }
+    // Only "I run events or a venue" on the first question: Dayli HQ instead.
+    function onlyOrganiser() { return ans[0].length === 1 && ans[0][0] === 4; }
     function qView() {
       var q = Q[step], sel = ans[step];
       card.innerHTML = '<div class="qhead"><b>Question ' + (step + 1) + ' of 5</b><button type="button" class="linkbtn" id="qskip" style="padding:0">Skip</button></div>' +
         '<div class="bar"><i style="width:' + (step + 1) * 20 + '%"></i></div>' +
-        '<h3 class="qtitle">' + esc(q.q) + '</h3>' + (q.sub ? '<p class="muted" style="font-size:14px;margin-top:4px">' + esc(q.sub) + '</p>' : '') +
+        '<h3 class="qtitle">' + esc(q.q) + '</h3><p class="muted" style="font-size:14px;margin-top:4px">Pick all that fit.</p>' +
         opts(q, sel) +
-        '<div class="qnav"><button type="button" class="linkbtn" id="qback">&larr; Back</button><button type="button" class="btn" id="qnext"' + (sel.length ? '' : ' disabled') + '>' + (step === 4 ? 'See my Dayli' : 'Next') + '</button></div>';
-      function forward() { step = step < 4 ? step + 1 : 'result'; render(); }
+        '<div class="qnav">' + (step > 0 ? '<button type="button" class="linkbtn" id="qback">&larr; Back</button>' : '<span></span>') +
+        '<button type="button" class="btn" id="qnext"' + (sel.length ? '' : ' disabled') + '>' + (step === 4 ? 'See my Dayli' : 'Next') + '</button></div>';
+      function forward() {
+        if (step === 0 && onlyOrganiser()) step = 'org';
+        else step = step < 4 ? step + 1 : 'result';
+        render();
+        var top = card.getBoundingClientRect().top;
+        if (top < 0) card.scrollIntoView({ block: 'start' });
+      }
       card.querySelectorAll('.opt').forEach(function (b) {
         b.onclick = function () {
           var i = +b.dataset.i;
-          if (q.max === 1) { ans[step] = [i]; if (step === 0 && i === 4) { step = 'org'; render(); return; } forward(); return; }
-          ans[step] = sel.indexOf(i) >= 0 ? sel.filter(function (x) { return x !== i; }) : sel.concat([i]).slice(-q.max);
+          ans[step] = sel.indexOf(i) >= 0 ? sel.filter(function (x) { return x !== i; }) : sel.concat([i]).sort();
           render();
+          var same = card.querySelector('.opt[data-i="' + i + '"]');
+          if (same) same.focus();
         };
       });
-      document.getElementById('qback').onclick = function () { step = step > 0 ? step - 1 : -1; render(); };
+      if (step > 0) document.getElementById('qback').onclick = function () { step -= 1; render(); };
       document.getElementById('qnext').onclick = forward;
       document.getElementById('qskip').onclick = forward;
+    }
+    function list(words) {
+      return words.length < 2 ? words.join('') : words.slice(0, -1).join(', ') + ' and ' + words[words.length - 1];
     }
     function resultView() {
       var score = {}, why = {}, order = Object.keys(F);
@@ -325,10 +333,15 @@
       });
       var top = order.filter(function (k) { return score[k]; }).sort(function (a, b) { return score[b] - score[a] || order.indexOf(a) - order.indexOf(b); }).slice(0, 3);
       order.forEach(function (k) { if (top.length < 3 && top.indexOf(k) < 0) top.push(k); });
-      var who = ans[0].length ? Q[0].o[ans[0][0]][4] : '';
-      var how = ans[2].length ? ' that ' + Q[2].o[ans[2][0]][4] : '';
-      var busy = ans[3][0] === 2 ? 'busy ' : '';
-      var name = who ? 'For a ' + busy + who + how : 'Your three to start with';
+      var whos = ans[0].filter(function (i) { return i !== 4; });
+      var busy = ans[3].indexOf(2) >= 0 ? 'busy ' : '';
+      var name = 'Your three to start with';
+      if (whos.length === 1) {
+        name = 'For a ' + busy + Q[0].o[whos[0]][4] + (ans[2].length === 1 ? ' that ' + Q[2].o[ans[2][0]][4] : '');
+      } else if (whos.length > 1) {
+        name = 'For ' + list(whos.map(function (i) { return Q[0].o[i][5]; }));
+      }
+      var alsoOrg = ans[0].indexOf(4) >= 0;
       card.innerHTML = '<div class="eyebrow">Your Dayli</div><h3 class="qtitle" style="margin-top:6px">' + esc(name) + '</h3>' +
         '<p class="muted" style="font-size:15px;margin-top:6px">These three would save you the most back-and-forth.</p>' +
         top.map(function (k) {
@@ -336,6 +349,7 @@
             (why[k] ? '<p class="why">Because ' + esc(why[k]) + '</p>' : '') + '</div></div>';
         }).join('') +
         '<a class="btn" style="display:block;text-align:center;margin-top:16px" href="' + getUrl + '">Get Dayli, free</a>' +
+        (alsoOrg ? '<p class="muted" style="font-size:14px;text-align:center;margin-top:10px">Running events too? <a href="https://daylihq.co.uk">Dayli HQ</a> is for that.</p>' : '') +
         '<div style="text-align:center;margin-top:6px"><button type="button" class="linkbtn" id="qagain">Start again</button></div>';
       document.getElementById('qagain').onclick = again;
     }
@@ -349,7 +363,7 @@
       document.getElementById('qagain').onclick = again;
     }
     function render() {
-      if (step === -1) startView(); else if (step === 'result') resultView(); else if (step === 'org') orgView(); else qView();
+      if (step === 'result') resultView(); else if (step === 'org') orgView(); else qView();
     }
     render();
   })();
