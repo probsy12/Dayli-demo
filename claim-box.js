@@ -33,7 +33,11 @@
     p.textContent =
       'Run ' + (name || 'this page') + '’s page on Dayli for free: check and change the details, add your other events and sell tickets.';
     var a = document.createElement('a');
-    a.href = CLAIM + encodeURIComponent(slug);
+    // Hand a marketing ref on to Dayli HQ (another site, so its own storage).
+    var ref = window.dayliRef ? window.dayliRef() : null;
+    a.href = ref
+      ? CLAIM.replace('/app/#', '/app/?ref=' + encodeURIComponent(ref) + '#') + encodeURIComponent(slug)
+      : CLAIM + encodeURIComponent(slug);
     a.textContent = 'Claim it, free';
     var no = document.createElement('button');
     no.type = 'button';
