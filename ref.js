@@ -3,7 +3,9 @@
 // and counts one visit per ref per browser tab session. Needs config.js first
 // to count the visit; keeping the ref works without it.
 (function () {
-  var RE = /^[a-z0-9]{1,20}(-[a-z0-9]{1,20}){0,2}$/;
+  // At least two parts: a bare code (no dash) is an organiser's referral
+  // code, which Dayli HQ handles itself.
+  var RE = /^[a-z0-9]{1,20}(-[a-z0-9]{1,20}){1,2}$/;
   var KEY = 'dayli-ref';
   function clean(v) {
     v = String(v || '').trim().toLowerCase();
