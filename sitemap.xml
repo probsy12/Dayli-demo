@@ -104,11 +104,9 @@
   <url><loc>https://daylicalendar.co.uk/v/cannon-hill-park</loc><lastmod>2026-12-05T16:47:25+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/castle-square-ludlow</loc><lastmod>2026-12-05T16:47:29+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/cathedral-green-hooker-statue</loc><lastmod>2026-12-05T16:47:38+00:00</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/v/centre-e-community-hub</loc><lastmod>2026-12-13T22:38:04+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/chatsworth-road-market</loc><lastmod>2026-12-05T16:47:03+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/chester-library-at-storyhouse</loc><lastmod>2026-12-13T22:33:53+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/chester-market</loc><lastmod>2026-12-05T16:47:16+00:00</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/v/columbia-road</loc><lastmod>2026-12-05T16:47:00+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/copper-box-arena</loc><lastmod>2026-12-05T16:47:02+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/cornhill-market-place</loc><lastmod>2026-12-13T22:44:31+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/cornish-pirates-rfc-mennaye-field</loc><lastmod>2026-12-13T22:44:32+00:00</lastmod></url>
@@ -264,7 +262,6 @@
   <url><loc>https://daylicalendar.co.uk/v/southbank-centre</loc><lastmod>2026-12-05T16:46:56+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/spacebar-cocktails-and-arcades</loc><lastmod>2026-12-05T16:46:35+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/st-johns-church-hall-seaham</loc><lastmod>2026-12-13T22:23:46+00:00</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/v/st-leonards-clock-tower</loc><lastmod>2026-12-13T22:44:31+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/st-lukes-bombed-out-church</loc><lastmod>2026-12-13T22:33:52+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/st-marys-walthamstow</loc><lastmod>2026-12-05T16:47:00+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/st-michael-and-all-angels-church-ashton-on-ribble</loc><lastmod>2026-12-13T22:33:52+00:00</lastmod></url>
@@ -395,7 +392,6 @@
   <url><loc>https://daylicalendar.co.uk/v/williamson-art-gallery-and-museum</loc><lastmod>2026-12-05T16:47:14+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/winter-gardens-blackpool</loc><lastmod>2026-12-13T22:33:51+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/winter-gardens-blackpool-spanish-hall</loc><lastmod>2026-12-13T22:33:53+00:00</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/v/wiper-and-true-taproom</loc><lastmod>2026-12-13T22:44:34+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/wood-street-bear</loc><lastmod>2026-12-05T16:46:59+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/wood-street-indoor-market</loc><lastmod>2026-12-05T16:46:55+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/worcester-cathedral</loc><lastmod>2026-12-05T16:47:27+00:00</lastmod></url>
@@ -403,40 +399,11 @@
   <url><loc>https://daylicalendar.co.uk/v/wylam-brewery</loc><lastmod>2026-12-05T16:46:40+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/ye-olde-rose-and-crown-theatre-pub</loc><lastmod>2026-12-05T16:47:04+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/young-v-and-a</loc><lastmod>2026-12-05T16:46:56+00:00</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-south-west-st-petrocs-christmas-tree-festival-bodmin-20261216</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-south-west-roman-exeter-gallery-handling-ramm-exeter-20261216</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-midlands-derby-theatre-railway-children-derby-20261216</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-midlands-nottingham-playhouse-aladdin-panto-nottingham-20261216-1445</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-south-west-torre-abbey-christmas-market-winterfest-torquay-20261216</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-london-columbia-road-christmas-wednesdays-20261216</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-london-nel-s1-good-shepherd-christmas-craft-workshop-20261216</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-south-west-royal-william-yard-festive-good-food-craft-market-plymouth-20261216</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-south-west-mayors-carol-service-st-leonards-tower-newton-abbot-20261216</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-south-west-wiper-and-true-christmas-lantern-workshop-bristol-20261216</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-cambridge-the-yard-ely-wednesday-quiz-20261216</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-london-leyton-social-running-20261216</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-london-nel-s2-moth-club-knock2bag-comedy-20261216</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-south-west-tobacco-factory-a-christmas-carol-bristol-20261216</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-south-west-ustinov-a-childs-christmas-in-wales-bath-20261216</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-cambridge-fen-speak-poetry-open-mic-centre-e-ely-20261216</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-london-free-comedy-birdcage-20261216</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-london-heathcote-star-wednesday-quiz-20261216</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-london-nel-f-holly-tree-wednesday-quiz-20261216</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-london-nel-s2-hackney-church-brew-wednesday-quiz-20261216</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-london-three-colts-pub-quiz-20261216</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-midlands-midlands-improv-night-1000-trades-birmingham-20261216</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-north-east-ne-f-globe-take-it-to-the-bridge-jazz-jam-20261216</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-north-east-ne-t-arts-centre-washington-a-christmas-carol-20261216</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-north-west-a-little-night-music-royal-exchange-manchester-20261216</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-south-west-brewhouse-kitchen-wednesday-quiz-gloucester-20261216</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-london-nel-s1-whats-cookin-danny-jones-christmas-20261216</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-midlands-everards-beer-hall-live-music-leicester-20261216</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-midlands-fox-and-grapes-big-foxy-quiz-nottingham-20261216</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-north-east-ne-f-black-swan-wednesday-quiz-20261216</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-north-east-ne-f-cooper-rose-wednesday-quiz-20261216</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-north-east-ne-f-globe-wednesday-open-mic-20261216</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-north-east-ne-s2-cramlington-folk-club-jez-lowe-christmas-dec-16-20261216</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-south-west-taking-the-mic-exeter-phoenix-20261216</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-south-west-the-open-mic-jesters-comedy-club-bath-20261216</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-midlands-lincolnshire-poacher-old-nick-trading-company-nottingham-20261216</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-south-west-bell-inn-wednesday-live-music-bath-20261216</loc></url>
