@@ -1,0 +1,121 @@
+<!doctype html>
+<!-- Dayli free adverts on a filmed scene: the words and cards that go over a
+     background clip (scenes/<id>.mp4), on a transparent page. Styles #1, #2 and
+     #3 follow marketing's paid-adverts-kit/kling overlay. The details come from
+     advert-kit/build.js scene() in the link: #<style>|<json>. Rendered frame by
+     frame (window.setT) by scripts/site/scene-render.cjs. -->
+<html><head><meta charset="utf-8"><style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=block');
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:transparent;font-family:'Inter Display','Inter',sans-serif;color:#fff}
+.a{position:absolute}
+#shade{inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 45%,rgba(0,0,0,.8) 100%)}
+#dim{inset:0;background:#000;opacity:0}
+#logo{left:64px;top:70px;font-family:Georgia,serif;font-weight:bold;font-size:58px;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+#ill{left:64px;bottom:40px;font-size:24px;font-weight:500;opacity:.75}
+.big{left:64px;right:64px;font-weight:700;line-height:.95;letter-spacing:-2px;text-shadow:0 4px 24px rgba(0,0,0,.45)}
+.big span{color:#FFD54A}
+.stk{background:#fff;color:#1d1d1b;font-weight:700;font-size:58px;padding:22px 34px;border-radius:26px;box-shadow:0 14px 40px rgba(0,0,0,.35);white-space:nowrap}
+.stk.y{background:#FFD54A}
+.pill{display:inline-block;background:#fff;color:#0f1a15;font-size:46px;font-weight:700;padding:14px 28px;border-radius:999px}
+#cta{left:80px;right:80px;bottom:150px;text-align:center;background:#2F6B4F;border:4px solid #fff;border-radius:999px;font-size:58px;font-weight:700;padding:30px}
+#price{left:80px;right:80px;background:#FFD54A;color:#1d1d1b;border-radius:40px;padding:40px 50px}
+#price .k{font-size:40px;letter-spacing:2px}#price .p{font-size:170px;line-height:1}#price .s{font-size:44px;font-weight:500;line-height:1.2}
+#tk{left:90px;width:900px;height:430px;display:flex}
+#tk .m{flex:1;background:#fffdf6;color:#1d1d1b;border-radius:30px 0 0 30px;padding:40px}
+#tk .m .k{font-size:24px;letter-spacing:2px;color:#2F6B4F}#tk .m .n{font-size:58px;line-height:1.02;margin:10px 0 18px}#tk .m .d{font-size:34px;font-weight:500;line-height:1.35}
+#stub{width:230px;background:#FFD54A;color:#1d1d1b;border-radius:0 30px 30px 0;border-left:6px dashed #c9a227;display:flex;flex-direction:column;align-items:center;justify-content:center;transform-origin:0 0}
+#stub .k{font-size:30px}#stub .p{font-size:96px;line-height:1}#stub .s{font-size:24px}
+.tick{left:110px;font-size:54px;font-weight:700;text-shadow:0 3px 16px rgba(0,0,0,.6)}.tick b{color:#FFD54A}
+#cal{left:90px;right:90px;background:#fff;color:#1d1d1b;border-radius:34px;padding:34px 40px}
+#cal .t{font-size:44px;margin-bottom:16px}#cal .g{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;font-size:36px;text-align:center}
+#cal .g div{padding:10px 0;border-radius:16px;position:relative}#cal .h{color:#999;font-size:26px}
+#ring{position:absolute;inset:-6px;border:7px solid #2F6B4F;border-radius:22px}
+#ev{left:90px;right:90px;background:#fff;color:#1d1d1b;border-radius:28px;padding:26px 30px;box-shadow:0 20px 50px rgba(0,0,0,.35);display:flex;gap:24px;align-items:center}
+#ev .sw{width:120px;height:120px;border-radius:20px;background:#2F6B4F}#ev .n{font-size:44px;line-height:1.05}#ev .d{font-size:30px;font-weight:500;color:#555;margin-top:6px}
+#ev .f{display:inline-block;background:#FFD54A;font-size:28px;padding:4px 14px;border-radius:999px;margin-top:8px}
+</style></head><body>
+<div id="dim" class="a"></div><div id="shade" class="a"></div>
+<div id="logo" class="a">Dayli</div><div id="ill" class="a">Illustrative scene</div>
+<div id="root"></div>
+<script>
+const H=location.hash.slice(1);const bar=H.indexOf('|');
+const S=(bar<0?H:H.slice(0,bar))||'1';
+let IN={};try{IN=JSON.parse(decodeURIComponent(bar<0?'':H.slice(bar+1))||'{}')}catch(_){}
+// The values come from the link, which anyone can write. Only the plain tags
+// build.js makes (<br>, <span>, <b>, <i>, with nothing inside them) are kept as tags.
+const plain=s=>String(s==null?'':s).replace(/<(?!\/?(?:br|span|b|i)>)/g,'&lt;');
+const num=(v,d)=>{v=Number(v);return Number.isFinite(v)?v:d};
+const EV={};for(const k of ['name','day','date','month','dayname','short','time','venue','price','pricenote','cal','cta','ticketline','stubK','stubP','stubS','pricelabel','evprice','detprice'])EV[k]=plain(IN[k]);
+EV.facts=(Array.isArray(IN.facts)?IN.facts:[]).slice(0,3).map(plain);while(EV.facts.length<3)EV.facts.push('');
+const int=(v,lo,hi,d)=>{v=Math.round(Number(v));return Number.isFinite(v)?Math.max(lo,Math.min(hi,v)):d};
+EV.first=int(IN.first,1,7,1);EV.len=int(IN.len,28,31,30);EV.dnum=int(IN.dnum,1,EV.len,1);
+const R=document.getElementById('root');
+const cl=x=>Math.max(0,Math.min(1,x)),e=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const el=(h)=>{const d=document.createElement('div');d.innerHTML=h;return d.firstElementChild};
+const add=h=>{const x=el(h);R.appendChild(x);return x};
+const $=id=>document.getElementById(id);
+let F={};
+if(S==='1'){
+ F.date=add(`<div class="a big" style="top:300px;font-size:190px">${EV.day}<br><span>${EV.date}</span></div>`);
+ F.s=[[EV.facts[0],'',-4,700],[EV.facts[1],'y',3,880],[EV.facts[2],'',-2,1060]].map(([t,c,r,y])=>add(`<div class="a stk ${c}" style="left:80px;top:${y}px;transform:rotate(${r}deg)">${t}</div>`));
+ F.name=add(`<div class="a big" style="top:1150px;font-size:110px">${EV.name}</div>`);
+ F.when=add(`<div class="a" style="left:64px;top:1420px"><div class="pill">${EV.short||EV.dayname} · ${EV.time}</div><div style="font-size:46px;font-weight:500;margin-top:20px">${EV.venue}</div></div>`);
+ F.price=add(`<div id="price" class="a" style="top:760px"><div class="k">${EV.pricelabel}</div><div class="p">${EV.price}</div><div class="s">${EV.pricenote}</div></div>`);
+ F.cta=add(`<div id="cta" class="a">${EV.cta||'Get tickets on Dayli'}</div>`);
+}
+if(S==='2'){
+ F.cap=add(`<div class="a big" style="top:200px;font-size:104px">${EV.ticketline||('Your ticket to the <span>best day out</span> in '+EV.month)}</div>`);
+ F.tk=add(`<div id="tk" class="a" style="top:620px"><div class="m"><div class="k">ADMIT ONE</div><div class="n">${EV.name}</div><div class="d"><b>${EV.short||EV.dayname}</b> · ${EV.time}<br>${EV.venue}</div></div><div id="stub"><div class="k">${EV.stubK}</div><div class="p" style="font-size:${EV.stubP.length>3?60:96}px">${EV.stubP}</div><div class="s">${EV.stubS}</div></div></div>`);
+ F.t=EV.facts.map((t,i)=>add(`<div class="a tick" style="top:${1150+i*90}px"><b>✓</b> ${t}</div>`));
+ F.cta=add(`<div id="cta" class="a">${EV.cta||'Get tickets on Dayli'}</div>`);
+}
+if(S==='3'){
+ F.cap=add(`<div class="a big" style="top:210px;font-size:108px">Got anything on <span>${EV.dayname}?</span></div>`);
+ let g='<div class="h">M</div><div class="h">T</div><div class="h">W</div><div class="h">T</div><div class="h">F</div><div class="h">S</div><div class="h">S</div>';
+ for(let i=1;i<EV.first;i++)g+='<div></div>';for(let d=1;d<=EV.len;d++)g+=`<div id="d${d}">${d}</div>`;
+ F.cal=add(`<div id="cal" class="a" style="top:660px"><div class="t">${EV.cal}</div><div class="g">${g}</div></div>`);
+ F.ev=add(`<div id="ev" class="a" style="top:1330px"><div class="sw"></div><div><div class="n">${EV.name}</div><div class="d">${EV.time} · ${EV.venue}</div><div class="f">${EV.evprice}</div></div></div>`);
+ F.now=add('<div class="a big" style="top:300px;font-size:200px">Now you <span>do.</span></div>');
+ F.det=add(`<div class="a" style="left:64px;right:64px;top:1080px;font-size:54px;line-height:1.35;text-shadow:0 3px 16px rgba(0,0,0,.6)">${EV.name}<br><span style="font-weight:500">${EV.short||EV.dayname} · ${EV.venue}</span><br><span style="color:#FFD54A">${EV.detprice}</span></div>`);
+ F.cta=add(`<div id="cta" class="a">${EV.cta||'Get tickets on Dayli'}</div>`);
+}
+const vis=(x,o,tr)=>{x.style.opacity=o;if(tr!==undefined)x.style.transform=tr};
+window.setT=function(t){
+ $('dim').style.opacity=0;
+ if(S==='1'){
+  const a=t<1.6?1:1-e((t-1.4)/0.3);const s=t<0.25?1.5-0.5*e(t/0.25):1;vis(F.date,a,`scale(${s})`);F.date.style.transformOrigin='left top';
+  F.s.forEach((x,i)=>{const t0=1.5+i*1.1;const p=back((t-t0)/0.3);const out=t>5?1-e((t-5)/0.3):1;const r=[-4,3,-2][i];vis(x,cl((t-t0)/0.1)*out,`rotate(${r}deg) scale(${t<t0?0:p})`)});
+  const n=t>5.1&&t<8?1:(t>=8?1-e((t-8)/0.3):0);vis(F.name,n*e((t-5.1)/0.3),`translateY(${40*(1-e((t-5.1)/0.4))}px)`);vis(F.when,n*e((t-5.5)/0.3));
+  $('dim').style.opacity=t>8?0.45*e((t-8)/0.4):0;
+  vis(F.price,t>8.2?1:0,`scale(${back((t-8.2)/0.35)}) rotate(-2deg)`);vis(F.cta,e((t-9)/0.3),`translateY(${60*(1-e((t-9)/0.3))}px)`);
+ }
+ if(S==='2'){
+  vis(F.cap,1);
+  const y=t<2?1400:620+780*(1-e((t-2)/0.5));vis(F.tk,t>=2?1:0,`translateY(${y-620}px) rotate(${-6*(1-e((t-2)/0.6))}deg)`);
+  const st=$('stub');const tt=cl((t-3.1)/0.7);st.style.transform=`translate(${tt*60}px,${tt*tt*500}px) rotate(${tt*22}deg)`;st.style.opacity=1-cl((t-3.6)/0.3);
+  F.t.forEach((x,i)=>{const t0=4.2+i*0.7;vis(x,e((t-t0)/0.25),`translateX(${-40*(1-e((t-t0)/0.3))}px)`)});
+  $('dim').style.opacity=t>=2&&t<4?0.25:0;
+  vis(F.cta,e((t-8)/0.3),`translateY(${60*(1-e((t-8)/0.3))}px)`);
+ }
+ if(S==='3'){
+  const pre=t<4.5;
+  $('dim').style.opacity=pre?(t>2.3?0.35*e((t-2.3)/0.4):0):0;
+  vis(F.cap,pre?1:0);
+  vis(F.cal,pre&&t>2.5?1:0,`translateY(${300*(1-e((t-2.5)/0.45))}px)`);
+  const d=$('d'+EV.dnum);if(d){d.innerHTML=EV.dnum+(t>3.2&&pre?`<div id="ring" style="clip-path:inset(0 ${100-100*e((t-3.2)/0.4)}% 0 0)"></div>`:'');d.style.fontWeight=t>3.2?'700':'500'}
+  vis(F.ev,pre&&t>3.7?1:0,`translateY(${-120*(1-back((t-3.7)/0.35))}px)`);
+  vis(F.now,!pre?1:0,`scale(${!pre?(t<4.75?1.4-0.4*e((t-4.5)/0.25):1):1})`);F.now.style.transformOrigin='left top';
+  vis(F.det,e((t-6)/0.4),`translateY(${40*(1-e((t-6)/0.4))}px)`);
+  vis(F.cta,e((t-8)/0.3),`translateY(${60*(1-e((t-8)/0.3))}px)`);
+ }
+};
+// Long titles and highlights: smaller type until each fits its space.
+const fit=(x,h,w)=>{if(!x)return;let f=parseFloat(getComputedStyle(x).fontSize);while(f>24&&((h&&x.scrollHeight>h)||(w&&x.getBoundingClientRect().width>w))){f-=4;x.style.fontSize=f+'px'}};
+if(S==='1'){fit(F.name,250);F.s.forEach(x=>{if(!x.textContent.trim())x.style.display='none';else fit(x,0,940)});}
+if(S==='2'){fit(F.cap,400);fit(F.tk.querySelector('.n'),190);F.t.forEach(x=>{x.style.whiteSpace='nowrap';fit(x,0,900)});}
+if(S==='3'){fit(F.cap,420);fit(F.ev.querySelector('.n'),140);fit(F.det,330);}
+addEventListener('message',m=>{if(m.data&&typeof m.data.t==='number')setT(m.data.t)});
+setT(0);
+</script></body></html>

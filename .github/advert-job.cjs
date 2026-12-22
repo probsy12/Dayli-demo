@@ -1,8 +1,9 @@
 // One free advert video job, run by the site repo's "Advert videos" workflow
 // (scripts/site/site-repo/advert-videos.yml; copied to probsy12/Dayli-demo by
 // scripts/site/publish.sh). Asks Dayli's ad-videos function for the event's
-// details, makes the three adverts (advert-kit/build.js, advert-render.cjs),
-// and hands the videos back. It proves who it is with a GitHub OIDC token
+// details and what to make (the job's sets: 'drawn' for the three drawn
+// styles, a scene id for its three styles over that filmed scene), makes them
+// (advert-kit/build.js, advert-render.cjs), and hands the videos back. It proves who it is with a GitHub OIDC token
 // (audience dayli-ad-videos), so the site repo needs no secrets.
 //   JOB=<job id> node .github/advert-job.cjs <site dir>
 const fs = require('fs');
@@ -53,10 +54,18 @@ async function call(method, query, body, type) {
 (async () => {
   try {
     const got = await call('GET', '');
-    const { build } = require(path.resolve(kit, 'build.js'));
-    const advert = build(got.event, { photo: got.photo || undefined, organiser: got.organiser });
+    const { build, scene } = require(path.resolve(kit, 'build.js'));
+    const opts = { photo: got.photo || undefined, organiser: got.organiser };
+    const sets = Array.isArray(got.sets) && got.sets.length ? got.sets : ['drawn'];
+    const what = sets.flatMap((s) =>
+      s === 'drawn' ? ['1', '2', '3'] : [s + ':1', s + ':2', s + ':3'],
+    );
+    const names = what.map((w) =>
+      w.includes(':') ? 'advert-' + w.replace(':', '-') : 'advert-style' + w,
+    );
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'advert-'));
-    fs.writeFileSync(path.join(tmp, 'advert.json'), JSON.stringify(advert));
+    fs.writeFileSync(path.join(tmp, 'advert.json'), JSON.stringify(build(got.event, opts)));
+    fs.writeFileSync(path.join(tmp, 'scene.json'), JSON.stringify(scene(got.event, opts)));
     const out = path.join(tmp, 'out');
     execFileSync(
       'node',
@@ -65,18 +74,19 @@ async function call(method, query, body, type) {
         kit,
         path.join(tmp, 'advert.json'),
         out,
-        '1,2,3',
+        what.join(','),
+        path.join(tmp, 'scene.json'),
       ],
       {
         stdio: 'inherit',
       },
     );
-    for (const n of [1, 2, 3]) {
+    for (const n of names) {
       for (const [ext, type] of [
         ['mp4', 'video/mp4'],
         ['jpg', 'image/jpeg'],
       ]) {
-        const name = 'advert-style' + n + '.' + ext;
+        const name = n + '.' + ext;
         await call('PUT', '&file=' + name, fs.readFileSync(path.join(out, name)), type);
       }
     }

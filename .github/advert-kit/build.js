@@ -163,7 +163,96 @@
     return a;
   }
 
-  var api = { build: build, esc: esc, cover: cover };
+  // Filmed scenes (scenes/<id>.mp4, 12 seconds, no sound) for the scene
+  // adverts: scene.html's words over one of these. Same list as the ad-videos
+  // function's (supabase/functions/_shared/promote/scenes.ts).
+  var SCENES = [
+    { id: 'market', name: 'Market' },
+    { id: 'music', name: 'Live music' },
+    { id: 'club', name: 'Club night' },
+    { id: 'beer', name: 'Beer and drinks' },
+    { id: 'comedy', name: 'Comedy' },
+    { id: 'theatre', name: 'Theatre' },
+    { id: 'family', name: 'Family day' },
+    { id: 'sport', name: 'Sport' },
+    { id: 'quiz', name: 'Quiz night' },
+    { id: 'xmas', name: 'Christmas' },
+    { id: 'ticket', name: 'Tickets' },
+    { id: 'sofa', name: 'Night in' },
+  ];
+  var FOR = {
+    music: ['music', 'club'],
+    nightlife: ['club', 'music'],
+    comedy: ['comedy', 'theatre'],
+    family: ['family', 'market'],
+    food_drink: ['market', 'beer'],
+    sport_fitness: ['sport', 'family'],
+    arts_theatre: ['theatre', 'comedy'],
+    classes: ['quiz', 'sofa'],
+    community: ['market', 'family'],
+    other: ['ticket', 'sofa'],
+  };
+  // The two scenes that suit the event (Christmas for a December one).
+  function scenesFor(ev) {
+    var two = (FOR[ev.category] || FOR.other).slice();
+    if (ev.starts_at && local(ev.starts_at, ev.timezone).m === 12 && two[0] !== 'xmas') two[1] = 'xmas';
+    return two;
+  }
+  // The words for scene.html (#<style>|<json of this>), from the event's details.
+  function scene(ev, o) {
+    o = o || {};
+    var a = build(ev, o);
+    var s = local(ev.starts_at, ev.timezone);
+    var e = ev.ends_at ? local(ev.ends_at, ev.timezone) : null;
+    var sameDay = e && e.y === s.y && e.m === s.m && e.d === s.d;
+    var times = t12(s.h, s.mi) + (sameDay && (e.h !== s.h || e.mi !== s.mi) ? ' to ' + t12(e.h, e.mi) : '');
+    var wd = DAYS[s.wd];
+    var mon = MONTHS[s.m - 1];
+    var pence = o.pricePence != null ? o.pricePence : ev.price_from_pence;
+    var free = !!ev.is_free || pence === 0;
+    var pnum = !free && pence ? pounds(pence) : '';
+    var facts = (Array.isArray(ev.highlights) ? ev.highlights : [])
+      .map(function (h) {
+        return String((h && (h.title || h)) || '').trim();
+      })
+      .filter(function (x) {
+        return x && x.length <= 34;
+      });
+    var venue = String(ev.venue_name || '').trim();
+    var fill = [times, venue, free ? 'Free entry' : pnum ? 'Tickets from ' + pnum : ''].filter(function (x) {
+      return x && facts.indexOf(x) < 0;
+    });
+    facts = facts.concat(fill).slice(0, 3);
+    return {
+      name: a.title,
+      day: esc(wd.slice(0, 3).toUpperCase()),
+      date: esc(s.d + ' ' + mon.toUpperCase()),
+      month: esc(mon),
+      dayname: esc(wd + ' ' + s.d + ' ' + mon),
+      short: esc(wd.slice(0, 3) + ' ' + s.d + ' ' + mon),
+      time: esc(times),
+      venue: a.venue,
+      price: free ? 'FREE' : pnum ? esc(pnum) : 'Dayli',
+      pricelabel: free ? 'ENTRY' : pnum ? 'TICKETS FROM' : 'TICKETS ON',
+      pricenote: free ? (a.offerS === 'Save your spot on Dayli' ? 'Save your spot on Dayli.' : a.offerS) : a.offerS === 'on Dayli' ? 'On Dayli.' : a.offerS,
+      stubK: free ? '' : pnum ? 'FROM' : 'ON',
+      stubP: free ? 'FREE' : pnum ? esc(pnum) : 'Dayli',
+      stubS: free ? 'entry' : pnum ? 'per ticket' : '',
+      evprice: free ? 'Free entry' : pnum ? 'From ' + esc(pnum) : 'On Dayli',
+      detprice: free ? 'Free entry' : pnum ? 'Tickets from ' + esc(pnum) : 'Tickets on Dayli',
+      ticketline: free
+        ? 'Your free pass to a <span>great day out</span> in ' + esc(mon)
+        : 'Your ticket to the <span>best day out</span> in ' + esc(mon),
+      cta: a.cta,
+      facts: facts.map(esc),
+      cal: esc(mon + ' ' + s.y),
+      first: a.dow1 + 1,
+      dnum: s.d,
+      len: a.dim,
+    };
+  }
+
+  var api = { build: build, esc: esc, cover: cover, scene: scene, scenesFor: scenesFor, SCENES: SCENES };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else window.DayliAdvert = api;
 })();
