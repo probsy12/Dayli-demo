@@ -31,7 +31,6 @@
   <div id="buttons" hidden>
     <a id="open" class="btn primary" href="dayli://">Open Dayli</a>
     <a id="ios" class="btn" href="https://apps.apple.com/app/id6767814466" rel="noopener">Get Dayli for iPhone</a>
-    <a id="android" class="btn" href="https://play.google.com/store/apps/details?id=uk.co.dayli.app" rel="noopener">Get Dayli for Android</a>
     <a id="web" class="btn" href="../app/">Open Dayli in your browser</a>
   </div>
   <p class="small" id="undoRow" hidden>Not you? <button type="button" id="undo">Undo</button></p>
@@ -56,10 +55,10 @@
       var path = th ? 'signin-link?th=' + encodeURIComponent(th) : '';
       $('open').href = 'dayli://' + path;
       $('web').href = '../app/' + path;
-      $('open').hidden = !(ios || android);
+      // Android isn't on Google Play yet: Android phones use the browser.
+      $('open').hidden = !ios;
       $('ios').hidden = android;
-      $('android').hidden = ios;
-      $('web').hidden = ios || android;
+      $('web').hidden = ios;
       $('buttons').hidden = false;
     }
     function call(extra) {

@@ -266,8 +266,7 @@
     return (
       '<div class="pf-box pf-get" id="pf-get"><b>Never miss a match</b><span>Get Dayli and follow ' + esc(t.name) +
       ': fixtures in your calendar, scores as they come in. In the app, search for “' + esc(t.name) + '” and tap Follow.</span><div class="pf-stores">' +
-      '<a href="https://apps.apple.com/gb/app/dayli/id6767814466" rel="noopener"><small>Download for</small>iPhone</a>' +
-      '<a href="https://play.google.com/store/apps/details?id=uk.co.dayli.app" rel="noopener"><small>Get it for</small>Android</a></div></div>'
+      '<a href="https://apps.apple.com/gb/app/dayli/id6767814466" rel="noopener"><small>Download for</small>iPhone</a></div></div>'
     );
   }
 

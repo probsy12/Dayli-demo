@@ -42,8 +42,8 @@
     <a class="btn" href="../">Go to Dayli</a>
   </div>
 </main>
-<script src="../wechat.js?v=4941fc8"></script>
-<script src="../config.js?v=4941fc8"></script>
+<script src="../wechat.js?v=fd0c2d8"></script>
+<script src="../config.js?v=fd0c2d8"></script>
 <script>
   (function () {
     var params = new URLSearchParams(location.search);
@@ -64,9 +64,9 @@
     // the browser version becomes a small link underneath.
     var ua = navigator.userAgent || '';
     var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
-    var android = /Android/i.test(ua);
     var open = document.getElementById('open');
-    if (ios || android) {
+    // Android isn't on Google Play yet, so Android phones stay in the browser.
+    if (ios) {
       get.classList.add('primary');
       open.classList.remove('primary');
       open.classList.add('link');
@@ -74,9 +74,7 @@
       open.parentNode.insertBefore(get, open);
       // Chinese phones keep the download page (no Google Play in mainland China).
       if (!/^zh/i.test(navigator.language || '')) {
-        get.href = ios
-          ? 'https://apps.apple.com/gb/app/dayli/id6767814466'
-          : 'https://play.google.com/store/apps/details?id=uk.co.dayli.app';
+        get.href = 'https://apps.apple.com/gb/app/dayli/id6767814466';
       }
     }
     get.addEventListener('click', function (e) {
