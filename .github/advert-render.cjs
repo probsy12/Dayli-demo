@@ -4,7 +4,11 @@
 // <what> lists the videos, e.g. 1,2,3,market:1,market:2: a number is a drawn
 // style (optN.html, from <advert.json>, which advert-kit/build.js build()
 // makes); scene:N is style N's words (scene.html, from <scene.json>, which
-// build.js scene() makes) over that filmed scene (scenes/<scene>.mp4).
+// build.js scene() makes) over that clip (scenes/<scene>.mp4), made twice:
+// 9:16 (advert-<scene>-N) and 4:5 (advert-<scene>-N-45). Style 2 opens on
+// scenes/ticket.mp4 for 2 seconds and then the clip, blurred at first; style
+// 3 opens on scenes/sofa.mp4 for 4.5 seconds. A clip shorter than its time is
+// slowed to fit. Scenes have their own soundtrack (scene-trackN.m4a).
 // Needs Playwright's Chromium and ffmpeg. Used by the site repo's "Advert
 // videos" workflow (scripts/site/site-repo/advert-videos.yml); also runs locally.
 const { chromium } = require('playwright');
@@ -27,40 +31,76 @@ const styles = (stylesArg || '1,2,3')
     (s) =>
       /^[123]$/.test(s) ||
       (sceneWords &&
-        /^[a-z]{2,12}:[123]$/.test(s) &&
+        /^[a-z][a-z-]{1,30}:[123]$/.test(s) &&
         fs.existsSync(path.join(kit, 'scenes', s.split(':')[0] + '.mp4'))),
-  );
+  )
+  .flatMap((s) => (s.includes(':') ? [s, s + ':45'] : [s]));
 const FPS = 30;
 const FRAMES = 12 * FPS;
+const OPENER = { 1: null, 2: ['ticket', 2], 3: ['sofa', 4.5] };
+const REAL = new Set(
+  (require(path.resolve(kit, 'build.js')).SCENES || []).filter((x) => x.real).map((x) => x.id),
+);
+
+function seconds(file) {
+  const r = require('child_process').spawnSync('ffprobe', [
+    '-v',
+    'error',
+    '-show_entries',
+    'format=duration',
+    '-of',
+    'csv=p=0',
+    file,
+  ]);
+  return Number(String(r.stdout).trim()) || 0;
+}
+
+// The picture behind the words: the opener (if any), then the clip, cut or
+// slowed to fill the rest of the 12 seconds, at the video's size.
+function background(n, clip, h) {
+  const size = `scale=1080:${h}:force_original_aspect_ratio=increase,crop=1080:${h},setsar=1,fps=${FPS},format=yuv420p`;
+  const [opener, cut] = OPENER[n]
+    ? [path.join(kit, 'scenes', OPENER[n][0] + '.mp4'), OPENER[n][1]]
+    : [null, 0];
+  const need = 12 - cut;
+  const have = seconds(clip);
+  const slow = have && have < need ? need / have : 1;
+  const inputs = opener ? ['-i', clip, '-i', opener] : ['-i', clip];
+  let f = `[1:v]setpts=${slow.toFixed(4)}*(PTS-STARTPTS),${size},trim=duration=${need},setpts=PTS-STARTPTS`;
+  // Style 2: the clip comes in blurred and sharpens over its first 2 seconds.
+  if (n === '2')
+    f += `,split=2[cs][cb];[cb]gblur=sigma=28,format=yuva420p,fade=t=out:st=1.3:d=0.7:alpha=1[cbl];[cs][cbl]overlay=format=auto,format=yuv420p`;
+  f += '[clip];';
+  if (opener)
+    f += `[2:v]${size},trim=duration=${cut},setpts=PTS-STARTPTS[open];[open][clip]concat=n=2:v=1:a=0[bg];`;
+  else f += '[clip]null[bg];';
+  return { inputs, filter: f, audio: opener ? 3 : 2 };
+}
 
 // Frames come in on stdin (JPEGs; for a scene, see-through PNGs of the words,
-// laid over the clip played forwards, backwards and forwards to fill 12 seconds).
-function encode(file, track, clip) {
+// laid over the background).
+function encode(file, track, bg) {
   const input = [
     '-f',
     'image2pipe',
     '-framerate',
     String(FPS),
     '-c:v',
-    clip ? 'png' : 'mjpeg',
+    bg ? 'png' : 'mjpeg',
     '-i',
     '-',
   ];
-  const mix = clip
+  const mix = bg
     ? [
-        '-i',
-        clip,
+        ...bg.inputs,
         '-i',
         track,
         '-filter_complex',
-        '[1:v]scale=1080:1920,split=2[a][b];[b]reverse[r];[a][r]concat=n=2:v=1:a=0,loop=loop=1:size=600:start=0,' +
-          'trim=duration=12,setpts=PTS-STARTPTS,fps=' +
-          FPS +
-          '[bg];[bg][0:v]overlay=format=auto[v]',
+        bg.filter + '[bg][0:v]overlay=format=auto,format=yuv420p[v]',
         '-map',
         '[v]',
         '-map',
-        '2:a',
+        bg.audio + ':a',
       ]
     : ['-i', track, '-map', '0:v', '-map', '1:a'];
   const ff = spawn(
@@ -102,13 +142,14 @@ function encode(file, track, clip) {
   const browser = await chromium.launch();
   try {
     for (const what of styles) {
-      const [scene, s] = what.includes(':') ? what.split(':') : [null, what];
-      const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
+      const [scene, s, shape] = what.includes(':') ? what.split(':') : [null, what];
+      const h = shape === '45' ? 1350 : 1920;
+      const page = await browser.newPage({ viewport: { width: 1080, height: h } });
       const url = scene
         ? 'file://' +
           path.resolve(kit, 'scene.html') +
           '#' +
-          s +
+          [s, shape, REAL.has(scene) ? 'real' : ''].filter(Boolean).join(',') +
           '|' +
           encodeURIComponent(JSON.stringify(sceneWords))
         : 'file://' +
@@ -134,12 +175,14 @@ function encode(file, track, clip) {
           ),
         );
       });
-      const name = scene ? 'advert-' + scene + '-' + s : 'advert-style' + s;
+      const name = scene
+        ? 'advert-' + scene + '-' + s + (shape ? '-' + shape : '')
+        : 'advert-style' + s;
       const file = path.join(out, name + '.mp4');
       const ff = encode(
         file,
-        path.join(kit, 'track' + s + '.m4a'),
-        scene ? path.join(kit, 'scenes', scene + '.mp4') : null,
+        path.join(kit, (scene ? 'scene-track' : 'track') + s + '.m4a'),
+        scene ? background(s, path.join(kit, 'scenes', scene + '.mp4'), h) : null,
       );
       for (let i = 0; i < FRAMES; i++) {
         await page.evaluate((t) => window.setT(t), i / FPS);

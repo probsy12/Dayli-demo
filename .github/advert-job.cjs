@@ -2,7 +2,8 @@
 // (scripts/site/site-repo/advert-videos.yml; copied to probsy12/Dayli-demo by
 // scripts/site/publish.sh). Asks Dayli's ad-videos function for the event's
 // details and what to make (the job's sets: 'drawn' for the three drawn
-// styles, a scene id for its three styles over that filmed scene), makes them
+// styles, a scene id for its three styles over that clip, each 9:16 and 4:5;
+// real sport clips come as private links, kept only for this run), makes them
 // (advert-kit/build.js, advert-render.cjs), and hands the videos back. It proves who it is with a GitHub OIDC token
 // (audience dayli-ad-videos), so the site repo needs no secrets.
 //   JOB=<job id> node .github/advert-job.cjs <site dir>
@@ -60,9 +61,21 @@ async function call(method, query, body, type) {
     const what = sets.flatMap((s) =>
       s === 'drawn' ? ['1', '2', '3'] : [s + ':1', s + ':2', s + ':3'],
     );
-    const names = what.map((w) =>
-      w.includes(':') ? 'advert-' + w.replace(':', '-') : 'advert-style' + w,
+    const names = what.flatMap((w) =>
+      w.includes(':')
+        ? ['advert-' + w.replace(':', '-'), 'advert-' + w.replace(':', '-') + '-45']
+        : ['advert-style' + w],
     );
+    // The real sport clips this job needs, from Dayli's private copies.
+    for (const [id, url] of Object.entries(got.stock || {})) {
+      if (!/^[a-z][a-z-]{1,30}$/.test(id) || !sets.includes(id)) continue;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('clip ' + id + ': ' + res.status);
+      fs.writeFileSync(
+        path.join(kit, 'scenes', id + '.mp4'),
+        new Uint8Array(await res.arrayBuffer()),
+      );
+    }
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'advert-'));
     fs.writeFileSync(path.join(tmp, 'advert.json'), JSON.stringify(build(got.event, opts)));
     fs.writeFileSync(path.join(tmp, 'scene.json'), JSON.stringify(scene(got.event, opts)));

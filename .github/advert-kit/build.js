@@ -109,7 +109,7 @@
       title: esc(title),
       venue: esc(venue),
       when: esc(when),
-      cta: (free ? 'Save your spot' : 'Get tickets') + ' on Dayli',
+      cta: signUp(ev) ? 'Sign up on Dayli' : (free ? 'Save your spot' : 'Get tickets') + ' on Dayli',
       hook1: sold ? "Sold out<br>last year.<br><span>It's back.</span>" : esc(wd + ' ' + d + ' ' + mon) + '.<br><span>Be there.</span>',
       offerK: free ? 'Entry' : 'Tickets from',
       offerP: free ? 'FREE' : esc(pnum),
@@ -163,40 +163,73 @@
     return a;
   }
 
-  // Filmed scenes (scenes/<id>.mp4, 12 seconds, no sound) for the scene
-  // adverts: scene.html's words over one of these. Same list as the ad-videos
-  // function's (supabase/functions/_shared/promote/scenes.ts).
+  // The background clips for the scene adverts: scene.html's words over one
+  // of these. AI-made scenes (scenes/<id>.mp4; they say "Illustrative scene")
+  // and real sport footage (stock: previews here, the clips themselves kept
+  // private by Dayli). Same list as the ad-videos function's
+  // (supabase/functions/_shared/promote/scenes.ts).
   var SCENES = [
-    { id: 'market', name: 'Market' },
     { id: 'music', name: 'Live music' },
     { id: 'club', name: 'Club night' },
     { id: 'beer', name: 'Beer and drinks' },
+    { id: 'market', name: 'Market' },
     { id: 'comedy', name: 'Comedy' },
+    { id: 'quiz', name: 'Quiz night' },
     { id: 'theatre', name: 'Theatre' },
     { id: 'family', name: 'Family day' },
-    { id: 'sport', name: 'Sport' },
-    { id: 'quiz', name: 'Quiz night' },
     { id: 'xmas', name: 'Christmas' },
-    { id: 'ticket', name: 'Tickets' },
-    { id: 'sofa', name: 'Night in' },
+    { id: 'football-skills', name: 'Football skills', real: true },
+    { id: 'football-overhead-kick', name: 'Overhead kick', real: true },
+    { id: 'football-juggling', name: 'Keepy-uppies', real: true },
+    { id: 'football-header', name: 'Header', real: true },
+    { id: 'football-fan', name: 'Football fan', real: true },
+    { id: 'jogger', name: 'Jogger', real: true },
+    { id: 'runner-ground', name: 'Runner', real: true },
+    { id: 'runner-track', name: 'Running track', real: true },
+    { id: 'cyclist-sunset', name: 'Cyclist at sunset', real: true },
+    { id: 'cyclist-start', name: 'Cyclist', real: true },
+  ];
+  // The two clips that suit the event, from what it is (its title first, then
+  // its description, then its category). None: the drawn styles only.
+  var MATCH = [
+    [/\bpanto|\btheatre|\btheater|\bmusical\b|\bplay\b|\bdrama\b|\bopera\b|\bballet\b/, ['theatre', 'family']],
+    [/christmas|\bxmas\b|festive|\bsanta\b|\bcarols?\b|\bgrotto\b/, ['xmas', 'market']],
+    [/screening|watch party|watch-along|big screen|live on (?:the )?(?:tv|screens?)|world cup|six nations|premier league|\beuros\b/, ['football-fan', 'quiz']],
+    [/football|five-a-side|5-a-side|\bfutsal\b|\bsoccer\b/, ['football-skills', 'football-overhead-kick']],
+    [/fun run|parkrun|\brun club\b|running|\bjog|marathon|\b\d+ ?k (?:run|race)\b|\b(?:5|10) ?k\b|\brace\b/, ['jogger', 'runner-ground']],
+    [/cycl|sportive|\bbike\b|\bbikes\b|\bride\b|\bbmx\b/, ['cyclist-sunset', 'cyclist-start']],
+    [/comedy|comedian|stand-up|stand up|\bimprov\b/, ['comedy', 'quiz']],
+    [/\bquiz|\bbingo\b|trivia|pub night/, ['quiz', 'music']],
+    [/club night|\bdj\b|\bdjs\b|\brave\b|\bdisco\b|techno|drum and bass|\bdnb\b/, ['club', 'music']],
+    [/beer|\bales?\b|cider|\bgin\b|\bwine\b|brew|tap ?takeover|\bpub\b/, ['beer', 'market']],
+    [/market|street food|\bfood\b|farmers|craft fair|makers|\bfair\b/, ['market', 'beer']],
+    [/\bgig\b|live music|\bband\b|concert|acoustic|open mic|tribute|orchestra|\bchoir\b|\bjazz\b|\bfolk\b|\bblues\b|singer/, ['music', 'club']],
+    [/family|\bkids?\b|children|fun ?day|\bfete\b/, ['family', 'market']],
   ];
   var FOR = {
     music: ['music', 'club'],
     nightlife: ['club', 'music'],
-    comedy: ['comedy', 'theatre'],
+    comedy: ['comedy', 'quiz'],
     family: ['family', 'market'],
     food_drink: ['market', 'beer'],
-    sport_fitness: ['sport', 'family'],
-    arts_theatre: ['theatre', 'comedy'],
-    classes: ['quiz', 'sofa'],
-    community: ['market', 'family'],
-    other: ['ticket', 'sofa'],
+    arts_theatre: ['theatre', 'family'],
   };
-  // The two scenes that suit the event (Christmas for a December one).
   function scenesFor(ev) {
-    var two = (FOR[ev.category] || FOR.other).slice();
-    if (ev.starts_at && local(ev.starts_at, ev.timezone).m === 12 && two[0] !== 'xmas') two[1] = 'xmas';
-    return two;
+    var texts = [String(ev.title || '') + ' ' + String(ev.tagline || ''), String(ev.description || '').slice(0, 600)];
+    for (var k = 0; k < texts.length; k++) {
+      var t = texts[k].toLowerCase();
+      for (var i = 0; i < MATCH.length; i++) if (MATCH[i][0].test(t)) return MATCH[i][1].slice();
+    }
+    return (FOR[ev.category] || []).slice();
+  }
+  // Taking part rather than watching (a run, a ride, a match to play in):
+  // people sign up.
+  var TAKE_PART = /fun run|parkrun|\brun club\b|marathon|\b(?:5|10) ?k\b|\brace\b|sportive|\bride\b|five-a-side|5-a-side|tournament|\bclasses?\b|workshop/;
+  function signUp(ev) {
+    var pence = ev.price_from_pence;
+    var free = !!ev.is_free || pence === 0;
+    if (free && ev.ticketing === 'dayli') return true;
+    return TAKE_PART.test((String(ev.title || '') + ' ' + String(ev.tagline || '')).toLowerCase()) && ev.ticketing !== 'none';
   }
   // The words for scene.html (#<style>|<json of this>), from the event's details.
   function scene(ev, o) {
@@ -244,6 +277,8 @@
         ? 'Your free pass to a <span>great day out</span> in ' + esc(mon)
         : 'Your ticket to the <span>best day out</span> in ' + esc(mon),
       cta: a.cta,
+      // No price and not free: no price card.
+      noprice: !free && !pnum,
       facts: facts.map(esc),
       cal: esc(mon + ' ' + s.y),
       first: a.dow1 + 1,
@@ -252,7 +287,7 @@
     };
   }
 
-  var api = { build: build, esc: esc, cover: cover, scene: scene, scenesFor: scenesFor, SCENES: SCENES };
+  var api = { build: build, esc: esc, cover: cover, scene: scene, scenesFor: scenesFor, signUp: signUp, SCENES: SCENES };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else window.DayliAdvert = api;
 })();
