@@ -108,6 +108,15 @@
         { "slug": "city", "name": "Cambridge city", "short": "Cambridge", "lat": 52.202, "lon": 0.125, "radius_km": 5 },
         { "slug": "ely", "name": "Ely", "lat": 52.4, "lon": 0.266, "radius_km": 4 }
       ]
+    },
+    {
+      "slug": "ghent",
+      "name": "Ghent",
+      "lat": 51.0543,
+      "lon": 3.7174,
+      "radius_km": 12,
+      "timezone": "Europe/Brussels",
+      "areas": []
     }
   ]
 }
