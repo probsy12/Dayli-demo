@@ -61,16 +61,25 @@ const TZ = 'Europe/London';
 
 /* --- London time ----------------------------------------------------------- */
 
-const partsFormat = new Intl.DateTimeFormat('en-GB', {
-  timeZone: TZ,
-  weekday: 'short',
-  year: 'numeric',
-  month: 'numeric',
-  day: 'numeric',
-  hour: 'numeric',
-  minute: 'numeric',
-  hourCycle: 'h23',
-});
+// One formatter per time zone (a guide outside the UK, such as Ghent, has its own).
+const formats = new Map();
+function partsFormat(tz) {
+  if (!formats.has(tz))
+    formats.set(
+      tz,
+      new Intl.DateTimeFormat('en-GB', {
+        timeZone: tz,
+        weekday: 'short',
+        year: 'numeric',
+        month: 'numeric',
+        day: 'numeric',
+        hour: 'numeric',
+        minute: 'numeric',
+        hourCycle: 'h23',
+      }),
+    );
+  return formats.get(tz);
+}
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const MONTHS = [
   'January',
@@ -87,10 +96,10 @@ const MONTHS = [
   'December',
 ];
 
-/** The clock on the wall in London at this moment. */
-export function londonParts(ms) {
+/** The clock on the wall in London (or tz) at this moment. */
+export function londonParts(ms, tz = TZ) {
   const o = {};
-  for (const p of partsFormat.formatToParts(new Date(ms))) o[p.type] = p.value;
+  for (const p of partsFormat(tz).formatToParts(new Date(ms))) o[p.type] = p.value;
   return {
     y: Number(o.year),
     m: Number(o.month),
@@ -102,12 +111,12 @@ export function londonParts(ms) {
 }
 
 /** The moment it is that time on the wall in London (days may overflow: 32 Jan is 1 Feb). */
-export function londonTime(y, m, d, h = 0, mi = 0) {
+export function londonTime(y, m, d, h = 0, mi = 0, tz = TZ) {
   const wall = Date.UTC(y, m - 1, d, h, mi);
   let ms = wall;
   // Twice, so the hour around a clock change comes out right.
   for (let i = 0; i < 2; i++) {
-    const p = londonParts(ms);
+    const p = londonParts(ms, tz);
     ms -= Date.UTC(p.y, p.m - 1, p.d, p.h, p.mi) - wall;
   }
   return ms;
@@ -116,8 +125,8 @@ export function londonTime(y, m, d, h = 0, mi = 0) {
 const pad = (n) => String(n).padStart(2, '0');
 
 /** "2026-12-05": the day in London. */
-export function londonDay(ms) {
-  const p = londonParts(ms);
+export function londonDay(ms, tz = TZ) {
+  const p = londonParts(ms, tz);
   return `${p.y}-${pad(p.m)}-${pad(p.d)}`;
 }
 
@@ -133,19 +142,20 @@ export function dayHeading(day) {
  * Friday afternoon it is the one coming; from Friday 5pm it is the one we're in.
  * { start, end (Monday 00:00, not included), key (the Friday, "2026-12-04") }
  */
-export function weekendWindow(now = Date.now()) {
-  const p = londonParts(now);
+export function weekendWindow(now = Date.now(), tz = TZ) {
+  const p = londonParts(now, tz);
   // Days from today to that Friday: Mon 4 … Thu 1, Fri 0, Sat -1, Sun -2.
   const toFriday = p.wd === 0 ? -2 : 5 - p.wd;
-  const start = londonTime(p.y, p.m, p.d + toFriday, 17);
-  const end = londonTime(p.y, p.m, p.d + toFriday + 3);
-  return { start, end, key: londonDay(start) };
+  const start = londonTime(p.y, p.m, p.d + toFriday, 17, 0, tz);
+  const end = londonTime(p.y, p.m, p.d + toFriday + 3, 0, 0, tz);
+  return { start, end, key: londonDay(start, tz), tz };
 }
 
 /** "Sat 5 – Sun 6 December": what is left of the weekend, as the masthead says it. */
 export function weekendLabel(win, now = Date.now()) {
-  const from = londonParts(Math.max(win.start, Math.min(now, win.end - 1)));
-  const to = londonParts(win.end - 1);
+  const tz = win.tz ?? TZ;
+  const from = londonParts(Math.max(win.start, Math.min(now, win.end - 1)), tz);
+  const to = londonParts(win.end - 1, tz);
   const a = `${WEEKDAYS[from.wd]} ${from.d}`;
   const b = `${WEEKDAYS[to.wd]} ${to.d} ${MONTHS[to.m - 1]}`;
   if (from.d === to.d && from.m === to.m) return b;
@@ -210,7 +220,9 @@ export function prepare(events, config, now = Date.now()) {
     const e = Date.parse(ev.ends_at);
     const region = regionFor(ev, config);
     if (!region) continue;
-    out.push({ ev, s, e, day: londonDay(Math.max(s, now)), region, areas: areasFor(ev, region) });
+    // The day on the wall where the event is (a Ghent event's day is Brussels time).
+    const day = londonDay(Math.max(s, now), ev.timezone || region.timezone || TZ);
+    out.push({ ev, s, e, day, region, areas: areasFor(ev, region) });
   }
   return out.sort((a, b) => a.s - b.s || (a.ev.slug < b.ev.slug ? -1 : 1));
 }
@@ -280,7 +292,7 @@ function shelfCards(items, shown) {
 export function shelvesFor(items, win, now = Date.now()) {
   const out = [];
   const shown = new Set();
-  const today = londonDay(now);
+  const today = londonDay(now, win.tz);
   const allToday = items.filter((it) => it.day === today);
   const todays = oneEach(allToday);
   if (todays.length >= 2) {
@@ -667,7 +679,7 @@ export function listingAbout(scope, ctx, win, weekend, pick) {
 export function listingPage(scope, ctx) {
   const { region, area, items } = scope;
   const place = area ?? region;
-  const win = weekendWindow(ctx.now);
+  const win = weekendWindow(ctx.now, region.timezone || TZ);
   const weekend = items.filter((it) => inWindow(it, win, ctx.now));
   const pick = pickOfWeekend(items, win, ctx.now);
   const shelves = shelvesFor(items, win, ctx.now);
@@ -813,6 +825,8 @@ export function build(events, config, opts = {}) {
   for (const region of cfg.regions) {
     const mine = items.filter((it) => it.region === region);
     if (!mine.length) continue;
+    // A region outside the UK has its own weekend (areas.json "timezone").
+    const rwin = region.timezone ? weekendWindow(now, region.timezone) : win;
     const areaStats = region.areas
       .map((area) => {
         const list = mine.filter((it) => it.areas.includes(area));
@@ -820,14 +834,14 @@ export function build(events, config, opts = {}) {
           area,
           items: list,
           total: list.length,
-          weekend: list.filter((it) => inWindow(it, win, now)).length,
+          weekend: list.filter((it) => inWindow(it, rwin, now)).length,
         };
       })
       .filter((a) => a.total >= MIN_AREA_EVENTS);
     regions.push({
       region,
       total: mine.length,
-      weekend: mine.filter((it) => inWindow(it, win, now)).length,
+      weekend: mine.filter((it) => inWindow(it, rwin, now)).length,
       areaStats,
     });
     // New Year's Eve here: a page of its own, and a link to it from the guide.
