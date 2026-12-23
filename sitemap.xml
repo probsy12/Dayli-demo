@@ -155,7 +155,6 @@
   <url><loc>https://daylicalendar.co.uk/v/hoxton-hall</loc><lastmod>2026-12-22T07:35:57+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/ikon-gallery</loc><lastmod>2026-12-05T16:47:25+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/joshua-brooks</loc><lastmod>2026-12-05T16:47:17+00:00</lastmod></url>
-  <url><loc>https://daylicalendar.co.uk/v/just-the-tonic-at-the-cross</loc><lastmod>2026-12-22T07:36:28+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/just-the-tonic-at-the-magic-garden</loc><lastmod>2026-12-22T07:36:29+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/kanteena</loc><lastmod>2026-12-20T18:29:55+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/v/katie-fitzgeralds</loc><lastmod>2026-12-22T07:36:29+00:00</lastmod></url>
@@ -352,9 +351,6 @@
   <url><loc>https://daylicalendar.co.uk/v/young-v-and-a</loc><lastmod>2026-12-05T16:46:56+00:00</lastmod></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-south-west-wells-wednesday-market-market-place-wells-20261223</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-north-east-ne-s1-tapyard-christmas-family-festival-20261223</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-north-east-ne-s2-hullabaloo-little-red-riding-hood-20261223</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-south-west-gloucester-cathedral-unwrapping-christmas-family-trail-gloucester-20261223</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-south-west-santa-in-the-caves-kents-cavern-torquay-20261223</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-london-nel-t-nutcracker-mouse-king-soho-walthamstow-20261223</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-south-west-family-fun-merry-little-makes-the-box-plymouth-20261223</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-south-west-father-christmas-at-the-museum-cornwall-museum-truro-20261223</loc></url>
@@ -644,7 +640,6 @@
   <url><loc>https://daylicalendar.co.uk/e/wo-south-west-boringdon-hall-nye-dinner-house-party-plymouth-20261231</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-cambridge-plough-shepreth-royston-nye-20261231</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-midlands-just-the-tonic-magic-garden-nottingham-nye-20261231</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-midlands-just-the-tonic-the-cross-leicester-nye-20261231</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-cambridge-burgess-hall-st-ives-nye-20261231</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-cambridge-old-bridge-huntingdon-nye-20261231</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-midlands-discoblique-nye-dance-party-fargo-village-coventry-20261231</loc></url>
@@ -994,7 +989,6 @@
   <url><loc>https://daylicalendar.co.uk/e/wo-midlands-malt-cross-live-dj-social-20270109</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-north-west-a-little-night-music-royal-exchange-manchester-20270109-1930</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-london-nel-t-bluebird-improv-soho-theatre-walthamstow-20270109</loc></url>
-  <url><loc>https://daylicalendar.co.uk/e/wo-midlands-just-the-tonic-the-cross-leicester-saturday-comedy-20270109</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-midlands-hanley-sunday-market-stoke-on-trent-20270110</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-midlands-war-memorial-park-junior-parkrun-coventry-20270110</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-london-walthamstow-wetlands-20270110</loc></url>
@@ -1571,7 +1565,19 @@
   <url><loc>https://daylicalendar.co.uk/e/wo-north-west-live-blues-soul-mondays-blues-kitchen-manchester-20270201</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-south-west-westbury-park-monday-quiz-20270201</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-midlands-bread-and-bitter-monday-quiz-20270201</loc></url>
+  <url><loc>https://daylicalendar.co.uk/e/wo-cambridge-newmarket-tuesday-street-market-high-street-newmarket-20270202</loc></url>
+  <url><loc>https://daylicalendar.co.uk/e/wo-london-run-dem-crew-spitalfields-tuesday-20270202</loc></url>
+  <url><loc>https://daylicalendar.co.uk/e/wo-cambridge-camjam-tuesday-jazz-jam-newnham-croft-social-club-cambridge-20270202</loc></url>
+  <url><loc>https://daylicalendar.co.uk/e/wo-london-angel-comedy-raw-camden-head-20270202</loc></url>
+  <url><loc>https://daylicalendar.co.uk/e/wo-london-drag-pub-quiz-margarine-bethnal-green-20270202</loc></url>
+  <url><loc>https://daylicalendar.co.uk/e/wo-london-leyton-star-quiz-20270202</loc></url>
+  <url><loc>https://daylicalendar.co.uk/e/wo-london-nel-f-big-pennys-big-quiz-walthamstow-20270202</loc></url>
+  <url><loc>https://daylicalendar.co.uk/e/wo-london-nel-f-ramshackle-collective-ten-to-one-20270202</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-south-west-truro-city-fc-home-matches-20270202</loc></url>
+  <url><loc>https://daylicalendar.co.uk/e/wo-midlands-everards-beer-hall-tuesday-quiz-leicester-20270202</loc></url>
+  <url><loc>https://daylicalendar.co.uk/e/wo-midlands-willowbrook-gedling-tuesday-quiz-20270202</loc></url>
+  <url><loc>https://daylicalendar.co.uk/e/wo-north-east-mile-castle-tuesday-music-bingo-20270202</loc></url>
+  <url><loc>https://daylicalendar.co.uk/e/wo-south-west-old-duke-tuesday-open-mic-bristol-20270202</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-south-west-roman-exeter-gallery-handling-ramm-exeter-20270203</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-midlands-barley-twist-pint-and-a-half-of-vinyl-nottingham-20270203</loc></url>
   <url><loc>https://daylicalendar.co.uk/e/wo-north-east-durham-craft-and-producers-market-20270204</loc></url>
